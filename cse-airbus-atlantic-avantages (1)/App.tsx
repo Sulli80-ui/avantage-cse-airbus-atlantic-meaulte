@@ -1,0 +1,268 @@
+import React, { useState, useMemo, useCallback } from 'react';
+import Header from './components/Header';
+import SearchBar from './components/SearchBar';
+import OfferCard from './components/OfferCard';
+import AdminLogin from './components/AdminLogin';
+import OfferForm from './components/OfferForm';
+import ScrollToTopButton from './components/ScrollToTopButton';
+import MapEmbed from './components/MapEmbed';
+import Footer from './components/Footer';
+import ContactDrawer from './components/ContactDrawer';
+import FlyerSlider from './components/FlyerSlider';
+import FlyerForm from './components/FlyerForm';
+import Toast from './components/Toast';
+import { useOffers } from './hooks/useOffers';
+import { useFlyers } from './hooks/useFlyers';
+import { useFavorites } from './hooks/useFavorites';
+import { useTheme } from './hooks/useTheme';
+import { Offer, OfferCategory } from './types';
+import { ADMIN_USERNAME, ADMIN_PASSWORD } from './constants';
+
+type SortOrder = 'default' | 'newest' | 'alpha-asc' | 'alpha-desc';
+
+const App: React.FC = () => {
+  const { offers, addOffer, updateOffer, deleteOffer } = useOffers();
+  const { flyers, addFlyer, deleteFlyers } = useFlyers();
+  const { favorites, toggleFavorite } = useFavorites();
+  const [theme, toggleTheme] = useTheme();
+  
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<OfferCategory | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [isFormVisible, setIsFormVisible] = useState(false);
+  const [editingOffer, setEditingOffer] = useState<Offer | null>(null);
+  const [isMapVisible, setIsMapVisible] = useState(false);
+  const [isContactDrawerOpen, setIsContactDrawerOpen] = useState(false);
+  const [activeView, setActiveView] = useState<'all' | 'ticketing'>('all');
+  const [showFlyerForm, setShowFlyerForm] = useState(false);
+  const [sortOrder, setSortOrder] = useState<SortOrder>('default');
+  const [showFavorites, setShowFavorites] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (message: string) => {
+    setToastMessage(message);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
+
+  const handleFlyerFormSubmit = (data: { imageUrl: string; altText: string }) => {
+    addFlyer(data);
+    setShowFlyerForm(false);
+    showToast("Flyer ajouté avec succès !");
+  };
+
+  const handleFlyersDelete = (flyerIds: string[]) => {
+    const confirmationMessage = flyerIds.length > 1
+        ? `Êtes-vous sûr de vouloir supprimer ces ${flyerIds.length} flyers ?`
+        : "Êtes-vous sûr de vouloir supprimer ce flyer ?";
+    if (window.confirm(confirmationMessage)) {
+        deleteFlyers(flyerIds);
+        showToast(flyerIds.length > 1 ? `${flyerIds.length} flyers supprimés.` : "Flyer supprimé.");
+    }
+  };
+
+  const handleAddNewFlyer = useCallback(() => { setShowFlyerForm(true); }, []);
+
+  const handleLogin = (password: string, username: string) => {
+    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+      setIsAdmin(true);
+      setShowLogin(false);
+      setLoginError(null);
+    } else {
+      setLoginError('Identifiant ou mot de passe incorrect.');
+    }
+  };
+
+  const handleLogout = () => {
+    setIsAdmin(false);
+    setIsFormVisible(false);
+    setEditingOffer(null);
+  };
+  
+  const handleEdit = (offer: Offer) => {
+      setEditingOffer(offer);
+      setIsFormVisible(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  
+  const handleDelete = (offerId: string) => {
+      if (window.confirm("Êtes-vous sûr de vouloir supprimer cette offre ?")) {
+          deleteOffer(offerId);
+          showToast("Offre supprimée.");
+      }
+  };
+  
+  const handleFormSubmit = (offerData: Omit<Offer, 'id' | 'createdAt'> | Offer) => {
+      if ('id' in offerData) {
+          updateOffer(offerData);
+          showToast("Offre modifiée avec succès !");
+      } else {
+          addOffer(offerData);
+          showToast("Offre ajoutée avec succès !");
+      }
+      setIsFormVisible(false);
+      setEditingOffer(null);
+  };
+
+  const handleAddNew = () => {
+    setEditingOffer(null);
+    setIsFormVisible(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleTabClick = (view: 'all' | 'ticketing') => {
+    setActiveView(view);
+    setSelectedCategory(null);
+    setSearchTerm('');
+    setShowFavorites(false);
+  };
+
+  const filteredOffers = useMemo(() => {
+    let tempOffers = [...offers];
+
+    // 1. Filter by active view (ticketing or all partners which now includes ticketing)
+    if (activeView === 'ticketing') {
+      tempOffers = tempOffers.filter(offer => offer.category === OfferCategory.BILLETTERIE);
+    } else {
+      // For 'all' view, we can either show all or everything BUT ticketing if we want them separate
+      // Current implementation shows everything including ticketing in the 'all' search
+    }
+    
+    // 2. Filter by selected category (only in 'all' view)
+    if (activeView === 'all' && selectedCategory) {
+        tempOffers = tempOffers.filter(offer => offer.category === selectedCategory);
+    }
+
+    // 3. Filter by search term
+    if (searchTerm) {
+        const lowercasedTerm = searchTerm.toLowerCase();
+        const searchPool = activeView === 'all' 
+            ? offers // Search all offers if on the main tab
+            : offers.filter(offer => offer.category === OfferCategory.BILLETTERIE);
+
+        tempOffers = searchPool.filter(offer =>
+            offer.name.toLowerCase().includes(lowercasedTerm) ||
+            offer.address.toLowerCase().includes(lowercasedTerm) ||
+            offer.promotion.toLowerCase().includes(lowercasedTerm) ||
+            offer.category.toLowerCase().includes(lowercasedTerm)
+        );
+
+        if (activeView === 'all' && selectedCategory) {
+            tempOffers = tempOffers.filter(offer => offer.category === selectedCategory);
+        }
+    }
+    
+    // 4. Filter by favorites
+    if (showFavorites) {
+        tempOffers = tempOffers.filter(offer => favorites.includes(offer.id));
+    }
+
+    // 5. Sort the results
+    switch (sortOrder) {
+        case 'newest':
+            tempOffers.sort((a, b) => new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime());
+            break;
+        case 'alpha-asc':
+            tempOffers.sort((a, b) => a.name.localeCompare(b.name));
+            break;
+        case 'alpha-desc':
+            tempOffers.sort((a, b) => b.name.localeCompare(a.name));
+            break;
+        default:
+            // Default sort order (can be left as is or defined)
+            break;
+    }
+
+    return tempOffers;
+  }, [offers, searchTerm, selectedCategory, activeView, sortOrder, showFavorites, favorites]);
+
+  return (
+    <div className="bg-slate-50 min-h-screen font-sans text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+      <Header 
+        onAdminClick={() => setShowLogin(true)} 
+        isAdmin={isAdmin} 
+        onLogout={handleLogout}
+        onContactClick={() => setIsContactDrawerOpen(true)}
+        theme={theme}
+        toggleTheme={toggleTheme}
+      />
+      
+      <main className="container mx-auto px-4 py-6 sm:py-8">
+        <Toast message={toastMessage} />
+        {showLogin && <AdminLogin onLogin={handleLogin} onClose={() => setShowLogin(false)} error={loginError} />}
+        {isContactDrawerOpen && <ContactDrawer isOpen={isContactDrawerOpen} onClose={() => setIsContactDrawerOpen(false)} />}
+        
+        {isFormVisible && <OfferForm onSubmit={handleFormSubmit} onCancel={() => { setIsFormVisible(false); setEditingOffer(null); }} initialData={editingOffer} />}
+        {showFlyerForm && <FlyerForm onSubmit={handleFlyerFormSubmit} onCancel={() => setShowFlyerForm(false)} />}
+        
+        <FlyerSlider flyers={flyers} isAdmin={isAdmin} onDeleteSelected={handleFlyersDelete} onAdd={handleAddNewFlyer} />
+
+        <MapEmbed isVisible={isMapVisible} onToggle={() => setIsMapVisible(!isMapVisible)} />
+        
+        <div className="flex border-b border-slate-200 dark:border-slate-700 mb-6">
+          <button 
+            onClick={() => handleTabClick('all')}
+            className={`px-4 py-2 text-lg font-semibold transition-colors duration-200 ${activeView === 'all' ? 'border-b-2 border-rose-600 text-rose-600' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'}`}
+          >
+            Partenaires Locaux
+          </button>
+          <button 
+            onClick={() => handleTabClick('ticketing')}
+            className={`px-4 py-2 text-lg font-semibold transition-colors duration-200 ${activeView === 'ticketing' ? 'border-b-2 border-rose-600 text-rose-600' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'}`}
+          >
+            Billetterie
+          </button>
+        </div>
+
+        <SearchBar 
+            searchTerm={searchTerm} 
+            setSearchTerm={setSearchTerm} 
+            selectedCategory={selectedCategory} 
+            setSelectedCategory={setSelectedCategory}
+            showCategories={activeView === 'all'}
+            sortOrder={sortOrder}
+            setSortOrder={(order) => setSortOrder(order as SortOrder)}
+            showFavorites={showFavorites}
+            setShowFavorites={setShowFavorites}
+        />
+
+        {isAdmin && activeView === 'all' && !isFormVisible && (
+          <div className="mb-6 text-center">
+            <button
+              onClick={handleAddNew}
+              className="bg-rose-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-opacity-75 transition duration-200"
+            >
+              Ajouter une nouvelle offre
+            </button>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredOffers.map(offer => (
+            <OfferCard 
+              key={offer.id} 
+              offer={offer}
+              isAdmin={isAdmin}
+              isFavorite={favorites.includes(offer.id)}
+              onEdit={handleEdit}
+              onDelete={handleDelete}
+              onToggleFavorite={toggleFavorite}
+            />
+          ))}
+        </div>
+        
+        {filteredOffers.length === 0 && (
+            <div className="text-center py-10 col-span-full">
+                <p className="text-slate-500 dark:text-slate-400 text-lg">Aucune offre ne correspond à votre recherche.</p>
+            </div>
+        )}
+      </main>
+      
+      <Footer />
+      <ScrollToTopButton />
+    </div>
+  );
+};
+
+export default App;
