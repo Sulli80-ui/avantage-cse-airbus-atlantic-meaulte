@@ -1,8 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 
 interface Coordinates {
   latitude: number;
   longitude: number;
+  accuracy?: number;
+  timestamp?: number;
 }
 
 interface GeolocationState {
@@ -12,15 +14,22 @@ interface GeolocationState {
   permission: 'granted' | 'denied' | 'prompt' | null;
 }
 
-export const useGeolocation = () => {
+// Cache de position pour éviter les requêtes répétées
+const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+let cachedPosition: Coordinates | null = null;
+let cacheTimestamp: number = 0;
+
+export const useGeolocation = (autoRequest: boolean = false) => {
   const [state, setState] = useState<GeolocationState>({
-    position: null,
+    position: cachedPosition,
     error: null,
     loading: false,
     permission: null,
   });
+  
+  const watchIdRef = useRef<number | null>(null);
 
-  const requestLocation = () => {
+  const requestLocation = useCallback((forceRefresh: boolean = false) => {
     if (!navigator.geolocation) {
       setState(prev => ({
         ...prev,
@@ -30,15 +39,35 @@ export const useGeolocation = () => {
       return;
     }
 
+    // Utiliser le cache si disponible et non expiré
+    const now = Date.now();
+    if (!forceRefresh && cachedPosition && (now - cacheTimestamp) < CACHE_DURATION) {
+      setState(prev => ({
+        ...prev,
+        position: cachedPosition,
+        loading: false,
+        error: null,
+      }));
+      return;
+    }
+
     setState(prev => ({ ...prev, loading: true, error: null }));
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
+        const coords: Coordinates = {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          accuracy: position.coords.accuracy,
+          timestamp: position.timestamp,
+        };
+        
+        // Mettre à jour le cache
+        cachedPosition = coords;
+        cacheTimestamp = Date.now();
+        
         setState({
-          position: {
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude,
-          },
+          position: coords,
           error: null,
           loading: false,
           permission: 'granted',
@@ -49,14 +78,14 @@ export const useGeolocation = () => {
         
         switch (error.code) {
           case error.PERMISSION_DENIED:
-            errorMessage = 'Permission de localisation refusée. Activez-la dans les paramètres.';
+            errorMessage = 'Permission de localisation refusée. Activez-la dans les paramètres du navigateur.';
             setState(prev => ({ ...prev, permission: 'denied' }));
             break;
           case error.POSITION_UNAVAILABLE:
-            errorMessage = 'Position indisponible';
+            errorMessage = 'Position indisponible. Vérifiez votre connexion GPS.';
             break;
           case error.TIMEOUT:
-            errorMessage = 'Délai de localisation dépassé';
+            errorMessage = 'Délai de localisation dépassé. Réessayez.';
             break;
         }
 
@@ -68,11 +97,53 @@ export const useGeolocation = () => {
       },
       {
         enableHighAccuracy: true,
-        timeout: 10000,
-        maximumAge: 300000, // 5 minutes
+        timeout: 15000,
+        maximumAge: 0, // On gère le cache nous-mêmes
       }
     );
-  };
+  }, []);
+
+  // Suivre la position en temps réel
+  const startWatching = useCallback(() => {
+    if (!navigator.geolocation || watchIdRef.current !== null) {
+      return;
+    }
+
+    watchIdRef.current = navigator.geolocation.watchPosition(
+      (position) => {
+        const coords: Coordinates = {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          accuracy: position.coords.accuracy,
+          timestamp: position.timestamp,
+        };
+        
+        cachedPosition = coords;
+        cacheTimestamp = Date.now();
+        
+        setState(prev => ({
+          ...prev,
+          position: coords,
+          error: null,
+        }));
+      },
+      (error) => {
+        console.error('Watch position error:', error);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 30000,
+      }
+    );
+  }, []);
+
+  const stopWatching = useCallback(() => {
+    if (watchIdRef.current !== null) {
+      navigator.geolocation.clearWatch(watchIdRef.current);
+      watchIdRef.current = null;
+    }
+  }, []);
 
   // Vérifier la permission au chargement
   useEffect(() => {
@@ -80,17 +151,37 @@ export const useGeolocation = () => {
       navigator.permissions.query({ name: 'geolocation' }).then((result) => {
         setState(prev => ({ ...prev, permission: result.state as 'granted' | 'denied' | 'prompt' }));
         
-        // Si déjà autorisé, demander la position automatiquement
-        if (result.state === 'granted') {
+        // Si déjà autorisé et autoRequest activé, demander la position automatiquement
+        if (result.state === 'granted' && autoRequest) {
+          requestLocation();
+        }
+      }).catch(() => {
+        // Permissions API non disponible, essayer quand même
+        if (autoRequest) {
           requestLocation();
         }
       });
+    } else if (autoRequest) {
+      requestLocation();
     }
-  }, []);
+  }, [autoRequest, requestLocation]);
+
+  // Nettoyer le watch au démontage
+  useEffect(() => {
+    return () => {
+      stopWatching();
+    };
+  }, [stopWatching]);
 
   return {
     ...state,
     requestLocation,
+    startWatching,
+    stopWatching,
+    clearCache: () => {
+      cachedPosition = null;
+      cacheTimestamp = 0;
+    },
   };
 };
 
