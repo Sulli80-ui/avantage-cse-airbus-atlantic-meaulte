@@ -8,6 +8,10 @@ export default defineConfig(({ mode }) => {
       server: {
         port: 3000,
         host: '0.0.0.0',
+        hmr: {
+          clientPort: 443,
+          host: 'b5775608-1fff-43f1-bf62-9b59011ac0f5.preview.emergentagent.com',
+        },
       },
       plugins: [react()],
       define: {
