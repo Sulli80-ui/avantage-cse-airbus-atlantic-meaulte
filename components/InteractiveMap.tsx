@@ -53,12 +53,16 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
     if (userPosition) {
       return [userPosition.latitude, userPosition.longitude];
     }
-    // Par défaut : centre de la France (Paris)
+    
+    // Calculer le centre géographique de toutes les offres
     if (offersWithCoords.length > 0) {
-      const firstOffer = offersWithCoords[0];
-      return [firstOffer.latitude!, firstOffer.longitude!];
+      const avgLat = offersWithCoords.reduce((sum, offer) => sum + offer.latitude!, 0) / offersWithCoords.length;
+      const avgLon = offersWithCoords.reduce((sum, offer) => sum + offer.longitude!, 0) / offersWithCoords.length;
+      return [avgLat, avgLon];
     }
-    return [48.8566, 2.3522]; // Paris par défaut
+    
+    // Par défaut : Albert (80) - centre de la région Somme
+    return [50.0032, 2.6518];
   }, [userPosition, offersWithCoords]);
 
   // Créer des icônes personnalisées pour les catégories
