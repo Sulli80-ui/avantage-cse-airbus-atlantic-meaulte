@@ -284,13 +284,13 @@ const App: React.FC = () => {
             onRequestLocation={requestLocation}
         />
 
-        {isAdmin && activeView === 'all' && !isFormVisible && (
+        {isAdmin && !isFormVisible && (
           <div className="mb-6 text-center">
             <button
               onClick={handleAddNew}
               className="bg-rose-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-opacity-75 transition duration-200"
             >
-              Ajouter une nouvelle offre
+              {activeView === 'ticketing' ? 'Ajouter une offre Billetterie' : 'Ajouter une nouvelle offre'}
             </button>
           </div>
         )}
