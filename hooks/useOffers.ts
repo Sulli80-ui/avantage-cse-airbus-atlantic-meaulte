@@ -1,58 +1,65 @@
 import { useState, useCallback, useEffect } from 'react';
 import { Offer } from '../types';
-import { INITIAL_OFFERS } from '../constants';
-
-const OFFERS_STORAGE_KEY = 'cse-app-offers';
-
-// Helper function to ensure all offers have a createdAt property for sorting.
-// This acts as a mini-migration for data already in localStorage.
-const ensureOffersHaveCreationDate = (offers: Offer[]): Offer[] => {
-  return offers.map(offer => ({
-    ...offer,
-    createdAt: offer.createdAt || new Date(0).toISOString(), // Assign a default old date if missing
-  }));
-};
+import * as api from '../services/api';
 
 export const useOffers = () => {
-  const [offers, setOffers] = useState<Offer[]>(() => {
-    try {
-      const storedOffers = window.localStorage.getItem(OFFERS_STORAGE_KEY);
-      const initialOffers = storedOffers ? JSON.parse(storedOffers) : INITIAL_OFFERS;
-      return ensureOffersHaveCreationDate(initialOffers);
-    } catch (error) {
-      console.error("Failed to parse offers from localStorage", error);
-      return ensureOffersHaveCreationDate(INITIAL_OFFERS);
-    }
-  });
+  const [offers, setOffers] = useState<Offer[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  // FIX: Corrected the syntax of the try...catch block.
+  // Fetch offers from API
+  const fetchOffers = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await api.getOffers();
+      setOffers(data);
+    } catch (err) {
+      setError((err as Error).message);
+      console.error('Error fetching offers:', err);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
+    fetchOffers();
+  }, [fetchOffers]);
+
+  const addOffer = useCallback(async (offer: Omit<Offer, 'id' | 'createdAt'>) => {
     try {
-      window.localStorage.setItem(OFFERS_STORAGE_KEY, JSON.stringify(offers));
-    } catch (error) {
-      console.error("Failed to save offers to localStorage", error);
+      const newOffer = await api.createOffer(offer);
+      setOffers(prevOffers => [newOffer, ...prevOffers]);
+      return newOffer;
+    } catch (err) {
+      console.error('Error adding offer:', err);
+      throw err;
     }
-  }, [offers]);
-
-
-  const addOffer = useCallback((offer: Omit<Offer, 'id' | 'createdAt'>) => {
-    setOffers(prevOffers => [
-      { ...offer, id: crypto.randomUUID(), createdAt: new Date().toISOString() },
-      ...prevOffers
-    ]);
   }, []);
 
-  const updateOffer = useCallback((updatedOffer: Offer) => {
-    setOffers(prevOffers =>
-      prevOffers.map(offer =>
-        offer.id === updatedOffer.id ? updatedOffer : offer
-      )
-    );
+  const updateOffer = useCallback(async (updatedOffer: Offer) => {
+    try {
+      await api.updateOffer(updatedOffer.id, updatedOffer);
+      setOffers(prevOffers =>
+        prevOffers.map(offer =>
+          offer.id === updatedOffer.id ? updatedOffer : offer
+        )
+      );
+    } catch (err) {
+      console.error('Error updating offer:', err);
+      throw err;
+    }
   }, []);
 
-  const deleteOffer = useCallback((offerId: string) => {
-    setOffers(prevOffers => prevOffers.filter(offer => offer.id !== offerId));
+  const deleteOffer = useCallback(async (offerId: string) => {
+    try {
+      await api.deleteOffer(offerId);
+      setOffers(prevOffers => prevOffers.filter(offer => offer.id !== offerId));
+    } catch (err) {
+      console.error('Error deleting offer:', err);
+      throw err;
+    }
   }, []);
 
-  return { offers, addOffer, updateOffer, deleteOffer };
+  return { offers, loading, error, addOffer, updateOffer, deleteOffer, refreshOffers: fetchOffers };
 };
