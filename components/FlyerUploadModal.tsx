@@ -228,10 +228,13 @@ const FlyerUploadModal: React.FC<FlyerUploadModalProps> = ({ onClose, onSubmit }
             </button>
             <button
               type="submit"
-              disabled={isSubmitting || !imageFile || !altText.trim()}
+              disabled={isSubmitting || flyers.length === 0}
               className="flex-1 bg-rose-600 text-white py-3 rounded-lg font-semibold hover:bg-rose-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isSubmitting ? 'Ajout en cours...' : 'Ajouter le flyer'}
+              {isSubmitting 
+                ? `Ajout en cours... (${flyers.length} flyer${flyers.length > 1 ? 's' : ''})` 
+                : `Ajouter ${flyers.length} flyer${flyers.length > 1 ? 's' : ''}`
+              }
             </button>
           </div>
         </form>
