@@ -1,0 +1,82 @@
+import React from 'react';
+import { Offer, OfferCategory } from '../types';
+import { LocationIcon, PhoneIcon, InfoIcon, TagIcon, StarIcon } from './icons';
+
+interface OfferCardProps {
+  offer: Offer;
+  isAdmin: boolean;
+  isFavorite: boolean;
+  onEdit: (offer: Offer) => void;
+  onDelete: (offerId: string) => void;
+  onToggleFavorite: (offerId: string) => void;
+}
+
+const categoryColorMap: Record<OfferCategory, { border: string, bg: string, text: string, darkBg: string, darkText: string }> = {
+    [OfferCategory.SHOPPING]: { border: 'border-sky-500', bg: 'bg-sky-100', text: 'text-sky-800', darkBg: 'dark:bg-sky-900/60', darkText: 'dark:text-sky-200' },
+    [OfferCategory.RESTAURATION]: { border: 'border-amber-500', bg: 'bg-amber-100', text: 'text-amber-800', darkBg: 'dark:bg-amber-900/60', darkText: 'dark:text-amber-200' },
+    [OfferCategory.SERVICES]: { border: 'border-indigo-500', bg: 'bg-indigo-100', text: 'text-indigo-800', darkBg: 'dark:bg-indigo-900/60', darkText: 'dark:text-indigo-200' },
+    [OfferCategory.LOISIRS]: { border: 'border-teal-500', bg: 'bg-teal-100', text: 'text-teal-800', darkBg: 'dark:bg-teal-900/60', darkText: 'dark:text-teal-200' },
+    [OfferCategory.BILLETTERIE]: { border: 'border-purple-500', bg: 'bg-purple-100', text: 'text-purple-800', darkBg: 'dark:bg-purple-900/60', darkText: 'dark:text-purple-200' },
+    [OfferCategory.AUTOMOBILE]: { border: 'border-slate-500', bg: 'bg-slate-100', text: 'text-slate-800', darkBg: 'dark:bg-slate-700/60', darkText: 'dark:text-slate-200' },
+    [OfferCategory.VOYAGES]: { border: 'border-cyan-500', bg: 'bg-cyan-100', text: 'text-cyan-800', darkBg: 'dark:bg-cyan-900/60', darkText: 'dark:text-cyan-200' },
+    [OfferCategory.BIEN_ETRE]: { border: 'border-emerald-500', bg: 'bg-emerald-100', text: 'text-emerald-800', darkBg: 'dark:bg-emerald-900/60', darkText: 'dark:text-emerald-200' },
+    [OfferCategory.AUTRES]: { border: 'border-gray-400', bg: 'bg-gray-100', text: 'text-gray-800', darkBg: 'dark:bg-gray-700/60', darkText: 'dark:text-gray-200' },
+};
+
+const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdit, onDelete, onToggleFavorite }) => {
+  const categoryStyle = categoryColorMap[offer.category] || categoryColorMap[OfferCategory.AUTRES];
+
+  return (
+    <div className={`bg-white rounded-xl shadow-md overflow-hidden transform hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col border border-slate-200/80 border-l-4 ${categoryStyle.border} animate-fade-in dark:bg-slate-800 dark:border-slate-700 dark:hover:shadow-xl dark:hover:shadow-slate-700/50`}>
+      <div className="p-5 flex-grow">
+        <div className="flex justify-between items-start mb-3">
+            <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 pr-2">{offer.name}</h3>
+            {offer.logoUrl ? (
+                <img 
+                    src={offer.logoUrl} 
+                    alt={`Logo de ${offer.name}`} 
+                    className="h-12 w-20 object-contain flex-shrink-0"
+                    onError={(e) => (e.currentTarget.style.display = 'none')}
+                />
+            ) : <div className="h-12 w-20 flex-shrink-0" />}
+        </div>
+        <div className="space-y-3 text-slate-600 dark:text-slate-300">
+          <div className="flex items-start">
+            <TagIcon className="h-5 w-5 mr-3 mt-1 text-rose-500 dark:text-rose-400 flex-shrink-0" />
+            <p className="font-semibold text-rose-600 dark:text-rose-400">{offer.promotion}</p>
+          </div>
+          <div className="flex items-start">
+            <InfoIcon className="h-5 w-5 mr-3 mt-1 text-sky-500 dark:text-sky-400 flex-shrink-0" />
+            <p>{offer.howTo}</p>
+          </div>
+          <div className="flex items-start">
+            <LocationIcon className="h-5 w-5 mr-3 mt-1 text-slate-400 dark:text-slate-500 flex-shrink-0" />
+            <p>{offer.address}</p>
+          </div>
+          {offer.phone && (
+            <div className="flex items-start">
+              <PhoneIcon className="h-5 w-5 mr-3 mt-1 text-slate-400 dark:text-slate-500 flex-shrink-0" />
+              <p>{offer.phone}</p>
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="bg-slate-50 p-4 border-t border-slate-200/80 dark:bg-slate-800/50 dark:border-slate-700 flex justify-between items-center">
+        <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${categoryStyle.bg} ${categoryStyle.text} ${categoryStyle.darkBg} ${categoryStyle.darkText}`}>{offer.category}</span>
+        <div className="flex items-center">
+            {isAdmin && (
+              <div className="flex space-x-2 mr-3">
+                <button onClick={() => onEdit(offer)} className="text-sm text-sky-600 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300 font-medium">Modifier</button>
+                <button onClick={() => onDelete(offer.id)} className="text-sm text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-medium">Supprimer</button>
+              </div>
+            )}
+            <button onClick={() => onToggleFavorite(offer.id)} className="text-amber-400 hover:text-amber-500 dark:text-amber-400 dark:hover:text-amber-300" aria-label="Mettre en favori">
+                <StarIcon className="h-6 w-6" solid={isFavorite} />
+            </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default OfferCard;
