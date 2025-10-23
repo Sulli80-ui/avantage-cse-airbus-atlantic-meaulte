@@ -140,22 +140,25 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose, isAdmin }) => {
                   </div>
                   <OfferForm
                     initialData={editingOffer || undefined}
-                    onSubmit={async (offer) => {
-                      try {
-                        if (editingOffer) {
-                          // Mode modification
-                          await updateOffer({ ...offer, id: editingOffer.id } as Offer);
-                        } else {
-                          // Mode ajout
-                          await addOffer(offer);
+                    onSubmit={(offer) => {
+                      // Wrapper async pour gérer la promesse
+                      (async () => {
+                        try {
+                          if (editingOffer) {
+                            // Mode modification
+                            await updateOffer({ ...offer, id: editingOffer.id } as Offer);
+                          } else {
+                            // Mode ajout
+                            await addOffer(offer);
+                          }
+                          setShowForm(false);
+                          setEditingOffer(null);
+                          await refreshOffers();
+                        } catch (error) {
+                          console.error('Error saving offer:', error);
+                          alert('Erreur lors de la sauvegarde de l\'offre');
                         }
-                        setShowForm(false);
-                        setEditingOffer(null);
-                        await refreshOffers();
-                      } catch (error) {
-                        console.error('Error saving offer:', error);
-                        alert('Erreur lors de la sauvegarde de l\'offre');
-                      }
+                      })();
                     }}
                     onCancel={() => {
                       setShowForm(false);
