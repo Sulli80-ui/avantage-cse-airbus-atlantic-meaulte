@@ -1,0 +1,94 @@
+diff --git a/hooks/useFlyers.ts b/hooks/useFlyers.ts
+index aee3f19..0c1556b 100644
+--- a/hooks/useFlyers.ts
++++ b/hooks/useFlyers.ts
+@@ -1,51 +1,51 @@
+-import { useState, useEffect, useCallback } from 'react';
++import { useState, useCallback, useEffect } from 'react';
+ import { Flyer } from '../types';
+-import { INITIAL_FLYERS } from '../constants';
+-
+-const FLYERS_STORAGE_KEY = 'cse-app-flyers';
++import * as api from '../services/api';
+ 
+ export const useFlyers = () => {
+-  const [flyers, setFlyers] = useState<Flyer[]>(() => {
++  const [flyers, setFlyers] = useState<Flyer[]>([]);
++  const [loading, setLoading] = useState(true);
++  const [error, setError] = useState<string | null>(null);
++
++  // Fetch flyers from API
++  const fetchFlyers = useCallback(async () => {
+     try {
+-      const storedFlyers = window.localStorage.getItem(FLYERS_STORAGE_KEY);
+-      if (storedFlyers) {
+-        const parsedFlyers = JSON.parse(storedFlyers);
+-        // Add validation to ensure we're dealing with an array
+-        if (Array.isArray(parsedFlyers)) {
+-          return parsedFlyers;
+-        }
+-      }
+-    } catch (error) {
+-      console.error("Failed to parse flyers from localStorage", error);
+-      // If parsing fails, the data is likely corrupt, so we clear it.
+-      window.localStorage.removeItem(FLYERS_STORAGE_KEY);
++      setLoading(true);
++      setError(null);
++      const data = await api.getFlyers();
++      setFlyers(data);
++    } catch (err) {
++      setError((err as Error).message);
++      console.error('Error fetching flyers:', err);
++    } finally {
++      setLoading(false);
+     }
+-    return INITIAL_FLYERS;
+-  });
++  }, []);
+ 
+   useEffect(() => {
++    fetchFlyers();
++  }, [fetchFlyers]);
++
++  const addFlyer = useCallback(async (flyer: Omit<Flyer, 'id'>) => {
+     try {
+-      window.localStorage.setItem(FLYERS_STORAGE_KEY, JSON.stringify(flyers));
+-    } catch (error) {
+-      console.error("Failed to save flyers to localStorage", error);
++      const newFlyer = await api.createFlyer(flyer);
++      setFlyers(prevFlyers => [...prevFlyers, newFlyer]);
++      return newFlyer;
++    } catch (err) {
++      console.error('Error adding flyer:', err);
++      throw err;
+     }
+-  }, [flyers]);
+-
+-  const addFlyer = useCallback((flyerData: Omit<Flyer, 'id'>) => {
+-    setFlyers(prevFlyers => {
+-      const newFlyer: Flyer = {
+-        id: crypto.randomUUID(),
+-        imageUrl: flyerData.imageUrl,
+-        altText: flyerData.altText,
+-      };
+-      // Prepend new flyer to show it first
+-      return [newFlyer, ...prevFlyers];
+-    });
+   }, []);
+ 
+-  const deleteFlyers = useCallback((flyerIds: string[]) => {
+-    setFlyers(prevFlyers => prevFlyers.filter(flyer => !flyerIds.includes(flyer.id)));
++  const deleteFlyers = useCallback(async (flyerIds: string[]) => {
++    try {
++      await api.deleteFlyers(flyerIds);
++      setFlyers(prevFlyers => prevFlyers.filter(flyer => !flyerIds.includes(flyer.id)));
++    } catch (err) {
++      console.error('Error deleting flyers:', err);
++      throw err;
++    }
+   }, []);
+ 
+-  return { flyers, addFlyer, deleteFlyers };
++  return { flyers, loading, error, addFlyer, deleteFlyers, refreshFlyers: fetchFlyers };
+ };
+\ No newline at end of file
