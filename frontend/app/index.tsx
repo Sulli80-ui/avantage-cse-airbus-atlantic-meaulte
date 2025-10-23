@@ -1,8 +1,23 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import MainNavigator from '../src/navigation/MainNavigator';
 
 export default function Index() {
-  return <MainNavigator />;
+  return (
+    <View style={styles.container}>
+      <Text style={styles.text}>CSE Airbus Atlantic - Chargement...</Text>
+    </View>
+  );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#F8FAFC',
+  },
+  text: {
+    fontSize: 18,
+    color: '#1E293B',
+  },
+});
