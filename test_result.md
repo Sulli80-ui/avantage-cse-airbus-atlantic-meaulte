@@ -176,6 +176,9 @@ backend:
         - working: true
           agent: "testing"
           comment: "Fixed by converting string ID to ObjectId before MongoDB query - now updates offers correctly"
+        - working: true
+          agent: "testing"
+          comment: "Geolocation testing: PUT /api/offers/{offer_id} correctly updates latitude/longitude fields. Tested updating GPS coordinates and verified persistence in database."
 
   - task: "Delete Offer Endpoint"
     implemented: true
