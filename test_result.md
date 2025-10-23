@@ -158,6 +158,9 @@ backend:
         - working: true
           agent: "testing"
           comment: "Create offer working correctly - accepts offer data and returns created offer with ID"
+        - working: true
+          agent: "testing"
+          comment: "Geolocation testing: POST /api/offers correctly accepts and saves latitude/longitude fields. Tested both with and without GPS coordinates. All scenarios working correctly."
 
   - task: "Update Offer Endpoint"
     implemented: true
