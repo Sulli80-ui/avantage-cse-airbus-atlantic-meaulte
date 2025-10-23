@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useCallback, memo } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -18,21 +18,25 @@ L.Icon.Default.mergeOptions({
 
 interface InteractiveMapProps {
   offers: Offer[];
-  userPosition: { latitude: number; longitude: number } | null;
+  userPosition: { latitude: number; longitude: number; accuracy?: number } | null;
   onOfferClick?: (offer: Offer) => void;
   height?: string;
+  enableClustering?: boolean;
 }
 
-// Composant pour centrer automatiquement la carte
-const MapController: React.FC<{ center: [number, number]; zoom: number }> = ({ center, zoom }) => {
+// Composant pour centrer automatiquement la carte (optimisé avec memo)
+const MapController = memo<{ center: [number, number]; zoom: number }>(({ center, zoom }) => {
   const map = useMap();
   
   useEffect(() => {
-    map.setView(center, zoom);
+    map.setView(center, zoom, {
+      animate: true,
+      duration: 0.5,
+    });
   }, [center, zoom, map]);
   
   return null;
-};
+});
 
 const InteractiveMap: React.FC<InteractiveMapProps> = ({ 
   offers, 
