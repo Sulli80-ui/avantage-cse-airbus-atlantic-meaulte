@@ -143,6 +143,9 @@ backend:
         - working: true
           agent: "testing"
           comment: "Fixed ObjectId serialization by converting _id to string in response - now returns list of offers correctly"
+        - working: true
+          agent: "testing"
+          comment: "Geolocation testing: GET /api/offers correctly returns latitude/longitude fields when present. Retrieved 108 offers successfully. No existing offers have GPS coordinates (expected for initial data)."
 
   - task: "Create Offer Endpoint"
     implemented: true
