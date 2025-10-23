@@ -1,75 +1,218 @@
-from fastapi import FastAPI, APIRouter
-from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
+from fastapi import FastAPI, HTTPException, Depends
+from fastapi.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
+from pydantic import BaseModel, Field
+from typing import List, Optional
+from datetime import datetime
+from dotenv import load_dotenv
 import os
 import logging
-from pathlib import Path
-from pydantic import BaseModel, Field
-from typing import List
-import uuid
-from datetime import datetime
 
+load_dotenv()
 
-ROOT_DIR = Path(__file__).parent
-load_dotenv(ROOT_DIR / '.env')
+# Logging setup
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+app = FastAPI(title="CSE Airbus Atlantic API")
 
-# Create the main app without a prefix
-app = FastAPI()
-
-# Create a router with the /api prefix
-api_router = APIRouter(prefix="/api")
-
-
-# Define Models
-class StatusCheck(BaseModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
-
-class StatusCheckCreate(BaseModel):
-    client_name: str
-
-# Add your routes to the router instead of directly to app
-@api_router.get("/")
-async def root():
-    return {"message": "Hello World"}
-
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.dict()
-    status_obj = StatusCheck(**status_dict)
-    _ = await db.status_checks.insert_one(status_obj.dict())
-    return status_obj
-
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    status_checks = await db.status_checks.find().to_list(1000)
-    return [StatusCheck(**status_check) for status_check in status_checks]
-
-# Include the router in the main app
-app.include_router(api_router)
-
+# CORS Configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_credentials=True,
     allow_origins=["*"],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
+# MongoDB connection
+MONGO_URL = os.getenv("MONGO_URL", "mongodb://localhost:27017")
+client = AsyncIOMotorClient(MONGO_URL)
+db = client.cse_airbus_db
+
+# Collections
+offers_collection = db.offers
+flyers_collection = db.flyers
+favorites_collection = db.favorites
+
+# Models
+class OfferCategory:
+    SHOPPING = "Commerce"
+    RESTAURATION = "Restauration"
+    SERVICES = "Services & Maison"
+    LOISIRS = "Loisirs & Sport"
+    BILLETTERIE = "Billetterie"
+    AUTOMOBILE = "Automobile"
+    VOYAGES = "Voyages"
+    BIEN_ETRE = "Bien-être & Soins"
+    AUTRES = "Autres"
+
+class Offer(BaseModel):
+    id: Optional[str] = None
+    name: str
+    address: str
+    phone: Optional[str] = None
+    promotion: str
+    howTo: str
+    category: str
+    logoUrl: Optional[str] = None
+    createdAt: Optional[str] = None
+
+class Flyer(BaseModel):
+    id: Optional[str] = None
+    imageUrl: str
+    altText: str
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+class FavoriteToggle(BaseModel):
+    offerId: str
+    userId: str = "default"  # For simplicity, using default user
+
+# Admin credentials
+ADMIN_USERNAME = "admin"
+ADMIN_PASSWORD = "cgt-admin-2024!"
+
+# Startup event to initialize data
+@app.on_event("startup")
+async def startup_db_client():
+    # Check if we need to initialize data
+    offers_count = await offers_collection.count_documents({})
+    if offers_count == 0:
+        logger.info("Initializing database with default data...")
+        await initialize_default_data()
+    logger.info("Database connected and ready")
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
+
+# Health check
+@app.get("/api/health")
+async def health_check():
+    return {"status": "healthy", "timestamp": datetime.now().isoformat()}
+
+# Auth endpoints
+@app.post("/api/auth/login")
+async def login(credentials: LoginRequest):
+    if credentials.username == ADMIN_USERNAME and credentials.password == ADMIN_PASSWORD:
+        return {"success": True, "message": "Login successful"}
+    raise HTTPException(status_code=401, detail="Invalid credentials")
+
+# Offers endpoints
+@app.get("/api/offers")
+async def get_offers():
+    offers = await offers_collection.find().to_list(None)
+    for offer in offers:
+        offer["id"] = offer["_id"]
+        del offer["_id"]
+    return offers
+
+@app.post("/api/offers")
+async def create_offer(offer: Offer):
+    offer_dict = offer.dict(exclude={"id"})
+    offer_dict["createdAt"] = datetime.now().isoformat()
+    result = await offers_collection.insert_one(offer_dict)
+    offer_dict["id"] = str(result.inserted_id)
+    offer_dict["_id"] = str(result.inserted_id)
+    return offer_dict
+
+@app.put("/api/offers/{offer_id}")
+async def update_offer(offer_id: str, offer: Offer):
+    offer_dict = offer.dict(exclude={"id"})
+    result = await offers_collection.update_one(
+        {"_id": offer_id},
+        {"$set": offer_dict}
+    )
+    if result.modified_count == 0:
+        raise HTTPException(status_code=404, detail="Offer not found")
+    return {"success": True, "message": "Offer updated"}
+
+@app.delete("/api/offers/{offer_id}")
+async def delete_offer(offer_id: str):
+    result = await offers_collection.delete_one({"_id": offer_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Offer not found")
+    return {"success": True, "message": "Offer deleted"}
+
+# Flyers endpoints
+@app.get("/api/flyers")
+async def get_flyers():
+    flyers = await flyers_collection.find().to_list(None)
+    for flyer in flyers:
+        flyer["id"] = flyer["_id"]
+        del flyer["_id"]
+    return flyers
+
+@app.post("/api/flyers")
+async def create_flyer(flyer: Flyer):
+    flyer_dict = flyer.dict(exclude={"id"})
+    result = await flyers_collection.insert_one(flyer_dict)
+    flyer_dict["id"] = str(result.inserted_id)
+    return flyer_dict
+
+@app.delete("/api/flyers")
+async def delete_flyers(flyer_ids: List[str]):
+    result = await flyers_collection.delete_many({"_id": {"$in": flyer_ids}})
+    return {"success": True, "deleted_count": result.deleted_count}
+
+# Favorites endpoints
+@app.get("/api/favorites/{user_id}")
+async def get_favorites(user_id: str = "default"):
+    user_favs = await favorites_collection.find_one({"userId": user_id})
+    if not user_favs:
+        return {"favorites": []}
+    return {"favorites": user_favs.get("favorites", [])}
+
+@app.post("/api/favorites/toggle")
+async def toggle_favorite(data: FavoriteToggle):
+    user_favs = await favorites_collection.find_one({"userId": data.userId})
+    
+    if not user_favs:
+        # Create new favorites document
+        await favorites_collection.insert_one({
+            "userId": data.userId,
+            "favorites": [data.offerId]
+        })
+        return {"favorites": [data.offerId]}
+    
+    favorites = user_favs.get("favorites", [])
+    if data.offerId in favorites:
+        favorites.remove(data.offerId)
+    else:
+        favorites.append(data.offerId)
+    
+    await favorites_collection.update_one(
+        {"userId": data.userId},
+        {"$set": {"favorites": favorites}}
+    )
+    
+    return {"favorites": favorites}
+
+# Initialize default data
+async def initialize_default_data():
+    # This will be populated with initial data from constants
+    initial_offers = []  # Will be populated
+    initial_flyers = [
+        {
+            "_id": "flyer-1",
+            "imageUrl": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD...",
+            "altText": "Flyer promotionnel pour un voyage organisé par le CSE."
+        },
+        {
+            "_id": "flyer-2",
+            "imageUrl": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD...",
+            "altText": "Flyer pour l'arbre de Noël du CSE avec des informations sur l'événement."
+        }
+    ]
+    
+    if initial_flyers:
+        await flyers_collection.insert_many(initial_flyers)
+    
+    logger.info("Default data initialized")
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8001)
