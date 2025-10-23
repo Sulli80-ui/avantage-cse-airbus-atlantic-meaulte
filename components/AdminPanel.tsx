@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import OfferForm from './OfferForm';
-import FlyerForm from './FlyerForm';
+import SimpleFlyerForm from './SimpleFlyerForm';
 import { useOffers } from '../hooks/useOffers';
 import { useFlyers } from '../hooks/useFlyers';
 import { Offer, Flyer } from '../types';
