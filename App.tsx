@@ -20,6 +20,7 @@ import { useFlyers } from './hooks/useFlyers';
 import { useFavorites } from './hooks/useFavorites';
 import { useTheme } from './hooks/useTheme';
 import { useGeolocation, calculateDistance } from './hooks/useGeolocation';
+import { useNotifications } from './hooks/useNotifications';
 import { Offer, OfferCategory } from './types';
 import { ADMIN_USERNAME, ADMIN_PASSWORD } from './constants';
 
