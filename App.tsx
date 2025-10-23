@@ -15,10 +15,11 @@ import { useOffers } from './hooks/useOffers';
 import { useFlyers } from './hooks/useFlyers';
 import { useFavorites } from './hooks/useFavorites';
 import { useTheme } from './hooks/useTheme';
+import { useGeolocation, calculateDistance } from './hooks/useGeolocation';
 import { Offer, OfferCategory } from './types';
 import { ADMIN_USERNAME, ADMIN_PASSWORD } from './constants';
 
-type SortOrder = 'default' | 'newest' | 'alpha-asc' | 'alpha-desc';
+type SortOrder = 'default' | 'newest' | 'alpha-asc' | 'alpha-desc' | 'distance';
 
 const App: React.FC = () => {
   const { offers, loading: offersLoading, addOffer, updateOffer, deleteOffer } = useOffers();
