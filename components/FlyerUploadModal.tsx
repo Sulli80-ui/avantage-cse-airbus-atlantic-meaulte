@@ -114,10 +114,10 @@ const FlyerUploadModal: React.FC<FlyerUploadModalProps> = ({ onClose, onSubmit }
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
-          {/* Upload d'image */}
+          {/* Upload d'images multiples */}
           <div>
             <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-              Image du flyer (PNG ou JPEG)
+              Images des flyers (PNG ou JPEG) - Plusieurs images possibles
             </label>
             <div className="border-2 border-dashed border-gray-300 dark:border-slate-600 rounded-lg p-6 text-center hover:border-rose-500 transition-colors">
               <input
@@ -127,65 +127,87 @@ const FlyerUploadModal: React.FC<FlyerUploadModalProps> = ({ onClose, onSubmit }
                 className="hidden"
                 id="flyer-upload"
                 disabled={isSubmitting}
+                multiple
               />
               <label
                 htmlFor="flyer-upload"
                 className="cursor-pointer block"
               >
-                {!previewUrl ? (
-                  <div className="space-y-2">
-                    <svg
-                      className="mx-auto h-12 w-12 text-gray-400"
-                      stroke="currentColor"
-                      fill="none"
-                      viewBox="0 0 48 48"
-                    >
-                      <path
-                        d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
-                        strokeWidth={2}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
-                      <span className="font-semibold text-rose-600 hover:text-rose-500">
-                        Cliquez pour uploader
-                      </span>{' '}
-                      ou glissez-déposez
-                    </div>
-                    <p className="text-xs text-gray-500">PNG ou JPEG jusqu'à 5MB</p>
-                  </div>
-                ) : (
-                  <div className="space-y-2">
-                    <img
-                      src={previewUrl}
-                      alt="Aperçu"
-                      className="max-h-64 mx-auto rounded-lg"
+                <div className="space-y-2">
+                  <svg
+                    className="mx-auto h-12 w-12 text-gray-400"
+                    stroke="currentColor"
+                    fill="none"
+                    viewBox="0 0 48 48"
+                  >
+                    <path
+                      d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
+                      strokeWidth={2}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
                     />
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Cliquez pour changer l'image
-                    </p>
+                  </svg>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">
+                    <span className="font-semibold text-rose-600 hover:text-rose-500">
+                      Cliquez pour uploader plusieurs images
+                    </span>{' '}
+                    ou glissez-déposez
                   </div>
-                )}
+                  <p className="text-xs text-gray-500">
+                    PNG ou JPEG jusqu'à 5MB chacun • Sélection multiple
+                  </p>
+                </div>
               </label>
             </div>
           </div>
 
-          {/* Description */}
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-              Description / Texte alternatif
-            </label>
-            <textarea
-              value={altText}
-              onChange={(e) => setAltText(e.target.value)}
-              placeholder="Ex: Voyage organisé par le CSE - Découvrez nos destinations"
-              rows={3}
-              className="w-full px-4 py-3 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500 dark:bg-slate-700 dark:text-white"
-              disabled={isSubmitting}
-              required
-            />
-          </div>
+          {/* Aperçus et descriptions des flyers */}
+          {flyers.length > 0 && (
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                Flyers à ajouter ({flyers.length})
+              </label>
+              <div className="space-y-4 max-h-96 overflow-y-auto">
+                {flyers.map((flyer, index) => (
+                  <div key={index} className="border border-gray-200 dark:border-slate-600 rounded-lg p-4">
+                    <div className="flex gap-4">
+                      <img
+                        src={flyer.previewUrl}
+                        alt={`Aperçu ${index + 1}`}
+                        className="w-32 h-32 object-cover rounded-lg"
+                      />
+                      <div className="flex-1 space-y-2">
+                        <div className="flex justify-between items-start">
+                          <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+                            Flyer {index + 1}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => removeFlyer(index)}
+                            className="text-red-500 hover:text-red-700"
+                            disabled={isSubmitting}
+                          >
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                          </button>
+                        </div>
+                        <textarea
+                          value={flyer.altText}
+                          onChange={(e) => updateAltText(index, e.target.value)}
+                          placeholder="Description du flyer..."
+                          rows={3}
+                          className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500 dark:bg-slate-700 dark:text-white"
+                          disabled={isSubmitting}
+                          required
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Erreur */}
           {error && (
