@@ -16,7 +16,10 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, onCancel, initialData }
     promotion: '',
     howTo: '',
     category: OfferCategory.AUTRES,
+    backgroundImage: '',
   });
+  const [imageType, setImageType] = useState<'logo' | 'background'>('logo');
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     if (initialData) {
