@@ -3,7 +3,7 @@ import Header from './components/Header';
 import SearchBar from './components/SearchBar';
 import OfferCard from './components/OfferCard';
 import AdminLogin from './components/AdminLogin';
-import { AdminPanel } from './components/AdminPanel';
+import AdminPanel from './components/AdminPanel';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import MapEmbed from './components/MapEmbed';
 import Footer from './components/Footer';
