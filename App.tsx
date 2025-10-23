@@ -130,6 +130,8 @@ const App: React.FC = () => {
       } else {
           addOffer(offerData);
           showToast("Offre ajoutée avec succès !");
+          // Envoyer notification pour nouvelle offre
+          sendOfferNotification(offerData.name, offerData.promotion);
       }
       setIsFormVisible(false);
       setEditingOffer(null);
