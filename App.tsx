@@ -129,6 +129,7 @@ const App: React.FC = () => {
   const handleAddNew = () => {
     setEditingOffer(null);
     setIsFormVisible(true);
+    setShowAdminPanel(false); // Fermer le panneau Admin pour afficher le formulaire
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
