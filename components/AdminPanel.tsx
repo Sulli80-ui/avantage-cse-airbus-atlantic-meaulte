@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import OfferForm from './OfferForm';
 import SimpleFlyerForm from './SimpleFlyerForm';
 import { useOffers } from '../hooks/useOffers';
 import { useFlyers } from '../hooks/useFlyers';
-import { Offer, Flyer } from '../types';
+import { Flyer } from '../types';
 
 interface AdminPanelProps {
   onClose: () => void;
