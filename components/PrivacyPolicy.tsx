@@ -29,10 +29,14 @@ const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ isOpen, onClose }) => {
             <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
               Dernière mise à jour : {new Date().toLocaleDateString('fr-FR')}
             </p>
+            <p className="mb-3">
+              Cette application a été créée par la <strong>CGT Airbus Atlantic Méaulte</strong> et 
+              recense les offres et avantages proposés par le <strong>CSE d'Airbus Atlantic Méaulte</strong> 
+              à titre informatif pour les salariés.
+            </p>
             <p>
-              Bienvenue sur l'application CSE Airbus Atlantic Avantages. Nous nous engageons à protéger 
-              votre vie privée et vos données personnelles. Cette politique explique comment nous 
-              collectons, utilisons et protégeons vos informations.
+              Nous nous engageons à protéger votre vie privée et vos données personnelles. 
+              Cette politique explique comment nous collectons, utilisons et protégons vos informations.
             </p>
           </section>
 
