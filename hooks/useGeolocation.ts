@@ -19,7 +19,7 @@ const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 let cachedPosition: Coordinates | null = null;
 let cacheTimestamp: number = 0;
 
-export const useGeolocation = (autoRequest: boolean = false) => {
+export const useGeolocation = () => {
   const [state, setState] = useState<GeolocationState>({
     position: cachedPosition,
     error: null,
