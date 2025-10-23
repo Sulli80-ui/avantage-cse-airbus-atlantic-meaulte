@@ -238,9 +238,21 @@ const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ isOpen, onClose }) => {
           </section>
 
           <section className="border-t border-slate-200 dark:border-slate-700 pt-4">
+            <h4 className="font-semibold text-slate-900 dark:text-slate-100 mb-2">
+              ℹ️ Note Importante
+            </h4>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
+              Cette application a été créée par la <strong>CGT Airbus Atlantic Méaulte</strong> 
+              et recense les offres et partenariats proposés par le <strong>CSE d'Airbus Atlantic Méaulte</strong> 
+              à titre informatif.
+            </p>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
+              La CGT n'est pas responsable des offres présentées. Pour toute question concernant 
+              une offre spécifique, veuillez contacter directement le CSE.
+            </p>
             <p className="text-sm text-slate-500 dark:text-slate-400">
-              Cette application est destinée exclusivement aux salariés d'Airbus Atlantic et 
-              membres de leur CSE. En utilisant cette application, vous acceptez cette politique 
+              Cette application est destinée exclusivement aux salariés d'Airbus Atlantic Méaulte 
+              et membres de leur CSE. En utilisant cette application, vous acceptez cette politique 
               de confidentialité.
             </p>
           </section>
