@@ -32,7 +32,7 @@ const App: React.FC = () => {
   const { flyers, loading: flyersLoading, addFlyer, deleteFlyers } = useFlyers();
   const { favorites, toggleFavorite } = useFavorites();
   const [theme, toggleTheme] = useTheme();
-  const { position, error: geoError, loading: geoLoading, permission, requestLocation, clearCache } = useGeolocation(true);
+  const { position, error: geoError, loading: geoLoading, permission, requestLocation, clearCache } = useGeolocation();
   const { sendOfferNotification, sendNotification } = useNotifications();
   
   const [searchTerm, setSearchTerm] = useState('');
