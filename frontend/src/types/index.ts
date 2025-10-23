@@ -27,14 +27,3 @@ export interface Flyer {
   imageUrl: string;
   altText: string;
 }
-
-export interface LoginCredentials {
-  username: string;
-  password: string;
-}
-
-export interface ApiResponse<T> {
-  data?: T;
-  error?: string;
-  success: boolean;
-}
