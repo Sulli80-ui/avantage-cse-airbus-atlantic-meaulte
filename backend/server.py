@@ -123,8 +123,14 @@ async def create_offer(offer: Offer):
 @app.put("/api/offers/{offer_id}")
 async def update_offer(offer_id: str, offer: Offer):
     offer_dict = offer.dict(exclude={"id"})
+    try:
+        # Convert string ID to ObjectId for MongoDB query
+        object_id = ObjectId(offer_id)
+    except:
+        raise HTTPException(status_code=400, detail="Invalid offer ID format")
+    
     result = await offers_collection.update_one(
-        {"_id": offer_id},
+        {"_id": object_id},
         {"$set": offer_dict}
     )
     if result.modified_count == 0:
