@@ -28,8 +28,17 @@ const categoryColorMap: Record<OfferCategory, { border: string, bg: string, text
 const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdit, onDelete, onToggleFavorite, onShare, distance }) => {
   const categoryStyle = categoryColorMap[offer.category] || categoryColorMap[OfferCategory.AUTRES];
 
+  const hasBackgroundImage = !!(offer as any).backgroundImage;
+
   return (
-    <div className={`bg-white rounded-xl shadow-md overflow-hidden transform hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col border border-slate-200/80 border-l-4 ${categoryStyle.border} animate-fade-in dark:bg-slate-800 dark:border-slate-700 dark:hover:shadow-xl dark:hover:shadow-slate-700/50`}>
+    <div 
+      className={`bg-white rounded-xl shadow-md overflow-hidden transform hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col border border-slate-200/80 border-l-4 ${categoryStyle.border} animate-fade-in dark:bg-slate-800 dark:border-slate-700 dark:hover:shadow-xl dark:hover:shadow-slate-700/50 ${hasBackgroundImage ? 'relative' : ''}`}
+      style={hasBackgroundImage ? {
+        backgroundImage: `linear-gradient(to bottom, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.98) 100%), url(${(offer as any).backgroundImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      } : {}}
+    >
       <div className="p-5 flex-grow">
         <div className="flex justify-between items-start mb-4 gap-4">
             <div className="flex-1">
