@@ -29,16 +29,26 @@ const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdi
   return (
     <div className={`bg-white rounded-xl shadow-md overflow-hidden transform hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col border border-slate-200/80 border-l-4 ${categoryStyle.border} animate-fade-in dark:bg-slate-800 dark:border-slate-700 dark:hover:shadow-xl dark:hover:shadow-slate-700/50`}>
       <div className="p-5 flex-grow">
-        <div className="flex justify-between items-start mb-3">
-            <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 pr-2">{offer.name}</h3>
-            {offer.logoUrl ? (
-                <img 
-                    src={offer.logoUrl} 
-                    alt={`Logo de ${offer.name}`} 
-                    className="h-12 w-20 object-contain flex-shrink-0"
-                    onError={(e) => (e.currentTarget.style.display = 'none')}
-                />
-            ) : <div className="h-12 w-20 flex-shrink-0" />}
+        <div className="flex justify-between items-start mb-4 gap-4">
+            <div className="flex-1">
+                <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-1">{offer.name}</h3>
+            </div>
+            {offer.logoUrl && (
+                <div className="flex-shrink-0 w-16 h-16 bg-white dark:bg-slate-700 rounded-lg p-2 shadow-sm border border-slate-200 dark:border-slate-600">
+                    <img 
+                        src={offer.logoUrl} 
+                        alt={`Logo ${offer.name}`} 
+                        className="w-full h-full object-contain"
+                        onError={(e) => {
+                            // Si l'image ne charge pas, afficher les initiales
+                            const parent = e.currentTarget.parentElement;
+                            if (parent) {
+                                parent.innerHTML = `<div class="w-full h-full flex items-center justify-center text-rose-600 dark:text-rose-400 font-bold text-lg">${offer.name.substring(0, 2).toUpperCase()}</div>`;
+                            }
+                        }}
+                    />
+                </div>
+            )}
         </div>
         <div className="space-y-3 text-slate-600 dark:text-slate-300">
           <div className="flex items-start">
