@@ -155,7 +155,7 @@ async def delete_offer(offer_id: str):
 async def get_flyers():
     flyers = await flyers_collection.find().to_list(None)
     for flyer in flyers:
-        flyer["id"] = flyer["_id"]
+        flyer["id"] = str(flyer["_id"])
         del flyer["_id"]
     return flyers
 
