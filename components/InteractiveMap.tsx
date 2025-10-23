@@ -38,21 +38,27 @@ const MapController = memo<{ center: [number, number]; zoom: number }>(({ center
   return null;
 });
 
-const InteractiveMap: React.FC<InteractiveMapProps> = ({ 
+const InteractiveMap: React.FC<InteractiveMapProps> = memo(({ 
   offers, 
   userPosition, 
   onOfferClick,
-  height = '500px' 
+  height = '500px',
+  enableClustering = false,
 }) => {
   const [selectedOffer, setSelectedOffer] = useState<Offer | null>(null);
 
-  // Filtrer les offres avec coordonnées
+  // Filtrer les offres avec coordonnées (optimisé)
   const offersWithCoords = useMemo(() => 
-    offers.filter(offer => offer.latitude && offer.longitude),
+    offers.filter(offer => 
+      offer.latitude != null && 
+      offer.longitude != null &&
+      !isNaN(offer.latitude) &&
+      !isNaN(offer.longitude)
+    ),
     [offers]
   );
 
-  // Définir le centre de la carte
+  // Définir le centre de la carte avec calcul optimisé
   const mapCenter: [number, number] = useMemo(() => {
     if (userPosition) {
       return [userPosition.latitude, userPosition.longitude];
@@ -69,8 +75,9 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
     return [50.0032, 2.6518];
   }, [userPosition, offersWithCoords]);
 
-  // Créer des icônes personnalisées pour les catégories
-  const getMarkerIcon = (category: string) => {
+  // Cache des icônes pour éviter de les recréer à chaque rendu
+  const iconCache = useMemo(() => {
+    const cache: Record<string, L.DivIcon> = {};
     const colorMap: Record<string, string> = {
       'Commerce': '#0ea5e9',
       'Restauration': '#f59e0b',
@@ -83,50 +90,64 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
       'Autres': '#9ca3af',
     };
 
-    const color = colorMap[category] || '#ef4444';
-    
-    const svgIcon = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32">
-        <path fill="${color}" stroke="#fff" stroke-width="2" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-        <circle cx="12" cy="9" r="2.5" fill="#fff"/>
-      </svg>
-    `;
+    Object.keys(colorMap).forEach(category => {
+      const color = colorMap[category];
+      const svgIcon = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32">
+          <path fill="${color}" stroke="#fff" stroke-width="2" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5" fill="#fff"/>
+        </svg>
+      `;
 
-    return L.divIcon({
-      html: svgIcon,
-      className: 'custom-marker',
-      iconSize: [32, 32],
-      iconAnchor: [16, 32],
-      popupAnchor: [0, -32],
+      cache[category] = L.divIcon({
+        html: svgIcon,
+        className: 'custom-marker',
+        iconSize: [32, 32],
+        iconAnchor: [16, 32],
+        popupAnchor: [0, -32],
+      });
     });
-  };
 
-  // Icône pour la position de l'utilisateur
-  const userIcon = L.divIcon({
-    html: `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40">
-        <circle cx="12" cy="12" r="8" fill="#3b82f6" opacity="0.3"/>
-        <circle cx="12" cy="12" r="4" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
-      </svg>
-    `,
-    className: 'user-marker',
-    iconSize: [40, 40],
-    iconAnchor: [20, 20],
-  });
+    return cache;
+  }, []);
 
-  const handleMarkerClick = (offer: Offer) => {
+  // Créer des icônes personnalisées pour les catégories (optimisé avec cache)
+  const getMarkerIcon = useCallback((category: string) => {
+    return iconCache[category] || iconCache['Autres'];
+  }, [iconCache]);
+
+  // Icône pour la position de l'utilisateur (memo)
+  const userIcon = useMemo(() => {
+    const accuracy = userPosition?.accuracy || 0;
+    const radiusText = accuracy > 0 ? `±${Math.round(accuracy)}m` : '';
+    
+    return L.divIcon({
+      html: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40">
+          <circle cx="12" cy="12" r="8" fill="#3b82f6" opacity="0.3"/>
+          <circle cx="12" cy="12" r="4" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+        </svg>
+        ${radiusText ? `<div style="position:absolute;top:42px;left:50%;transform:translateX(-50%);font-size:10px;background:rgba(59,130,246,0.9);color:white;padding:2px 4px;border-radius:3px;white-space:nowrap;">${radiusText}</div>` : ''}
+      `,
+      className: 'user-marker',
+      iconSize: [40, 40],
+      iconAnchor: [20, 20],
+    });
+  }, [userPosition]);
+
+  const handleMarkerClick = useCallback((offer: Offer) => {
     setSelectedOffer(offer);
     if (onOfferClick) {
       onOfferClick(offer);
     }
-  };
+  }, [onOfferClick]);
 
-  const getDirections = (offer: Offer) => {
+  const getDirections = useCallback((offer: Offer) => {
     if (offer.latitude && offer.longitude) {
       const url = `https://www.google.com/maps/dir/?api=1&destination=${offer.latitude},${offer.longitude}`;
       window.open(url, '_blank');
     }
-  };
+  }, []);
 
   if (offersWithCoords.length === 0 && !userPosition) {
     return (
