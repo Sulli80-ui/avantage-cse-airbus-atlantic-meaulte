@@ -317,11 +317,20 @@ const App: React.FC = () => {
                 onEdit={handleEdit}
                 onDelete={handleDelete}
                 onToggleFavorite={toggleFavorite}
+                onShare={(offer) => setShareOffer(offer)}
                 distance={distance}
               />
             );
           })}
         </div>
+        
+        {shareOffer && (
+          <OfferShareModal 
+            offer={shareOffer}
+            isOpen={!!shareOffer}
+            onClose={() => setShareOffer(null)}
+          />
+        )}
         
         {filteredOffers.length === 0 && (
             <div className="text-center py-10 col-span-full">
