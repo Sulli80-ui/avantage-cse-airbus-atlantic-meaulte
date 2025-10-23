@@ -57,13 +57,17 @@ const App: React.FC = () => {
     }
   };
 
-  const handleFlyersDelete = (flyerIds: string[]) => {
+  const handleFlyersDelete = async (flyerIds: string[]) => {
     const confirmationMessage = flyerIds.length > 1
         ? `Êtes-vous sûr de vouloir supprimer ces ${flyerIds.length} flyers ?`
         : "Êtes-vous sûr de vouloir supprimer ce flyer ?";
     if (window.confirm(confirmationMessage)) {
-        deleteFlyers(flyerIds);
-        showToast(flyerIds.length > 1 ? `${flyerIds.length} flyers supprimés.` : "Flyer supprimé.");
+        try {
+            await deleteFlyers(flyerIds);
+            showToast(flyerIds.length > 1 ? `${flyerIds.length} flyers supprimés.` : "Flyer supprimé.");
+        } catch (error) {
+            showToast("Erreur lors de la suppression des flyers");
+        }
     }
   };
 
