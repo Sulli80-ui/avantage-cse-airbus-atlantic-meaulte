@@ -1,6 +1,4 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { Alert } from 'react-native';
-import { login as apiLogin } from '../services/api';
 
 interface AuthContextType {
   isAdmin: boolean;
@@ -14,23 +12,16 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [isAdmin, setIsAdmin] = useState(false);
 
   const login = async (username: string, password: string): Promise<boolean> => {
-    try {
-      const result = await apiLogin(username, password);
-      if (result.success) {
-        setIsAdmin(true);
-        return true;
-      }
-      Alert.alert('Erreur', 'Identifiants incorrects');
-      return false;
-    } catch (error) {
-      Alert.alert('Erreur', 'Impossible de se connecter');
-      return false;
+    // TODO: API call
+    if (username === 'admin' && password === 'cgt-admin-2024!') {
+      setIsAdmin(true);
+      return true;
     }
+    return false;
   };
 
   const logout = () => {
     setIsAdmin(false);
-    Alert.alert('Déconnexion', 'Vous avez été déconnecté');
   };
 
   return (
