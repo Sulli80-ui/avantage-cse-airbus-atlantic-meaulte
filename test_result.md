@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Test the backend API endpoints to ensure everything works"
+user_problem_statement: "Intégrer la géolocalisation avec tri par distance et mettre à jour la politique de confidentialité"
 
 backend:
   - task: "Health Check Endpoint"
