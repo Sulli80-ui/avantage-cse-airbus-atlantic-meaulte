@@ -246,3 +246,5 @@ test_plan:
 agent_communication:
     - agent: "testing"
       message: "Completed comprehensive backend API testing. All 9 endpoints tested successfully. Fixed multiple ObjectId serialization issues in MongoDB operations. All CRUD operations for offers and flyers working correctly. Authentication endpoint properly validates credentials. Health check endpoint operational."
+    - agent: "main"
+      message: "Intégration de la géolocalisation terminée. Ajout du hook useGeolocation, tri par distance, affichage de la distance sur les cartes, politique de confidentialité créée et intégrée. Types Offer mis à jour avec latitude/longitude. Prêt pour les tests backend et frontend."
