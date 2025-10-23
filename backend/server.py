@@ -164,6 +164,9 @@ async def create_flyer(flyer: Flyer):
     flyer_dict = flyer.dict(exclude={"id"})
     result = await flyers_collection.insert_one(flyer_dict)
     flyer_dict["id"] = str(result.inserted_id)
+    # Remove the MongoDB _id field if it exists to avoid serialization issues
+    if "_id" in flyer_dict:
+        del flyer_dict["_id"]
     return flyer_dict
 
 @app.delete("/api/flyers")
