@@ -39,6 +39,7 @@ const App: React.FC = () => {
   const [sortOrder, setSortOrder] = useState<SortOrder>('default');
   const [showFavorites, setShowFavorites] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [showAdminPanel, setShowAdminPanel] = useState(false);
 
   const showToast = (message: string) => {
     setToastMessage(message);
