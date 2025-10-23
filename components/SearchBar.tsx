@@ -67,7 +67,18 @@ const SearchBar: React.FC<SearchBarProps> = ({
                     <option value="newest">Trier par: Nouveautés</option>
                     <option value="alpha-asc">Trier par: A-Z</option>
                     <option value="alpha-desc">Trier par: Z-A</option>
+                    <option value="distance" disabled={!hasGeolocation}>Trier par: Distance {!hasGeolocation && '🔒'}</option>
                 </select>
+                {!hasGeolocation && onRequestLocation && (
+                  <button
+                    onClick={onRequestLocation}
+                    className="p-3 border border-slate-300 rounded-lg transition duration-200 bg-white/50 text-slate-600 hover:bg-blue-100 dark:bg-slate-700/50 dark:text-slate-300 dark:hover:bg-slate-600 dark:border-slate-600"
+                    title="Activer la géolocalisation"
+                    aria-label="Activer la géolocalisation"
+                  >
+                    📍
+                  </button>
+                )}
                 <button
                     onClick={() => setShowFavorites(!showFavorites)}
                     className={`p-3 border border-slate-300 rounded-lg transition duration-200 dark:border-slate-600 ${
