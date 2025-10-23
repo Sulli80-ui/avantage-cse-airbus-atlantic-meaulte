@@ -31,7 +31,14 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, onCancel, initialData }
         promotion: initialData.promotion,
         howTo: initialData.howTo,
         category: initialData.category,
+        backgroundImage: (initialData as any).backgroundImage || '',
       });
+      // Déterminer le type d'image
+      if ((initialData as any).backgroundImage) {
+        setImageType('background');
+      } else if (initialData.logoUrl) {
+        setImageType('logo');
+      }
     } else {
         setFormData({
             name: '',
@@ -41,6 +48,7 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, onCancel, initialData }
             promotion: '',
             howTo: '',
             category: OfferCategory.AUTRES,
+            backgroundImage: '',
         });
     }
   }, [initialData]);
@@ -48,6 +56,45 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, onCancel, initialData }
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Vérifier le type de fichier
+    if (!file.type.match(/image\/(png|jpeg|jpg)/)) {
+      alert('Seuls les fichiers PNG et JPEG sont acceptés');
+      return;
+    }
+
+    // Vérifier la taille (max 2MB)
+    if (file.size > 2 * 1024 * 1024) {
+      alert('L\'image ne doit pas dépasser 2MB');
+      return;
+    }
+
+    setUploading(true);
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64 = reader.result as string;
+      
+      if (imageType === 'logo') {
+        setFormData(prev => ({ ...prev, logoUrl: base64, backgroundImage: '' }));
+      } else {
+        setFormData(prev => ({ ...prev, backgroundImage: base64, logoUrl: '' }));
+      }
+      
+      setUploading(false);
+    };
+
+    reader.onerror = () => {
+      alert('Erreur lors de la lecture du fichier');
+      setUploading(false);
+    };
+
+    reader.readAsDataURL(file);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
