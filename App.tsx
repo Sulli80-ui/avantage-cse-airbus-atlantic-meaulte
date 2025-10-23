@@ -299,6 +299,15 @@ const App: React.FC = () => {
             onRequestLocation={requestLocation}
         />
 
+        <GeolocationStatus
+          position={position}
+          error={geoError}
+          loading={geoLoading}
+          permission={permission}
+          onRequestLocation={requestLocation}
+          onClearCache={clearCache}
+        />
+
         {isAdmin && !isFormVisible && (
           <div className="mb-6 text-center">
             <button
