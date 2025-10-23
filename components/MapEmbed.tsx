@@ -1,13 +1,17 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
+import { Offer } from '../types';
+
+// Lazy load pour optimiser les performances
+const InteractiveMap = lazy(() => import('./InteractiveMap'));
 
 interface MapEmbedProps {
   isVisible: boolean;
   onToggle: () => void;
+  offers: Offer[];
+  userPosition: { latitude: number; longitude: number } | null;
 }
 
-const MapEmbed: React.FC<MapEmbedProps> = ({ isVisible, onToggle }) => {
-  const mapUrl = "https://www.google.com/maps/d/embed?mid=1RkF3wMbt2odi_UCSZFLY-MEUZJPFBEY";
-
+const MapEmbed: React.FC<MapEmbedProps> = ({ isVisible, onToggle, offers, userPosition }) => {
   return (
     <div className="mb-8 bg-slate-100/80 p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 dark:bg-slate-800/60 dark:border-slate-700/80">
       <button
@@ -16,7 +20,7 @@ const MapEmbed: React.FC<MapEmbedProps> = ({ isVisible, onToggle }) => {
         aria-expanded={isVisible}
         aria-controls="map-container"
       >
-        <span>Carte interactive des partenaires</span>
+        <span>🗺️ Carte interactive des partenaires</span>
         <svg
           className={`h-6 w-6 transform transition-transform duration-300 ${isVisible ? 'rotate-180' : ''}`}
           xmlns="http://www.w3.org/2000/svg"
@@ -28,17 +32,21 @@ const MapEmbed: React.FC<MapEmbedProps> = ({ isVisible, onToggle }) => {
         </svg>
       </button>
       {isVisible && (
-        <div id="map-container" className="mt-4 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700" style={{ height: '50vh', minHeight: '400px' }}>
-          <iframe
-            src={mapUrl}
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            allowFullScreen={true}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Carte interactive des partenaires CSE Airbus Atlantic"
-          ></iframe>
+        <div id="map-container" className="mt-4">
+          <Suspense fallback={
+            <div className="bg-slate-200 dark:bg-slate-700 rounded-lg flex items-center justify-center" style={{ height: '500px' }}>
+              <div className="text-center">
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-rose-600 mx-auto mb-4"></div>
+                <p className="text-slate-600 dark:text-slate-400">Chargement de la carte...</p>
+              </div>
+            </div>
+          }>
+            <InteractiveMap 
+              offers={offers}
+              userPosition={userPosition}
+              height="500px"
+            />
+          </Suspense>
         </div>
       )}
     </div>
