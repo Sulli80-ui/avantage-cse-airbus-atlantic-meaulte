@@ -107,7 +107,7 @@ async def login(credentials: LoginRequest):
 async def get_offers():
     offers = await offers_collection.find().to_list(None)
     for offer in offers:
-        offer["id"] = offer["_id"]
+        offer["id"] = str(offer["_id"])
         del offer["_id"]
     return offers
 
