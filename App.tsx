@@ -247,7 +247,12 @@ const App: React.FC = () => {
         
         <FlyerSlider flyers={flyers} isAdmin={isAdmin} onDeleteSelected={handleFlyersDelete} onAdd={handleAddNewFlyer} />
 
-        <MapEmbed isVisible={isMapVisible} onToggle={() => setIsMapVisible(!isMapVisible)} />
+        <MapEmbed 
+          isVisible={isMapVisible} 
+          onToggle={() => setIsMapVisible(!isMapVisible)} 
+          offers={offers}
+          userPosition={position}
+        />
         
         <div className="flex border-b border-slate-200 dark:border-slate-700 mb-6">
           <button 
