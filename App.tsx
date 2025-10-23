@@ -274,6 +274,8 @@ const App: React.FC = () => {
             setSortOrder={(order) => setSortOrder(order as SortOrder)}
             showFavorites={showFavorites}
             setShowFavorites={setShowFavorites}
+            hasGeolocation={!!position}
+            onRequestLocation={requestLocation}
         />
 
         {isAdmin && activeView === 'all' && !isFormVisible && (
