@@ -1,5 +1,6 @@
 // API Service for backend communication
-const API_URL = 'http://localhost:8001';
+// Use relative paths - the proxy will redirect /api/* to port 8001
+const API_URL = '';
 
 export interface Offer {
   id: string;
