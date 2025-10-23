@@ -40,6 +40,22 @@ const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdi
                   </div>
                 )}
             </div>
+            {offer.logoUrl && (
+                <div className="flex-shrink-0 w-16 h-16 bg-white dark:bg-slate-700 rounded-lg p-2 shadow-sm border border-slate-200 dark:border-slate-600">
+                    <img 
+                        src={offer.logoUrl} 
+                        alt={`Logo ${offer.name}`} 
+                        className="w-full h-full object-contain"
+                        onError={(e) => {
+                            // Si l'image ne charge pas, afficher les initiales
+                            const parent = e.currentTarget.parentElement;
+                            if (parent) {
+                                parent.innerHTML = `<div class="w-full h-full flex items-center justify-center text-rose-600 dark:text-rose-400 font-bold text-lg">${offer.name.substring(0, 2).toUpperCase()}</div>`;
+                            }
+                        }}
+                    />
+                </div>
+            )}
         </div>
         <div className="space-y-3 text-slate-600 dark:text-slate-300">
           <div className="flex items-start">
