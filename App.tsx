@@ -66,7 +66,7 @@ const App: React.FC = () => {
 
   const handleLogin = async (password: string, username: string) => {
     try {
-      const response = await fetch('http://localhost:8001/api/auth/login', {
+      const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
