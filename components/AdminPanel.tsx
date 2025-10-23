@@ -12,7 +12,7 @@ interface AdminPanelProps {
 
 const AdminPanel: React.FC<AdminPanelProps> = ({ onClose, isAdmin }) => {
   const [activeTab, setActiveTab] = useState<'offers' | 'flyers'>('offers');
-  const { offers, deleteOffer, refreshOffers } = useOffers();
+  const { offers, addOffer, updateOffer, deleteOffer, refreshOffers } = useOffers();
   const { flyers, deleteFlyers, refreshFlyers } = useFlyers();
   const [editingOffer, setEditingOffer] = useState<Offer | null>(null);
   const [showForm, setShowForm] = useState(false);
