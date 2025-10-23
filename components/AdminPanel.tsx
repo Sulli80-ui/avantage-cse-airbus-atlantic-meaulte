@@ -200,7 +200,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose, isAdmin }) => {
               {/* Add Flyer Form */}
               <div className="mb-6 bg-gray-50 p-6 rounded-lg border-2 border-rose-200">
                 <h3 className="text-lg font-bold text-gray-900 mb-4">Ajouter un nouveau flyer</h3>
-                <FlyerForm onComplete={() => refreshFlyers()} />
+                <SimpleFlyerForm onComplete={() => refreshFlyers()} />
               </div>
 
               {/* Flyers Grid */}
