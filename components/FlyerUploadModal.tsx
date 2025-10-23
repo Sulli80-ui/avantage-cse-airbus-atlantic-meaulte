@@ -69,8 +69,15 @@ const FlyerUploadModal: React.FC<FlyerUploadModalProps> = ({ onClose, onSubmit }
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!imageFile || !altText.trim()) {
-      setError('Veuillez remplir tous les champs');
+    if (flyers.length === 0) {
+      setError('Veuillez sélectionner au moins une image');
+      return;
+    }
+
+    // Vérifier que tous les flyers ont une description
+    const hasEmptyAltText = flyers.some(f => !f.altText.trim());
+    if (hasEmptyAltText) {
+      setError('Veuillez ajouter une description pour chaque flyer');
       return;
     }
 
@@ -78,20 +85,13 @@ const FlyerUploadModal: React.FC<FlyerUploadModalProps> = ({ onClose, onSubmit }
     setError('');
 
     try {
-      // Convertir l'image en base64
-      const reader = new FileReader();
-      reader.onloadend = async () => {
-        try {
-          await onSubmit(reader.result as string, altText);
-          onClose();
-        } catch (err) {
-          setError('Erreur lors de l\'ajout du flyer');
-          setIsSubmitting(false);
-        }
-      };
-      reader.readAsDataURL(imageFile);
+      // Envoyer chaque flyer
+      for (const flyer of flyers) {
+        await onSubmit(flyer.previewUrl, flyer.altText);
+      }
+      onClose();
     } catch (err) {
-      setError('Erreur lors de la lecture du fichier');
+      setError('Erreur lors de l\'ajout des flyers');
       setIsSubmitting(false);
     }
   };
