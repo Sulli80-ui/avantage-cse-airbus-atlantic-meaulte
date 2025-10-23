@@ -193,23 +193,67 @@ async def toggle_favorite(data: FavoriteToggle):
 
 # Initialize default data
 async def initialize_default_data():
-    # This will be populated with initial data from constants
-    initial_offers = []  # Will be populated
-    initial_flyers = [
-        {
-            "_id": "flyer-1",
-            "imageUrl": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD...",
-            "altText": "Flyer promotionnel pour un voyage organisé par le CSE."
-        },
-        {
-            "_id": "flyer-2",
-            "imageUrl": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD...",
-            "altText": "Flyer pour l'arbre de Noël du CSE avec des informations sur l'événement."
-        }
-    ]
+    # Check if flyers already exist
+    flyers_count = await flyers_collection.count_documents({})
+    if flyers_count == 0:
+        initial_flyers = [
+            {
+                "_id": "flyer-1",
+                "imageUrl": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD...",
+                "altText": "Flyer promotionnel pour un voyage organisé par le CSE."
+            },
+            {
+                "_id": "flyer-2",
+                "imageUrl": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD...",
+                "altText": "Flyer pour l'arbre de Noël du CSE avec des informations sur l'événement."
+            }
+        ]
+        try:
+            await flyers_collection.insert_many(initial_flyers)
+        except Exception as e:
+            logger.warning(f"Flyers already exist: {e}")
     
-    if initial_flyers:
-        await flyers_collection.insert_many(initial_flyers)
+    #  Add sample offers if none exist
+    offers_count = await offers_collection.count_documents({})
+    if offers_count == 0:
+        sample_offers = [
+            {
+                "_id": "1",
+                "name": "C & Co Concept Store",
+                "address": "19 Rue Lamarck, 80300 Albert",
+                "phone": None,
+                "promotion": "20% de réduction sur les produits du magasin",
+                "howTo": "Sur présentation du badge CSE Airbus Atlantic",
+                "category": "Commerce",
+                "createdAt": "2024-01-01T00:00:00"
+            },
+            {
+                "_id": "2",
+                "name": "Burger King Albert",
+                "address": "202 Avenue du Général Faidherbe, 80300 Albert",
+                "phone": "03 75 13 03 16",
+                "promotion": "10% de réduction sur votre commande",
+                "howTo": "Sur présentation du badge CSE",
+                "category": "Restauration",
+                "logoUrl": "https://logo.clearbit.com/burgerking.fr",
+                "createdAt": "2024-01-02T00:00:00"
+            },
+            {
+                "_id": "3",
+                "name": "Le Casino à Albert",
+                "address": "39 Rue Jeanne d'Harcourt, 80300 Albert",
+                "phone": None,
+                "promotion": "Actifs: 4,50€ (au lieu de 6,50€)",
+                "howTo": "1 billet par personne par semaine",
+                "category": "Billetterie",
+                "createdAt": "2024-01-03T00:00:00"
+            }
+        ]
+        try:
+            await offers_collection.insert_many(sample_offers)
+            logger.info(f"Inserted {len(sample_offers)} sample offers")
+        except Exception as e:
+            logger.warning(f"Offers already exist: {e}")
     
     logger.info("Default data initialized")
 
