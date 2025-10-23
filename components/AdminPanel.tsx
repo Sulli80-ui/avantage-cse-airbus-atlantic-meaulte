@@ -139,11 +139,13 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose, isAdmin }) => {
                     </button>
                   </div>
                   <OfferForm
-                    existingOffer={editingOffer || undefined}
-                    onComplete={() => {
+                    initialData={editingOffer || undefined}
+                    onSubmit={async (offer) => {
+                      // Implementation ici
+                    }}
+                    onCancel={() => {
                       setShowForm(false);
                       setEditingOffer(null);
-                      refreshOffers();
                     }}
                   />
                 </div>
