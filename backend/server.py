@@ -139,7 +139,13 @@ async def update_offer(offer_id: str, offer: Offer):
 
 @app.delete("/api/offers/{offer_id}")
 async def delete_offer(offer_id: str):
-    result = await offers_collection.delete_one({"_id": offer_id})
+    try:
+        # Convert string ID to ObjectId for MongoDB query
+        object_id = ObjectId(offer_id)
+    except:
+        raise HTTPException(status_code=400, detail="Invalid offer ID format")
+    
+    result = await offers_collection.delete_one({"_id": object_id})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Offer not found")
     return {"success": True, "message": "Offer deleted"}
