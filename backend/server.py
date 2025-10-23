@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 from typing import List, Optional
 from datetime import datetime
 from dotenv import load_dotenv
+from bson import ObjectId
 import os
 import logging
 
