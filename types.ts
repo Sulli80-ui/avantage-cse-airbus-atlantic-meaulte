@@ -19,6 +19,7 @@ export interface Offer {
   howTo: string;
   category: OfferCategory;
   logoUrl?: string;
+  backgroundImage?: string;
   createdAt?: string;
   latitude?: number;
   longitude?: number;
