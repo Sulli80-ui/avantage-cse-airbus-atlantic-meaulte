@@ -104,7 +104,10 @@ const App: React.FC = () => {
       setEditingOffer(offer);
       setIsFormVisible(true);
       setShowAdminPanel(false); // Fermer le panneau Admin pour afficher le formulaire
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast("📝 Modification de l'offre - Formulaire ouvert en haut de la page");
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 100);
   };
   
   const handleDelete = (offerId: string) => {
