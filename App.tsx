@@ -15,6 +15,7 @@ import Toast from './components/Toast';
 import PWAInstallPrompt from './components/PWAInstallPrompt';
 import OfferShareModal from './components/OfferShareModal';
 import NotificationManager from './components/NotificationManager';
+import GeolocationStatus from './components/GeolocationStatus';
 import { useOffers } from './hooks/useOffers';
 import { useFlyers } from './hooks/useFlyers';
 import { useFavorites } from './hooks/useFavorites';
