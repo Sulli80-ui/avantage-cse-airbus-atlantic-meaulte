@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """
 Backend API Testing Script for CSE Airbus Atlantic App
-Tests all backend endpoints to ensure proper functionality
+Tests all backend endpoints including geolocation functionality
 """
 
 import requests
 import json
 import sys
+import os
 from datetime import datetime
 
-# Backend URL from environment configuration
-BACKEND_URL = "https://mobile-benefits.preview.emergentagent.com"
+# Get backend URL from environment
+BACKEND_URL = os.getenv('EXPO_PUBLIC_BACKEND_URL', 'https://mobile-benefits.preview.emergentagent.com')
 API_BASE = f"{BACKEND_URL}/api"
 
 class BackendTester:
