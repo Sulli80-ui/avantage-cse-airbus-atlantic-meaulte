@@ -1,0 +1,37 @@
+/* Leaflet CSS - nécessaire pour afficher la carte correctement */
+@import 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+
+/* Custom styles pour les marqueurs Leaflet */
+.custom-marker {
+  background: none;
+  border: none;
+}
+
+.user-marker {
+  background: none;
+  border: none;
+}
+
+/* Animations pour la carte */
+.leaflet-marker-icon {
+  transition: transform 0.2s ease;
+}
+
+.leaflet-marker-icon:hover {
+  transform: scale(1.1);
+  z-index: 1000 !important;
+}
+
+/* Style pour les popups Leaflet */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.leaflet-popup-tip {
+  display: none !important;
+}
+
+.leaflet-container {
+  font-family: 'Inter', sans-serif;
+}
