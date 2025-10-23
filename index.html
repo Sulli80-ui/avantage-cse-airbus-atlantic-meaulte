@@ -96,5 +96,34 @@
     <div id="root"></div>
     <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
     <script type="module" src="/index.tsx"></script>
+    
+    <!-- Service Worker Registration for PWA -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('✅ Service Worker enregistré:', registration.scope);
+              
+              // Vérifier les mises à jour toutes les heures
+              setInterval(() => {
+                registration.update();
+              }, 3600000);
+            })
+            .catch((error) => {
+              console.error('❌ Erreur Service Worker:', error);
+            });
+        });
+      }
+      
+      // Détecter quand l'app peut être installée
+      let deferredPrompt;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        // Afficher un bouton d'installation personnalisé si désiré
+        console.log('📱 App peut être installée');
+      });
+    </script>
   </body>
 </html>
