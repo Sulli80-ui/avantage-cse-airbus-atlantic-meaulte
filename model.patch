@@ -1,94 +1,339 @@
-diff --git a/hooks/useFlyers.ts b/hooks/useFlyers.ts
-index aee3f19..0c1556b 100644
---- a/hooks/useFlyers.ts
-+++ b/hooks/useFlyers.ts
-@@ -1,51 +1,51 @@
--import { useState, useEffect, useCallback } from 'react';
-+import { useState, useCallback, useEffect } from 'react';
- import { Flyer } from '../types';
--import { INITIAL_FLYERS } from '../constants';
--
--const FLYERS_STORAGE_KEY = 'cse-app-flyers';
-+import * as api from '../services/api';
+diff --git a/backend/server.py b/backend/server.py
+index 3e8ca97..fd88d23 100644
+--- a/backend/server.py
++++ b/backend/server.py
+@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
+ from typing import List, Optional
+ from datetime import datetime
+ from dotenv import load_dotenv
++from bson import ObjectId
+ import os
+ import logging
  
- export const useFlyers = () => {
--  const [flyers, setFlyers] = useState<Flyer[]>(() => {
-+  const [flyers, setFlyers] = useState<Flyer[]>([]);
-+  const [loading, setLoading] = useState(true);
-+  const [error, setError] = useState<string | null>(null);
+@@ -106,7 +107,7 @@ async def login(credentials: LoginRequest):
+ async def get_offers():
+     offers = await offers_collection.find().to_list(None)
+     for offer in offers:
+-        offer["id"] = offer["_id"]
++        offer["id"] = str(offer["_id"])
+         del offer["_id"]
+     return offers
+ 
+@@ -122,8 +123,14 @@ async def create_offer(offer: Offer):
+ @app.put("/api/offers/{offer_id}")
+ async def update_offer(offer_id: str, offer: Offer):
+     offer_dict = offer.dict(exclude={"id"})
++    try:
++        # Convert string ID to ObjectId for MongoDB query
++        object_id = ObjectId(offer_id)
++    except:
++        raise HTTPException(status_code=400, detail="Invalid offer ID format")
++    
+     result = await offers_collection.update_one(
+-        {"_id": offer_id},
++        {"_id": object_id},
+         {"$set": offer_dict}
+     )
+     if result.modified_count == 0:
+@@ -132,7 +139,13 @@ async def update_offer(offer_id: str, offer: Offer):
+ 
+ @app.delete("/api/offers/{offer_id}")
+ async def delete_offer(offer_id: str):
+-    result = await offers_collection.delete_one({"_id": offer_id})
++    try:
++        # Convert string ID to ObjectId for MongoDB query
++        object_id = ObjectId(offer_id)
++    except:
++        raise HTTPException(status_code=400, detail="Invalid offer ID format")
++    
++    result = await offers_collection.delete_one({"_id": object_id})
+     if result.deleted_count == 0:
+         raise HTTPException(status_code=404, detail="Offer not found")
+     return {"success": True, "message": "Offer deleted"}
+@@ -142,7 +155,7 @@ async def delete_offer(offer_id: str):
+ async def get_flyers():
+     flyers = await flyers_collection.find().to_list(None)
+     for flyer in flyers:
+-        flyer["id"] = flyer["_id"]
++        flyer["id"] = str(flyer["_id"])
+         del flyer["_id"]
+     return flyers
+ 
+@@ -151,11 +164,20 @@ async def create_flyer(flyer: Flyer):
+     flyer_dict = flyer.dict(exclude={"id"})
+     result = await flyers_collection.insert_one(flyer_dict)
+     flyer_dict["id"] = str(result.inserted_id)
++    # Remove the MongoDB _id field if it exists to avoid serialization issues
++    if "_id" in flyer_dict:
++        del flyer_dict["_id"]
+     return flyer_dict
+ 
+ @app.delete("/api/flyers")
+ async def delete_flyers(flyer_ids: List[str]):
+-    result = await flyers_collection.delete_many({"_id": {"$in": flyer_ids}})
++    try:
++        # Convert string IDs to ObjectIds for MongoDB query
++        object_ids = [ObjectId(flyer_id) for flyer_id in flyer_ids]
++    except:
++        raise HTTPException(status_code=400, detail="Invalid flyer ID format")
++    
++    result = await flyers_collection.delete_many({"_id": {"$in": object_ids}})
+     return {"success": True, "deleted_count": result.deleted_count}
+ 
+ # Favorites endpoints
+diff --git a/model.patch b/model.patch
+index dac5637..e69de29 100644
+--- a/model.patch
++++ b/model.patch
+@@ -1,94 +0,0 @@
+-diff --git a/hooks/useFlyers.ts b/hooks/useFlyers.ts
+-index aee3f19..0c1556b 100644
+---- a/hooks/useFlyers.ts
+-+++ b/hooks/useFlyers.ts
+-@@ -1,51 +1,51 @@
+--import { useState, useEffect, useCallback } from 'react';
+-+import { useState, useCallback, useEffect } from 'react';
+- import { Flyer } from '../types';
+--import { INITIAL_FLYERS } from '../constants';
+--
+--const FLYERS_STORAGE_KEY = 'cse-app-flyers';
+-+import * as api from '../services/api';
+- 
+- export const useFlyers = () => {
+--  const [flyers, setFlyers] = useState<Flyer[]>(() => {
+-+  const [flyers, setFlyers] = useState<Flyer[]>([]);
+-+  const [loading, setLoading] = useState(true);
+-+  const [error, setError] = useState<string | null>(null);
+-+
+-+  // Fetch flyers from API
+-+  const fetchFlyers = useCallback(async () => {
+-     try {
+--      const storedFlyers = window.localStorage.getItem(FLYERS_STORAGE_KEY);
+--      if (storedFlyers) {
+--        const parsedFlyers = JSON.parse(storedFlyers);
+--        // Add validation to ensure we're dealing with an array
+--        if (Array.isArray(parsedFlyers)) {
+--          return parsedFlyers;
+--        }
+--      }
+--    } catch (error) {
+--      console.error("Failed to parse flyers from localStorage", error);
+--      // If parsing fails, the data is likely corrupt, so we clear it.
+--      window.localStorage.removeItem(FLYERS_STORAGE_KEY);
+-+      setLoading(true);
+-+      setError(null);
+-+      const data = await api.getFlyers();
+-+      setFlyers(data);
+-+    } catch (err) {
+-+      setError((err as Error).message);
+-+      console.error('Error fetching flyers:', err);
+-+    } finally {
+-+      setLoading(false);
+-     }
+--    return INITIAL_FLYERS;
+--  });
+-+  }, []);
+- 
+-   useEffect(() => {
+-+    fetchFlyers();
+-+  }, [fetchFlyers]);
+-+
+-+  const addFlyer = useCallback(async (flyer: Omit<Flyer, 'id'>) => {
+-     try {
+--      window.localStorage.setItem(FLYERS_STORAGE_KEY, JSON.stringify(flyers));
+--    } catch (error) {
+--      console.error("Failed to save flyers to localStorage", error);
+-+      const newFlyer = await api.createFlyer(flyer);
+-+      setFlyers(prevFlyers => [...prevFlyers, newFlyer]);
+-+      return newFlyer;
+-+    } catch (err) {
+-+      console.error('Error adding flyer:', err);
+-+      throw err;
+-     }
+--  }, [flyers]);
+--
+--  const addFlyer = useCallback((flyerData: Omit<Flyer, 'id'>) => {
+--    setFlyers(prevFlyers => {
+--      const newFlyer: Flyer = {
+--        id: crypto.randomUUID(),
+--        imageUrl: flyerData.imageUrl,
+--        altText: flyerData.altText,
+--      };
+--      // Prepend new flyer to show it first
+--      return [newFlyer, ...prevFlyers];
+--    });
+-   }, []);
+- 
+--  const deleteFlyers = useCallback((flyerIds: string[]) => {
+--    setFlyers(prevFlyers => prevFlyers.filter(flyer => !flyerIds.includes(flyer.id)));
+-+  const deleteFlyers = useCallback(async (flyerIds: string[]) => {
+-+    try {
+-+      await api.deleteFlyers(flyerIds);
+-+      setFlyers(prevFlyers => prevFlyers.filter(flyer => !flyerIds.includes(flyer.id)));
+-+    } catch (err) {
+-+      console.error('Error deleting flyers:', err);
+-+      throw err;
+-+    }
+-   }, []);
+- 
+--  return { flyers, addFlyer, deleteFlyers };
+-+  return { flyers, loading, error, addFlyer, deleteFlyers, refreshFlyers: fetchFlyers };
+- };
+-\ No newline at end of file
+diff --git a/test_result.md b/test_result.md
+index 187cba4..4ad5f14 100644
+--- a/test_result.md
++++ b/test_result.md
+@@ -100,4 +100,149 @@
+ 
+ #====================================================================================================
+ # Testing Data - Main Agent and testing sub agent both should log testing data below this section
+-#====================================================================================================
+\ No newline at end of file
++#====================================================================================================
 +
-+  // Fetch flyers from API
-+  const fetchFlyers = useCallback(async () => {
-     try {
--      const storedFlyers = window.localStorage.getItem(FLYERS_STORAGE_KEY);
--      if (storedFlyers) {
--        const parsedFlyers = JSON.parse(storedFlyers);
--        // Add validation to ensure we're dealing with an array
--        if (Array.isArray(parsedFlyers)) {
--          return parsedFlyers;
--        }
--      }
--    } catch (error) {
--      console.error("Failed to parse flyers from localStorage", error);
--      // If parsing fails, the data is likely corrupt, so we clear it.
--      window.localStorage.removeItem(FLYERS_STORAGE_KEY);
-+      setLoading(true);
-+      setError(null);
-+      const data = await api.getFlyers();
-+      setFlyers(data);
-+    } catch (err) {
-+      setError((err as Error).message);
-+      console.error('Error fetching flyers:', err);
-+    } finally {
-+      setLoading(false);
-     }
--    return INITIAL_FLYERS;
--  });
-+  }, []);
- 
-   useEffect(() => {
-+    fetchFlyers();
-+  }, [fetchFlyers]);
++user_problem_statement: "Test the backend API endpoints to ensure everything works"
 +
-+  const addFlyer = useCallback(async (flyer: Omit<Flyer, 'id'>) => {
-     try {
--      window.localStorage.setItem(FLYERS_STORAGE_KEY, JSON.stringify(flyers));
--    } catch (error) {
--      console.error("Failed to save flyers to localStorage", error);
-+      const newFlyer = await api.createFlyer(flyer);
-+      setFlyers(prevFlyers => [...prevFlyers, newFlyer]);
-+      return newFlyer;
-+    } catch (err) {
-+      console.error('Error adding flyer:', err);
-+      throw err;
-     }
--  }, [flyers]);
--
--  const addFlyer = useCallback((flyerData: Omit<Flyer, 'id'>) => {
--    setFlyers(prevFlyers => {
--      const newFlyer: Flyer = {
--        id: crypto.randomUUID(),
--        imageUrl: flyerData.imageUrl,
--        altText: flyerData.altText,
--      };
--      // Prepend new flyer to show it first
--      return [newFlyer, ...prevFlyers];
--    });
-   }, []);
- 
--  const deleteFlyers = useCallback((flyerIds: string[]) => {
--    setFlyers(prevFlyers => prevFlyers.filter(flyer => !flyerIds.includes(flyer.id)));
-+  const deleteFlyers = useCallback(async (flyerIds: string[]) => {
-+    try {
-+      await api.deleteFlyers(flyerIds);
-+      setFlyers(prevFlyers => prevFlyers.filter(flyer => !flyerIds.includes(flyer.id)));
-+    } catch (err) {
-+      console.error('Error deleting flyers:', err);
-+      throw err;
-+    }
-   }, []);
- 
--  return { flyers, addFlyer, deleteFlyers };
-+  return { flyers, loading, error, addFlyer, deleteFlyers, refreshFlyers: fetchFlyers };
- };
++backend:
++  - task: "Health Check Endpoint"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: true
++          agent: "testing"
++          comment: "Health endpoint working correctly - returns healthy status with timestamp"
++
++  - task: "Authentication Login Endpoint"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: true
++          agent: "testing"
++          comment: "Auth login working correctly - valid credentials accepted, invalid credentials rejected with 401"
++
++  - task: "Get Offers Endpoint"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: false
++          agent: "testing"
++          comment: "Initial test failed with 500 error due to ObjectId serialization issues"
++        - working: true
++          agent: "testing"
++          comment: "Fixed ObjectId serialization by converting _id to string in response - now returns list of offers correctly"
++
++  - task: "Create Offer Endpoint"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: true
++          agent: "testing"
++          comment: "Create offer working correctly - accepts offer data and returns created offer with ID"
++
++  - task: "Update Offer Endpoint"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: false
++          agent: "testing"
++          comment: "Initial test failed with 404 error due to incorrect ObjectId handling in MongoDB queries"
++        - working: true
++          agent: "testing"
++          comment: "Fixed by converting string ID to ObjectId before MongoDB query - now updates offers correctly"
++
++  - task: "Delete Offer Endpoint"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: false
++          agent: "testing"
++          comment: "Initial test failed with 404 error due to incorrect ObjectId handling in MongoDB queries"
++        - working: true
++          agent: "testing"
++          comment: "Fixed by converting string ID to ObjectId before MongoDB query - now deletes offers correctly"
++
++  - task: "Get Flyers Endpoint"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: false
++          agent: "testing"
++          comment: "Initial test failed with 500 error due to ObjectId serialization issues"
++        - working: true
++          agent: "testing"
++          comment: "Fixed ObjectId serialization by converting _id to string in response - now returns list of flyers correctly"
++
++  - task: "Create Flyer Endpoint"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: false
++          agent: "testing"
++          comment: "Initial test failed with 500 error due to ObjectId serialization in response"
++        - working: true
++          agent: "testing"
++          comment: "Fixed by removing _id field from response dict to avoid ObjectId serialization issues - now creates flyers correctly"
++
++  - task: "Delete Flyers Endpoint"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: true
++          agent: "testing"
++          comment: "Fixed ObjectId conversion for bulk delete operations - now deletes flyers correctly using array of IDs"
++
++frontend:
++
++metadata:
++  created_by: "testing_agent"
++  version: "1.0"
++  test_sequence: 1
++  run_ui: false
++
++test_plan:
++  current_focus:
++    - "All backend API endpoints tested and working"
++  stuck_tasks: []
++  test_all: true
++  test_priority: "high_first"
++
++agent_communication:
++    - agent: "testing"
++      message: "Completed comprehensive backend API testing. All 9 endpoints tested successfully. Fixed multiple ObjectId serialization issues in MongoDB operations. All CRUD operations for offers and flyers working correctly. Authentication endpoint properly validates credentials. Health check endpoint operational."
 \ No newline at end of file
