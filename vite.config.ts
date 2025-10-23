@@ -12,6 +12,12 @@ export default defineConfig(({ mode }) => {
           clientPort: 443,
           host: 'b5775608-1fff-43f1-bf62-9b59011ac0f5.preview.emergentagent.com',
         },
+        proxy: {
+          '/api': {
+            target: 'http://localhost:8001',
+            changeOrigin: true,
+          }
+        }
       },
       plugins: [react()],
       define: {
