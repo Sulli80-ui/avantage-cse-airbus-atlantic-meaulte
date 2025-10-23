@@ -14,6 +14,7 @@ import FlyerUploadModal from './components/FlyerUploadModal';
 import Toast from './components/Toast';
 import PWAInstallPrompt from './components/PWAInstallPrompt';
 import OfferShareModal from './components/OfferShareModal';
+import NotificationManager from './components/NotificationManager';
 import { useOffers } from './hooks/useOffers';
 import { useFlyers } from './hooks/useFlyers';
 import { useFavorites } from './hooks/useFavorites';
