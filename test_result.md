@@ -101,3 +101,148 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Test the backend API endpoints to ensure everything works"
+
+backend:
+  - task: "Health Check Endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Health endpoint working correctly - returns healthy status with timestamp"
+
+  - task: "Authentication Login Endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Auth login working correctly - valid credentials accepted, invalid credentials rejected with 401"
+
+  - task: "Get Offers Endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: false
+          agent: "testing"
+          comment: "Initial test failed with 500 error due to ObjectId serialization issues"
+        - working: true
+          agent: "testing"
+          comment: "Fixed ObjectId serialization by converting _id to string in response - now returns list of offers correctly"
+
+  - task: "Create Offer Endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Create offer working correctly - accepts offer data and returns created offer with ID"
+
+  - task: "Update Offer Endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: false
+          agent: "testing"
+          comment: "Initial test failed with 404 error due to incorrect ObjectId handling in MongoDB queries"
+        - working: true
+          agent: "testing"
+          comment: "Fixed by converting string ID to ObjectId before MongoDB query - now updates offers correctly"
+
+  - task: "Delete Offer Endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: false
+          agent: "testing"
+          comment: "Initial test failed with 404 error due to incorrect ObjectId handling in MongoDB queries"
+        - working: true
+          agent: "testing"
+          comment: "Fixed by converting string ID to ObjectId before MongoDB query - now deletes offers correctly"
+
+  - task: "Get Flyers Endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: false
+          agent: "testing"
+          comment: "Initial test failed with 500 error due to ObjectId serialization issues"
+        - working: true
+          agent: "testing"
+          comment: "Fixed ObjectId serialization by converting _id to string in response - now returns list of flyers correctly"
+
+  - task: "Create Flyer Endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: false
+          agent: "testing"
+          comment: "Initial test failed with 500 error due to ObjectId serialization in response"
+        - working: true
+          agent: "testing"
+          comment: "Fixed by removing _id field from response dict to avoid ObjectId serialization issues - now creates flyers correctly"
+
+  - task: "Delete Flyers Endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Fixed ObjectId conversion for bulk delete operations - now deletes flyers correctly using array of IDs"
+
+frontend:
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "All backend API endpoints tested and working"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "testing"
+      message: "Completed comprehensive backend API testing. All 9 endpoints tested successfully. Fixed multiple ObjectId serialization issues in MongoDB operations. All CRUD operations for offers and flyers working correctly. Authentication endpoint properly validates credentials. Health check endpoint operational."
