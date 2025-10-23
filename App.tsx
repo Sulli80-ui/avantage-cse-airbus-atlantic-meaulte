@@ -32,6 +32,7 @@ const App: React.FC = () => {
   const { favorites, toggleFavorite } = useFavorites();
   const [theme, toggleTheme] = useTheme();
   const { position, error: geoError, loading: geoLoading, requestLocation } = useGeolocation();
+  const { sendOfferNotification, sendNotification } = useNotifications();
   
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<OfferCategory | null>(null);
