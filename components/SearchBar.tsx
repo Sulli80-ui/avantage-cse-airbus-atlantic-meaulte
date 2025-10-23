@@ -23,7 +23,9 @@ const SearchBar: React.FC<SearchBarProps> = ({
   selectedCategory, setSelectedCategory, 
   showCategories, 
   sortOrder, setSortOrder,
-  showFavorites, setShowFavorites
+  showFavorites, setShowFavorites,
+  hasGeolocation = false,
+  onRequestLocation
 }) => {
   const [isExpanded, setIsExpanded] = useState(true);
   const lastScrollY = useRef(0);
