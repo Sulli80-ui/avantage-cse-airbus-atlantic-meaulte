@@ -229,8 +229,9 @@ const App: React.FC = () => {
   const handleLoginSuccess = () => {
     setIsAdmin(true);
     setShowLogin(false);
-    setShowAdminPanel(true);
+    setShowAdminPanel(false); // Ne pas ouvrir automatiquement le panneau Admin
     setLoginError(null);
+    showToast("✅ Connecté en tant qu'administrateur ! Vous pouvez maintenant modifier les offres.");
   };
 
   return (
