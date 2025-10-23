@@ -5,38 +5,65 @@ interface FlyerUploadModalProps {
   onSubmit: (imageUrl: string, altText: string) => Promise<void>;
 }
 
+interface FlyerPreview {
+  file: File;
+  previewUrl: string;
+  altText: string;
+}
+
 const FlyerUploadModal: React.FC<FlyerUploadModalProps> = ({ onClose, onSubmit }) => {
-  const [imageFile, setImageFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string>('');
-  const [altText, setAltText] = useState('');
+  const [flyers, setFlyers] = useState<FlyerPreview[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
 
-    // Vérifier le type de fichier
-    if (!file.type.match(/^image\/(png|jpeg|jpg)$/)) {
-      setError('Seuls les fichiers PNG et JPEG sont acceptés');
-      return;
+    const newFlyers: FlyerPreview[] = [];
+    let hasError = false;
+
+    // Traiter chaque fichier sélectionné
+    Array.from(files).forEach((file, index) => {
+      // Vérifier le type de fichier
+      if (!file.type.match(/^image\/(png|jpeg|jpg)$/)) {
+        setError(`${file.name}: Seuls les fichiers PNG et JPEG sont acceptés`);
+        hasError = true;
+        return;
+      }
+
+      // Vérifier la taille (max 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        setError(`${file.name}: Le fichier est trop volumineux (max 5MB)`);
+        hasError = true;
+        return;
+      }
+
+      // Créer un aperçu pour chaque image
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setFlyers(prev => [...prev, {
+          file,
+          previewUrl: reader.result as string,
+          altText: `Flyer ${prev.length + 1}`
+        }]);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    if (!hasError) {
+      setError('');
     }
+  };
 
-    // Vérifier la taille (max 5MB)
-    if (file.size > 5 * 1024 * 1024) {
-      setError('Le fichier est trop volumineux (max 5MB)');
-      return;
-    }
+  const removeFlyer = (index: number) => {
+    setFlyers(prev => prev.filter((_, i) => i !== index));
+  };
 
-    setError('');
-    setImageFile(file);
-
-    // Créer un aperçu
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      setPreviewUrl(reader.result as string);
-    };
-    reader.readAsDataURL(file);
+  const updateAltText = (index: number, text: string) => {
+    setFlyers(prev => prev.map((flyer, i) => 
+      i === index ? { ...flyer, altText: text } : flyer
+    ));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
