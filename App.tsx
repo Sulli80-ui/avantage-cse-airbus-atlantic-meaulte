@@ -47,10 +47,14 @@ const App: React.FC = () => {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  const handleFlyerFormSubmit = (data: { imageUrl: string; altText: string }) => {
-    addFlyer(data);
-    setShowFlyerForm(false);
-    showToast("Flyer ajouté avec succès !");
+  const handleFlyerFormSubmit = async (imageUrl: string, altText: string) => {
+    try {
+      await addFlyer({ imageUrl, altText });
+      setShowFlyerForm(false);
+      showToast("Flyer ajouté avec succès !");
+    } catch (error) {
+      showToast("Erreur lors de l'ajout du flyer");
+    }
   };
 
   const handleFlyersDelete = (flyerIds: string[]) => {
