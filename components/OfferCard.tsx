@@ -9,6 +9,7 @@ interface OfferCardProps {
   onEdit: (offer: Offer) => void;
   onDelete: (offerId: string) => void;
   onToggleFavorite: (offerId: string) => void;
+  distance?: number | null;
 }
 
 const categoryColorMap: Record<OfferCategory, { border: string, bg: string, text: string, darkBg: string, darkText: string }> = {
