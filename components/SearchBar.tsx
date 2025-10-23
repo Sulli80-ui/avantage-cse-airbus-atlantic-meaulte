@@ -12,6 +12,8 @@ interface SearchBarProps {
   setSortOrder: (order: string) => void;
   showFavorites: boolean;
   setShowFavorites: (show: boolean) => void;
+  hasGeolocation?: boolean;
+  onRequestLocation?: () => void;
 }
 
 const categories = Object.values(OfferCategory).filter(c => c !== OfferCategory.BILLETTERIE);
