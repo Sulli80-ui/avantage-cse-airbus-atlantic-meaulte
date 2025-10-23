@@ -21,7 +21,7 @@ import { ADMIN_USERNAME, ADMIN_PASSWORD } from './constants';
 type SortOrder = 'default' | 'newest' | 'alpha-asc' | 'alpha-desc';
 
 const App: React.FC = () => {
-  const { offers, loading: offersLoading } = useOffers();
+  const { offers, loading: offersLoading, addOffer, updateOffer, deleteOffer } = useOffers();
   const { flyers, loading: flyersLoading, addFlyer, deleteFlyers } = useFlyers();
   const { favorites, toggleFavorite } = useFavorites();
   const [theme, toggleTheme] = useTheme();
