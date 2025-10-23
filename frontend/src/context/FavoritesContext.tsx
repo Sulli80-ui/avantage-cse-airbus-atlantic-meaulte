@@ -14,7 +14,6 @@ const FAVORITES_KEY = 'cse_favorites';
 export const FavoritesProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [favorites, setFavorites] = useState<string[]>([]);
 
-  // Load favorites from AsyncStorage
   useEffect(() => {
     loadFavorites();
   }, []);
