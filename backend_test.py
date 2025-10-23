@@ -302,6 +302,94 @@ class BackendTester:
             self.log_result("Update Offer", False, f"Update offer failed with error: {str(e)}")
             return False
     
+    def test_offers_update_geolocation(self):
+        """Test PUT /api/offers/{id} - verify latitude/longitude fields can be updated"""
+        try:
+            # First create an offer to update
+            test_offer = {
+                "name": "Restaurant à Mettre à Jour",
+                "address": "789 Boulevard Saint-Germain, 75007 Paris",
+                "phone": "01 98 76 54 32",
+                "promotion": "20% de réduction sur tous les plats",
+                "howTo": "Sur présentation du badge CSE",
+                "category": "Restauration",
+                "latitude": 48.8584,
+                "longitude": 2.2945
+            }
+            
+            # Create the offer
+            create_response = requests.post(f"{API_BASE}/offers", json=test_offer, timeout=10)
+            if create_response.status_code != 200:
+                self.log_result("Update Offer Geolocation", False, "Failed to create test offer for update")
+                return False
+            
+            created_offer = create_response.json()
+            offer_id = created_offer.get('id')
+            
+            if not offer_id:
+                self.log_result("Update Offer Geolocation", False, "No ID returned from created offer")
+                return False
+            
+            # Update with new geolocation
+            updated_offer = {
+                "name": "Restaurant Mis à Jour avec Nouvelle Position",
+                "address": "321 Rue de Rivoli, 75001 Paris",
+                "phone": "01 11 22 33 44",
+                "promotion": "25% de réduction sur tous les plats",
+                "howTo": "Sur présentation du badge CSE",
+                "category": "Restauration",
+                "latitude": 48.8606,  # Different Paris coordinates
+                "longitude": 2.3376
+            }
+            
+            update_response = requests.put(f"{API_BASE}/offers/{offer_id}", 
+                                         json=updated_offer, timeout=10)
+            
+            if update_response.status_code == 200:
+                result = update_response.json()
+                if result.get('success') == True:
+                    # Verify the update by fetching all offers
+                    get_response = requests.get(f"{API_BASE}/offers", timeout=10)
+                    if get_response.status_code == 200:
+                        offers = get_response.json()
+                        updated_found = False
+                        for offer in offers:
+                            if offer.get('id') == offer_id:
+                                if (offer.get('latitude') == updated_offer['latitude'] and 
+                                    offer.get('longitude') == updated_offer['longitude']):
+                                    self.log_result("Update Offer Geolocation", True, 
+                                                  f"Geolocation updated successfully: {offer.get('latitude')}, {offer.get('longitude')}")
+                                    updated_found = True
+                                    break
+                        
+                        if not updated_found:
+                            self.log_result("Update Offer Geolocation", False, 
+                                          "Updated offer not found or geolocation not updated")
+                        
+                        # Clean up the test offer
+                        try:
+                            requests.delete(f"{API_BASE}/offers/{offer_id}", timeout=10)
+                        except:
+                            pass  # Ignore cleanup errors
+                        
+                        return updated_found
+                    else:
+                        self.log_result("Update Offer Geolocation", False, 
+                                      "Could not verify update - GET request failed")
+                        return False
+                else:
+                    self.log_result("Update Offer Geolocation", False, 
+                                  "Update response indicates failure", result)
+                    return False
+            else:
+                self.log_result("Update Offer Geolocation", False, 
+                              f"HTTP {update_response.status_code}", update_response.text)
+                return False
+                
+        except Exception as e:
+            self.log_result("Update Offer Geolocation", False, f"Request failed: {str(e)}")
+            return False
+    
     def test_offers_delete(self):
         """Test DELETE /api/offers/{id} endpoint"""
         if not self.created_offer_id:
