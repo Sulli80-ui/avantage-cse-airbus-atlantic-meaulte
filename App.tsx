@@ -345,6 +345,7 @@ const App: React.FC = () => {
       <Footer />
       <ScrollToTopButton />
       <PWAInstallPrompt />
+      <NotificationManager offers={offers} />
     </div>
   );
 };
