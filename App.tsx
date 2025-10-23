@@ -22,7 +22,7 @@ type SortOrder = 'default' | 'newest' | 'alpha-asc' | 'alpha-desc';
 
 const App: React.FC = () => {
   const { offers, loading: offersLoading } = useOffers();
-  const { flyers, loading: flyersLoading } = useFlyers();
+  const { flyers, loading: flyersLoading, addFlyer, deleteFlyers } = useFlyers();
   const { favorites, toggleFavorite } = useFavorites();
   const [theme, toggleTheme] = useTheme();
   
