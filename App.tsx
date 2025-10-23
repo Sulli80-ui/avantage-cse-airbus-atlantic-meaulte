@@ -45,6 +45,7 @@ const App: React.FC = () => {
   const [showFavorites, setShowFavorites] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [showAdminPanel, setShowAdminPanel] = useState(false);
+  const [shareOffer, setShareOffer] = useState<Offer | null>(null);
 
   const showToast = (message: string) => {
     setToastMessage(message);
