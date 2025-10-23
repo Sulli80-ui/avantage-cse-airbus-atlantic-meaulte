@@ -188,13 +188,27 @@ const App: React.FC = () => {
         case 'alpha-desc':
             tempOffers.sort((a, b) => b.name.localeCompare(a.name));
             break;
+        case 'distance':
+            // Sort by distance from user's position
+            if (position) {
+                tempOffers.sort((a, b) => {
+                    const distanceA = (a.latitude && a.longitude) 
+                        ? calculateDistance(position.latitude, position.longitude, a.latitude, a.longitude)
+                        : Infinity;
+                    const distanceB = (b.latitude && b.longitude)
+                        ? calculateDistance(position.latitude, position.longitude, b.latitude, b.longitude)
+                        : Infinity;
+                    return distanceA - distanceB;
+                });
+            }
+            break;
         default:
             // Default sort order (can be left as is or defined)
             break;
     }
 
     return tempOffers;
-  }, [offers, searchTerm, selectedCategory, activeView, sortOrder, showFavorites, favorites]);
+  }, [offers, searchTerm, selectedCategory, activeView, sortOrder, showFavorites, favorites, position]);
 
   const handleAdminClick = () => {
     if (isAdmin) {
