@@ -17,7 +17,10 @@ const Footer: React.FC = () => {
         </div>
       </footer>
 
-      {isPrivacyModalOpen && (
+      <PrivacyPolicy 
+        isOpen={isPrivacyModalOpen}
+        onClose={() => setIsPrivacyModalOpen(false)}
+      />
         <div 
           className="fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50 p-4 dark:bg-opacity-80"
           onClick={() => setIsPrivacyModalOpen(false)}
