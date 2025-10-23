@@ -58,6 +58,8 @@ class Offer(BaseModel):
     category: str
     logoUrl: Optional[str] = None
     createdAt: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
 
 class Flyer(BaseModel):
     id: Optional[str] = None
