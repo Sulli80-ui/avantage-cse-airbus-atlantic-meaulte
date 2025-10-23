@@ -11,7 +11,7 @@ const FavoritesContext = createContext<FavoritesContextType | undefined>(undefin
 
 const FAVORITES_KEY = 'cse_favorites';
 
-export const FavoritesProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+export const FavoritesProvider = ({ children }: { children: ReactNode }) => {
   const [favorites, setFavorites] = useState<string[]>([]);
 
   useEffect(() => {
