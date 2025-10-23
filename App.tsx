@@ -290,17 +290,24 @@ const App: React.FC = () => {
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredOffers.map(offer => (
-            <OfferCard 
-              key={offer.id} 
-              offer={offer}
-              isAdmin={isAdmin}
-              isFavorite={favorites.includes(offer.id)}
-              onEdit={handleEdit}
-              onDelete={handleDelete}
-              onToggleFavorite={toggleFavorite}
-            />
-          ))}
+          {filteredOffers.map(offer => {
+            const distance = (position && offer.latitude && offer.longitude)
+              ? calculateDistance(position.latitude, position.longitude, offer.latitude, offer.longitude)
+              : null;
+            
+            return (
+              <OfferCard 
+                key={offer.id} 
+                offer={offer}
+                isAdmin={isAdmin}
+                isFavorite={favorites.includes(offer.id)}
+                onEdit={handleEdit}
+                onDelete={handleDelete}
+                onToggleFavorite={toggleFavorite}
+                distance={distance}
+              />
+            );
+          })}
         </div>
         
         {filteredOffers.length === 0 && (
