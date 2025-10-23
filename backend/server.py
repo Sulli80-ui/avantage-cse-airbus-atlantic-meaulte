@@ -57,6 +57,7 @@ class Offer(BaseModel):
     howTo: str
     category: str
     logoUrl: Optional[str] = None
+    backgroundImage: Optional[str] = None
     createdAt: Optional[str] = None
     latitude: Optional[float] = None
     longitude: Optional[float] = None
