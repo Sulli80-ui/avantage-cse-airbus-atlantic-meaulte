@@ -171,13 +171,17 @@ async def create_flyer(flyer: Flyer):
 
 @app.delete("/api/flyers")
 async def delete_flyers(flyer_ids: List[str]):
-    try:
-        # Convert string IDs to ObjectIds for MongoDB query
-        object_ids = [ObjectId(flyer_id) for flyer_id in flyer_ids]
-    except:
-        raise HTTPException(status_code=400, detail="Invalid flyer ID format")
+    # Handle both ObjectId and string IDs
+    ids_to_delete = []
+    for flyer_id in flyer_ids:
+        try:
+            # Try to convert to ObjectId
+            ids_to_delete.append(ObjectId(flyer_id))
+        except:
+            # If it fails, use the string ID as-is
+            ids_to_delete.append(flyer_id)
     
-    result = await flyers_collection.delete_many({"_id": {"$in": object_ids}})
+    result = await flyers_collection.delete_many({"_id": {"$in": ids_to_delete}})
     return {"success": True, "deleted_count": result.deleted_count}
 
 # Favorites endpoints
