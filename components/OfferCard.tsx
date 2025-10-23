@@ -9,6 +9,7 @@ interface OfferCardProps {
   onEdit: (offer: Offer) => void;
   onDelete: (offerId: string) => void;
   onToggleFavorite: (offerId: string) => void;
+  onShare?: (offer: Offer) => void;
   distance?: number | null;
 }
 
