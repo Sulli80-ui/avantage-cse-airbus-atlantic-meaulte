@@ -177,10 +177,25 @@ const App: React.FC = () => {
     return tempOffers;
   }, [offers, searchTerm, selectedCategory, activeView, sortOrder, showFavorites, favorites]);
 
+  const handleAdminClick = () => {
+    if (isAdmin) {
+      setShowAdminPanel(true);
+    } else {
+      setShowLogin(true);
+    }
+  };
+
+  const handleLoginSuccess = () => {
+    setIsAdmin(true);
+    setShowLogin(false);
+    setShowAdminPanel(true);
+    setLoginError(null);
+  };
+
   return (
     <div className="bg-slate-50 min-h-screen font-sans text-slate-900 dark:bg-slate-900 dark:text-slate-100">
       <Header 
-        onAdminClick={() => setShowLogin(true)} 
+        onAdminClick={handleAdminClick} 
         isAdmin={isAdmin} 
         onLogout={handleLogout}
         onContactClick={() => setIsContactDrawerOpen(true)}
@@ -191,6 +206,7 @@ const App: React.FC = () => {
       <main className="container mx-auto px-4 py-6 sm:py-8">
         <Toast message={toastMessage} />
         {showLogin && <AdminLogin onLogin={handleLogin} onClose={() => setShowLogin(false)} error={loginError} />}
+        {showAdminPanel && <AdminPanel onClose={() => setShowAdminPanel(false)} isAdmin={isAdmin} />}
         {isContactDrawerOpen && <ContactDrawer isOpen={isContactDrawerOpen} onClose={() => setIsContactDrawerOpen(false)} />}
         
         {isFormVisible && <OfferForm onSubmit={handleFormSubmit} onCancel={() => { setIsFormVisible(false); setEditingOffer(null); }} initialData={editingOffer} />}
