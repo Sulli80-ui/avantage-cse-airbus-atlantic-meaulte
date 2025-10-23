@@ -124,7 +124,74 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, onCancel, initialData }
         </div>
         <input name="address" value={formData.address} onChange={handleChange} placeholder="Adresse" required className="p-3 border rounded-lg w-full bg-white/50 border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none dark:bg-slate-700/50 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400" />
         <input name="phone" value={formData.phone} onChange={handleChange} placeholder="Téléphone (optionnel)" className="p-3 border rounded-lg w-full bg-white/50 border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none dark:bg-slate-700/50 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400" />
-        <input name="logoUrl" value={formData.logoUrl} onChange={handleChange} placeholder="URL du logo (optionnel)" className="p-3 border rounded-lg w-full bg-white/50 border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none dark:bg-slate-700/50 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400" />
+        
+        {/* Image Upload Section */}
+        <div className="space-y-3 p-4 bg-white/80 dark:bg-slate-700/80 rounded-lg border-2 border-dashed border-slate-300 dark:border-slate-600">
+          <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+            🖼️ Image de l'enseigne (optionnel)
+          </label>
+          
+          {/* Type d'image selector */}
+          <div className="flex gap-3 mb-3">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="radio"
+                checked={imageType === 'logo'}
+                onChange={() => setImageType('logo')}
+                className="w-4 h-4 text-rose-600"
+              />
+              <span className="text-sm text-slate-700 dark:text-slate-300">Logo (petit, en haut à droite)</span>
+            </label>
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="radio"
+                checked={imageType === 'background'}
+                onChange={() => setImageType('background')}
+                className="w-4 h-4 text-rose-600"
+              />
+              <span className="text-sm text-slate-700 dark:text-slate-300">Image de fond (arrière-plan)</span>
+            </label>
+          </div>
+
+          {/* File input */}
+          <div className="relative">
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/jpg"
+              onChange={handleImageUpload}
+              className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-rose-50 file:text-rose-700 hover:file:bg-rose-100 dark:file:bg-rose-900/30 dark:file:text-rose-300"
+            />
+          </div>
+
+          {/* Image preview */}
+          {(formData.logoUrl || formData.backgroundImage) && (
+            <div className="mt-3">
+              <p className="text-xs text-slate-600 dark:text-slate-400 mb-2">Aperçu :</p>
+              <div className={`relative ${imageType === 'background' ? 'h-32' : 'h-20 w-20'} bg-slate-200 dark:bg-slate-600 rounded-lg overflow-hidden`}>
+                <img
+                  src={imageType === 'logo' ? formData.logoUrl : formData.backgroundImage}
+                  alt="Aperçu"
+                  className={imageType === 'background' ? 'w-full h-full object-cover' : 'w-full h-full object-contain p-2'}
+                />
+                <button
+                  type="button"
+                  onClick={() => setFormData(prev => ({ ...prev, logoUrl: '', backgroundImage: '' }))}
+                  className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+                  title="Supprimer l'image"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          )}
+
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            💡 Formats acceptés : PNG, JPEG • Taille max : 2MB
+          </p>
+        </div>
+
         <textarea name="promotion" value={formData.promotion} onChange={handleChange} placeholder="Description de la promotion" required rows={3} className="p-3 border rounded-lg w-full bg-white/50 border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none dark:bg-slate-700/50 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400" />
         <textarea name="howTo" value={formData.howTo} onChange={handleChange} placeholder="Comment obtenir la promotion" required rows={2} className="p-3 border rounded-lg w-full bg-white/50 border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none dark:bg-slate-700/50 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400" />
         <div className="flex justify-end space-x-4 pt-4">
