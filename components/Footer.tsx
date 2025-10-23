@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PrivacyPolicy from './PrivacyPolicy';
 
 const Footer: React.FC = () => {
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
