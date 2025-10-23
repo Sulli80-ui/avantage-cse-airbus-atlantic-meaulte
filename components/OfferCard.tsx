@@ -24,7 +24,7 @@ const categoryColorMap: Record<OfferCategory, { border: string, bg: string, text
     [OfferCategory.AUTRES]: { border: 'border-gray-400', bg: 'bg-gray-100', text: 'text-gray-800', darkBg: 'dark:bg-gray-700/60', darkText: 'dark:text-gray-200' },
 };
 
-const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdit, onDelete, onToggleFavorite }) => {
+const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdit, onDelete, onToggleFavorite, distance }) => {
   const categoryStyle = categoryColorMap[offer.category] || categoryColorMap[OfferCategory.AUTRES];
 
   return (
@@ -33,6 +33,11 @@ const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdi
         <div className="flex justify-between items-start mb-4 gap-4">
             <div className="flex-1">
                 <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-1">{offer.name}</h3>
+                {distance !== undefined && distance !== null && (
+                  <div className="text-sm text-blue-600 dark:text-blue-400 font-semibold flex items-center gap-1 mt-1">
+                    📍 {distance} km
+                  </div>
+                )}
             </div>
             {offer.logoUrl && (
                 <div className="flex-shrink-0 w-16 h-16 bg-white dark:bg-slate-700 rounded-lg p-2 shadow-sm border border-slate-200 dark:border-slate-600">
