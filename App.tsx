@@ -325,6 +325,7 @@ const App: React.FC = () => {
       
       <Footer />
       <ScrollToTopButton />
+      <PWAInstallPrompt />
     </div>
   );
 };
