@@ -221,13 +221,19 @@ const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ isOpen, onClose }) => {
               10. Contact
             </h3>
             <p>
-              Pour toute question concernant cette politique de confidentialité ou vos données 
-              personnelles, vous pouvez nous contacter via le menu "Contact" de l'application.
+              Pour toute question concernant cette politique de confidentialité, vos données 
+              personnelles, ou les offres présentées, vous pouvez contacter :
             </p>
-            <p className="mt-2">
-              <strong>CSE Airbus Atlantic</strong><br />
-              Email : cse@airbus-atlantic.com<br />
-              Adresse : 316 Rte de Bayonne, 31060 Toulouse
+            <p className="mt-3">
+              <strong>CGT Airbus Atlantic Méaulte</strong><br />
+              <em>(Créateur de l'application)</em><br />
+              Site : Airbus Atlantic Méaulte<br />
+              Email : Contactez via votre délégué CGT sur site
+            </p>
+            <p className="mt-3">
+              <strong>CSE Airbus Atlantic Méaulte</strong><br />
+              <em>(Fournisseur des offres et avantages)</em><br />
+              Pour toute question concernant une offre spécifique, veuillez contacter directement le CSE.
             </p>
           </section>
 
