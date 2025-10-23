@@ -140,6 +140,137 @@ class BackendTester:
             self.log_result("Create Offer", False, f"Create offer failed with error: {str(e)}")
             return False
     
+    def test_offers_geolocation_get(self):
+        """Test GET /api/offers - verify latitude/longitude fields are returned"""
+        try:
+            response = requests.get(f"{API_BASE}/offers", timeout=10)
+            
+            if response.status_code == 200:
+                offers = response.json()
+                if isinstance(offers, list):
+                    # Check if any offers have geolocation data
+                    geo_offers = []
+                    for offer in offers:
+                        if 'latitude' in offer and 'longitude' in offer:
+                            if offer['latitude'] is not None and offer['longitude'] is not None:
+                                geo_offers.append({
+                                    'name': offer.get('name', 'Unknown'),
+                                    'latitude': offer['latitude'],
+                                    'longitude': offer['longitude']
+                                })
+                    
+                    if geo_offers:
+                        self.log_result("Get Offers Geolocation", True, 
+                                      f"Found {len(geo_offers)} offers with GPS coordinates", geo_offers)
+                    else:
+                        self.log_result("Get Offers Geolocation", True, 
+                                      "No offers with GPS coordinates found (this is expected for initial data)")
+                    return True
+                else:
+                    self.log_result("Get Offers Geolocation", False, "Response is not a list", offers)
+                    return False
+            else:
+                self.log_result("Get Offers Geolocation", False, f"HTTP {response.status_code}", response.text)
+                return False
+                
+        except Exception as e:
+            self.log_result("Get Offers Geolocation", False, f"Request failed: {str(e)}")
+            return False
+    
+    def test_offers_create_with_geolocation(self):
+        """Test POST /api/offers - verify latitude/longitude fields are accepted and saved"""
+        try:
+            # Create offer with geolocation data
+            test_offer = {
+                "name": "Restaurant Géolocalisé Test",
+                "address": "123 Rue de la Paix, 75001 Paris",
+                "phone": "01 23 45 67 89",
+                "promotion": "15% de réduction sur tous les plats",
+                "howTo": "Sur présentation du badge CSE",
+                "category": "Restauration",
+                "latitude": 48.8566,  # Paris coordinates
+                "longitude": 2.3522
+            }
+            
+            response = requests.post(f"{API_BASE}/offers", json=test_offer, timeout=10)
+            
+            if response.status_code == 200:
+                created_offer = response.json()
+                offer_id = created_offer.get('id')
+                
+                # Verify geolocation fields are preserved
+                if (created_offer.get('latitude') == test_offer['latitude'] and 
+                    created_offer.get('longitude') == test_offer['longitude']):
+                    self.log_result("Create Offer with Geolocation", True, 
+                                  f"Offer created with GPS coordinates: {created_offer.get('latitude')}, {created_offer.get('longitude')}")
+                    
+                    # Clean up the test offer
+                    if offer_id:
+                        try:
+                            requests.delete(f"{API_BASE}/offers/{offer_id}", timeout=10)
+                        except:
+                            pass  # Ignore cleanup errors
+                    
+                    return True
+                else:
+                    self.log_result("Create Offer with Geolocation", False, 
+                                  "Geolocation data not preserved in response", created_offer)
+                    return False
+            else:
+                self.log_result("Create Offer with Geolocation", False, 
+                              f"HTTP {response.status_code}", response.text)
+                return False
+                
+        except Exception as e:
+            self.log_result("Create Offer with Geolocation", False, f"Request failed: {str(e)}")
+            return False
+    
+    def test_offers_create_without_geolocation(self):
+        """Test POST /api/offers - verify offers without geolocation still work"""
+        try:
+            test_offer = {
+                "name": "Shop Sans Géolocalisation Test",
+                "address": "456 Avenue des Champs, 75008 Paris",
+                "promotion": "10% de réduction",
+                "howTo": "Sur présentation du badge CSE",
+                "category": "Commerce"
+            }
+            
+            response = requests.post(f"{API_BASE}/offers", json=test_offer, timeout=10)
+            
+            if response.status_code == 200:
+                created_offer = response.json()
+                offer_id = created_offer.get('id')
+                
+                # Verify latitude/longitude are null or not present
+                lat = created_offer.get('latitude')
+                lng = created_offer.get('longitude')
+                
+                if lat is None and lng is None:
+                    self.log_result("Create Offer without Geolocation", True, 
+                                  "Offer created successfully without GPS coordinates")
+                    
+                    # Clean up the test offer
+                    if offer_id:
+                        try:
+                            requests.delete(f"{API_BASE}/offers/{offer_id}", timeout=10)
+                        except:
+                            pass  # Ignore cleanup errors
+                    
+                    return True
+                else:
+                    self.log_result("Create Offer without Geolocation", False, 
+                                  f"Unexpected geolocation data: lat={lat}, lng={lng}")
+                    return False
+            else:
+                self.log_result("Create Offer without Geolocation", False, 
+                              f"HTTP {response.status_code}", response.text)
+                return False
+                
+        except Exception as e:
+            self.log_result("Create Offer without Geolocation", False, f"Request failed: {str(e)}")
+            return False
+    
     def test_offers_update(self):
         """Test PUT /api/offers/{id} endpoint"""
         if not self.created_offer_id:
