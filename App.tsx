@@ -64,13 +64,21 @@ const App: React.FC = () => {
 
   const handleAddNewFlyer = useCallback(() => { setShowFlyerForm(true); }, []);
 
-  const handleLogin = (password: string, username: string) => {
-    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
-      setIsAdmin(true);
-      setShowLogin(false);
-      setLoginError(null);
-    } else {
-      setLoginError('Identifiant ou mot de passe incorrect.');
+  const handleLogin = async (password: string, username: string) => {
+    try {
+      const response = await fetch('http://localhost:8001/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+      
+      if (response.ok) {
+        handleLoginSuccess();
+      } else {
+        setLoginError('Identifiant ou mot de passe incorrect.');
+      }
+    } catch (error) {
+      setLoginError('Erreur de connexion au serveur.');
     }
   };
 
