@@ -141,11 +141,11 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
     <div className="relative rounded-lg overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700" style={{ height }}>
       <MapContainer
         center={mapCenter}
-        zoom={userPosition ? 13 : 12}
+        zoom={userPosition ? 13 : 10}
         style={{ height: '100%', width: '100%' }}
         scrollWheelZoom={true}
       >
-        <MapController center={mapCenter} zoom={userPosition ? 13 : 12} />
+        <MapController center={mapCenter} zoom={userPosition ? 13 : 10} />
         
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
