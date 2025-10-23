@@ -20,6 +20,8 @@ export interface Offer {
   category: OfferCategory;
   logoUrl?: string;
   createdAt?: string;
+  latitude?: number;
+  longitude?: number;
 }
 
 export interface Flyer {
