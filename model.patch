@@ -1,490 +1,495 @@
 diff --git a/model.patch b/model.patch
-index a8084d7..e69de29 100644
+index 7336736..e69de29 100644
 --- a/model.patch
 +++ b/model.patch
-@@ -1,432 +0,0 @@
--diff --git a/components/Footer.tsx b/components/Footer.tsx
--index d5a3368..a119e87 100644
----- a/components/Footer.tsx
--+++ b/components/Footer.tsx
--@@ -1,4 +1,5 @@
-- import React, { useState } from 'react';
--+import PrivacyPolicy from './PrivacyPolicy';
-- 
-- const Footer: React.FC = () => {
--   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
--@@ -16,42 +17,10 @@ const Footer: React.FC = () => {
--         </div>
--       </footer>
-- 
---      {isPrivacyModalOpen && (
---        <div 
---          className="fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50 p-4 dark:bg-opacity-80"
---          onClick={() => setIsPrivacyModalOpen(false)}
---          role="dialog"
---          aria-modal="true"
---          aria-labelledby="privacy-policy-title"
---        >
---          <div 
---            className="bg-slate-50 p-6 sm:p-8 rounded-lg shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto dark:bg-slate-800"
---            onClick={(e) => e.stopPropagation()}
---          >
---            <div className="flex justify-between items-center mb-4">
---              <h2 id="privacy-policy-title" className="text-xl font-bold text-slate-800 dark:text-slate-100">
---                Politique de confidentialité
---              </h2>
---              <button
---                onClick={() => setIsPrivacyModalOpen(false)}
---                className="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
---                aria-label="Fermer"
---              >
---                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
---                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
---                </svg>
---              </button>
---            </div>
---            <div className="prose prose-slate max-w-none text-slate-700 space-y-3 dark:text-slate-300">
---              <p>Cette application est produite par la CGT Airbus Atlantic Méaulte et est destinée à recenser les offres et partenariats proposés par le CSE Airbus Atlantic Méaulte à titre informatif.</p>
---              <p>La CGT n'est pas responsable des offres présentées. Pour toute question concernant une offre, veuillez contacter directement le CSE.</p>
---              <p>Aucune donnée personnelle n’est collectée, stockée ou partagée via cette application. La fonctionnalité "Favoris" est stockée uniquement sur votre appareil et n'est jamais transmise.</p>
---              <p>Aucun système de suivi, d’inscription ou de géolocalisation n’est utilisé.</p>
---              <p>Les liens externes renvoient vers des sites tiers, dont la responsabilité relève de leurs éditeurs respectifs.</p>
---            </div>
---          </div>
---        </div>
---      )}
--+      <PrivacyPolicy 
--+        isOpen={isPrivacyModalOpen}
--+        onClose={() => setIsPrivacyModalOpen(false)}
--+      />
--     </>
--   );
-- };
+@@ -1,490 +0,0 @@
 -diff --git a/model.patch b/model.patch
--index 3201682..e69de29 100644
+-index a8084d7..e69de29 100644
 ---- a/model.patch
 -+++ b/model.patch
--@@ -1,370 +0,0 @@
---diff --git a/index.html b/index.html
---index d7474cf..17d53c2 100644
------ a/index.html
---+++ b/index.html
---@@ -2,8 +2,19 @@
--- <html lang="fr">
---   <head>
---     <meta charset="UTF-8" />
----    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
----    <title>Avantages CSE Airbus Atlantic</title>
---+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
---+    <meta name="description" content="Découvrez et profitez des avantages offerts par le CSE Airbus Atlantic Méaulte. Partenariats locaux et offres exclusives pour les employés." />
---+    <title>Avantages CSE Airbus Atlantic Méaulte</title>
---+    
---+    <!-- PWA Meta Tags -->
---+    <meta name="theme-color" content="#E11D48" />
---+    <meta name="apple-mobile-web-app-capable" content="yes" />
---+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
---+    <meta name="apple-mobile-web-app-title" content="CSE Airbus" />
---+    <link rel="apple-touch-icon" href="/icon.svg" />
---+    
---+    <!-- Manifest PWA -->
---+    <link rel="manifest" href="/manifest.json" />
---     <link rel="preconnect" href="https://fonts.googleapis.com">
---     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
---     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+-@@ -1,432 +0,0 @@
+--diff --git a/components/Footer.tsx b/components/Footer.tsx
+--index d5a3368..a119e87 100644
+----- a/components/Footer.tsx
+--+++ b/components/Footer.tsx
+--@@ -1,4 +1,5 @@
+-- import React, { useState } from 'react';
+--+import PrivacyPolicy from './PrivacyPolicy';
+-- 
+-- const Footer: React.FC = () => {
+--   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
+--@@ -16,42 +17,10 @@ const Footer: React.FC = () => {
+--         </div>
+--       </footer>
+-- 
+---      {isPrivacyModalOpen && (
+---        <div 
+---          className="fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50 p-4 dark:bg-opacity-80"
+---          onClick={() => setIsPrivacyModalOpen(false)}
+---          role="dialog"
+---          aria-modal="true"
+---          aria-labelledby="privacy-policy-title"
+---        >
+---          <div 
+---            className="bg-slate-50 p-6 sm:p-8 rounded-lg shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto dark:bg-slate-800"
+---            onClick={(e) => e.stopPropagation()}
+---          >
+---            <div className="flex justify-between items-center mb-4">
+---              <h2 id="privacy-policy-title" className="text-xl font-bold text-slate-800 dark:text-slate-100">
+---                Politique de confidentialité
+---              </h2>
+---              <button
+---                onClick={() => setIsPrivacyModalOpen(false)}
+---                className="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+---                aria-label="Fermer"
+---              >
+---                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+---                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+---                </svg>
+---              </button>
+---            </div>
+---            <div className="prose prose-slate max-w-none text-slate-700 space-y-3 dark:text-slate-300">
+---              <p>Cette application est produite par la CGT Airbus Atlantic Méaulte et est destinée à recenser les offres et partenariats proposés par le CSE Airbus Atlantic Méaulte à titre informatif.</p>
+---              <p>La CGT n'est pas responsable des offres présentées. Pour toute question concernant une offre, veuillez contacter directement le CSE.</p>
+---              <p>Aucune donnée personnelle n’est collectée, stockée ou partagée via cette application. La fonctionnalité "Favoris" est stockée uniquement sur votre appareil et n'est jamais transmise.</p>
+---              <p>Aucun système de suivi, d’inscription ou de géolocalisation n’est utilisé.</p>
+---              <p>Les liens externes renvoient vers des sites tiers, dont la responsabilité relève de leurs éditeurs respectifs.</p>
+---            </div>
+---          </div>
+---        </div>
+---      )}
+--+      <PrivacyPolicy 
+--+        isOpen={isPrivacyModalOpen}
+--+        onClose={() => setIsPrivacyModalOpen(false)}
+--+      />
+--     </>
+--   );
+-- };
 --diff --git a/model.patch b/model.patch
---index 358b5df..e69de29 100644
+--index 3201682..e69de29 100644
 ----- a/model.patch
 --+++ b/model.patch
---@@ -1,339 +0,0 @@
----diff --git a/backend/server.py b/backend/server.py
----index 3e8ca97..fd88d23 100644
------- a/backend/server.py
----+++ b/backend/server.py
----@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
---- from typing import List, Optional
---- from datetime import datetime
---- from dotenv import load_dotenv
----+from bson import ObjectId
---- import os
---- import logging
---- 
----@@ -106,7 +107,7 @@ async def login(credentials: LoginRequest):
---- async def get_offers():
----     offers = await offers_collection.find().to_list(None)
----     for offer in offers:
-----        offer["id"] = offer["_id"]
----+        offer["id"] = str(offer["_id"])
----         del offer["_id"]
----     return offers
---- 
----@@ -122,8 +123,14 @@ async def create_offer(offer: Offer):
---- @app.put("/api/offers/{offer_id}")
---- async def update_offer(offer_id: str, offer: Offer):
----     offer_dict = offer.dict(exclude={"id"})
----+    try:
----+        # Convert string ID to ObjectId for MongoDB query
----+        object_id = ObjectId(offer_id)
----+    except:
----+        raise HTTPException(status_code=400, detail="Invalid offer ID format")
+--@@ -1,370 +0,0 @@
+---diff --git a/index.html b/index.html
+---index d7474cf..17d53c2 100644
+------ a/index.html
+---+++ b/index.html
+---@@ -2,8 +2,19 @@
+--- <html lang="fr">
+---   <head>
+---     <meta charset="UTF-8" />
+----    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+----    <title>Avantages CSE Airbus Atlantic</title>
+---+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+---+    <meta name="description" content="Découvrez et profitez des avantages offerts par le CSE Airbus Atlantic Méaulte. Partenariats locaux et offres exclusives pour les employés." />
+---+    <title>Avantages CSE Airbus Atlantic Méaulte</title>
 ---+    
----     result = await offers_collection.update_one(
-----        {"_id": offer_id},
----+        {"_id": object_id},
----         {"$set": offer_dict}
----     )
----     if result.modified_count == 0:
----@@ -132,7 +139,13 @@ async def update_offer(offer_id: str, offer: Offer):
---- 
---- @app.delete("/api/offers/{offer_id}")
---- async def delete_offer(offer_id: str):
-----    result = await offers_collection.delete_one({"_id": offer_id})
----+    try:
----+        # Convert string ID to ObjectId for MongoDB query
----+        object_id = ObjectId(offer_id)
----+    except:
----+        raise HTTPException(status_code=400, detail="Invalid offer ID format")
+---+    <!-- PWA Meta Tags -->
+---+    <meta name="theme-color" content="#E11D48" />
+---+    <meta name="apple-mobile-web-app-capable" content="yes" />
+---+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+---+    <meta name="apple-mobile-web-app-title" content="CSE Airbus" />
+---+    <link rel="apple-touch-icon" href="/icon.svg" />
 ---+    
----+    result = await offers_collection.delete_one({"_id": object_id})
----     if result.deleted_count == 0:
----         raise HTTPException(status_code=404, detail="Offer not found")
----     return {"success": True, "message": "Offer deleted"}
----@@ -142,7 +155,7 @@ async def delete_offer(offer_id: str):
---- async def get_flyers():
----     flyers = await flyers_collection.find().to_list(None)
----     for flyer in flyers:
-----        flyer["id"] = flyer["_id"]
----+        flyer["id"] = str(flyer["_id"])
----         del flyer["_id"]
----     return flyers
---- 
----@@ -151,11 +164,20 @@ async def create_flyer(flyer: Flyer):
----     flyer_dict = flyer.dict(exclude={"id"})
----     result = await flyers_collection.insert_one(flyer_dict)
----     flyer_dict["id"] = str(result.inserted_id)
----+    # Remove the MongoDB _id field if it exists to avoid serialization issues
----+    if "_id" in flyer_dict:
----+        del flyer_dict["_id"]
----     return flyer_dict
---- 
---- @app.delete("/api/flyers")
---- async def delete_flyers(flyer_ids: List[str]):
-----    result = await flyers_collection.delete_many({"_id": {"$in": flyer_ids}})
----+    try:
----+        # Convert string IDs to ObjectIds for MongoDB query
----+        object_ids = [ObjectId(flyer_id) for flyer_id in flyer_ids]
----+    except:
----+        raise HTTPException(status_code=400, detail="Invalid flyer ID format")
----+    
----+    result = await flyers_collection.delete_many({"_id": {"$in": object_ids}})
----     return {"success": True, "deleted_count": result.deleted_count}
---- 
---- # Favorites endpoints
+---+    <!-- Manifest PWA -->
+---+    <link rel="manifest" href="/manifest.json" />
+---     <link rel="preconnect" href="https://fonts.googleapis.com">
+---     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+---     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 ---diff --git a/model.patch b/model.patch
----index dac5637..e69de29 100644
+---index 358b5df..e69de29 100644
 ------ a/model.patch
 ---+++ b/model.patch
----@@ -1,94 +0,0 @@
-----diff --git a/hooks/useFlyers.ts b/hooks/useFlyers.ts
-----index aee3f19..0c1556b 100644
-------- a/hooks/useFlyers.ts
-----+++ b/hooks/useFlyers.ts
-----@@ -1,51 +1,51 @@
------import { useState, useEffect, useCallback } from 'react';
-----+import { useState, useCallback, useEffect } from 'react';
----- import { Flyer } from '../types';
------import { INITIAL_FLYERS } from '../constants';
------
------const FLYERS_STORAGE_KEY = 'cse-app-flyers';
-----+import * as api from '../services/api';
+---@@ -1,339 +0,0 @@
+----diff --git a/backend/server.py b/backend/server.py
+----index 3e8ca97..fd88d23 100644
+------- a/backend/server.py
+----+++ b/backend/server.py
+----@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
+---- from typing import List, Optional
+---- from datetime import datetime
+---- from dotenv import load_dotenv
+----+from bson import ObjectId
+---- import os
+---- import logging
 ---- 
----- export const useFlyers = () => {
------  const [flyers, setFlyers] = useState<Flyer[]>(() => {
-----+  const [flyers, setFlyers] = useState<Flyer[]>([]);
-----+  const [loading, setLoading] = useState(true);
-----+  const [error, setError] = useState<string | null>(null);
-----+
-----+  // Fetch flyers from API
-----+  const fetchFlyers = useCallback(async () => {
-----     try {
------      const storedFlyers = window.localStorage.getItem(FLYERS_STORAGE_KEY);
------      if (storedFlyers) {
------        const parsedFlyers = JSON.parse(storedFlyers);
------        // Add validation to ensure we're dealing with an array
------        if (Array.isArray(parsedFlyers)) {
------          return parsedFlyers;
------        }
------      }
------    } catch (error) {
------      console.error("Failed to parse flyers from localStorage", error);
------      // If parsing fails, the data is likely corrupt, so we clear it.
------      window.localStorage.removeItem(FLYERS_STORAGE_KEY);
-----+      setLoading(true);
-----+      setError(null);
-----+      const data = await api.getFlyers();
-----+      setFlyers(data);
-----+    } catch (err) {
-----+      setError((err as Error).message);
-----+      console.error('Error fetching flyers:', err);
-----+    } finally {
-----+      setLoading(false);
-----     }
------    return INITIAL_FLYERS;
------  });
-----+  }, []);
+----@@ -106,7 +107,7 @@ async def login(credentials: LoginRequest):
+---- async def get_offers():
+----     offers = await offers_collection.find().to_list(None)
+----     for offer in offers:
+-----        offer["id"] = offer["_id"]
+----+        offer["id"] = str(offer["_id"])
+----         del offer["_id"]
+----     return offers
 ---- 
-----   useEffect(() => {
-----+    fetchFlyers();
-----+  }, [fetchFlyers]);
-----+
-----+  const addFlyer = useCallback(async (flyer: Omit<Flyer, 'id'>) => {
-----     try {
------      window.localStorage.setItem(FLYERS_STORAGE_KEY, JSON.stringify(flyers));
------    } catch (error) {
------      console.error("Failed to save flyers to localStorage", error);
-----+      const newFlyer = await api.createFlyer(flyer);
-----+      setFlyers(prevFlyers => [...prevFlyers, newFlyer]);
-----+      return newFlyer;
-----+    } catch (err) {
-----+      console.error('Error adding flyer:', err);
-----+      throw err;
-----     }
------  }, [flyers]);
------
------  const addFlyer = useCallback((flyerData: Omit<Flyer, 'id'>) => {
------    setFlyers(prevFlyers => {
------      const newFlyer: Flyer = {
------        id: crypto.randomUUID(),
------        imageUrl: flyerData.imageUrl,
------        altText: flyerData.altText,
------      };
------      // Prepend new flyer to show it first
------      return [newFlyer, ...prevFlyers];
------    });
-----   }, []);
+----@@ -122,8 +123,14 @@ async def create_offer(offer: Offer):
+---- @app.put("/api/offers/{offer_id}")
+---- async def update_offer(offer_id: str, offer: Offer):
+----     offer_dict = offer.dict(exclude={"id"})
+----+    try:
+----+        # Convert string ID to ObjectId for MongoDB query
+----+        object_id = ObjectId(offer_id)
+----+    except:
+----+        raise HTTPException(status_code=400, detail="Invalid offer ID format")
+----+    
+----     result = await offers_collection.update_one(
+-----        {"_id": offer_id},
+----+        {"_id": object_id},
+----         {"$set": offer_dict}
+----     )
+----     if result.modified_count == 0:
+----@@ -132,7 +139,13 @@ async def update_offer(offer_id: str, offer: Offer):
 ---- 
------  const deleteFlyers = useCallback((flyerIds: string[]) => {
------    setFlyers(prevFlyers => prevFlyers.filter(flyer => !flyerIds.includes(flyer.id)));
-----+  const deleteFlyers = useCallback(async (flyerIds: string[]) => {
-----+    try {
-----+      await api.deleteFlyers(flyerIds);
-----+      setFlyers(prevFlyers => prevFlyers.filter(flyer => !flyerIds.includes(flyer.id)));
-----+    } catch (err) {
-----+      console.error('Error deleting flyers:', err);
-----+      throw err;
-----+    }
-----   }, []);
+---- @app.delete("/api/offers/{offer_id}")
+---- async def delete_offer(offer_id: str):
+-----    result = await offers_collection.delete_one({"_id": offer_id})
+----+    try:
+----+        # Convert string ID to ObjectId for MongoDB query
+----+        object_id = ObjectId(offer_id)
+----+    except:
+----+        raise HTTPException(status_code=400, detail="Invalid offer ID format")
+----+    
+----+    result = await offers_collection.delete_one({"_id": object_id})
+----     if result.deleted_count == 0:
+----         raise HTTPException(status_code=404, detail="Offer not found")
+----     return {"success": True, "message": "Offer deleted"}
+----@@ -142,7 +155,7 @@ async def delete_offer(offer_id: str):
+---- async def get_flyers():
+----     flyers = await flyers_collection.find().to_list(None)
+----     for flyer in flyers:
+-----        flyer["id"] = flyer["_id"]
+----+        flyer["id"] = str(flyer["_id"])
+----         del flyer["_id"]
+----     return flyers
 ---- 
------  return { flyers, addFlyer, deleteFlyers };
-----+  return { flyers, loading, error, addFlyer, deleteFlyers, refreshFlyers: fetchFlyers };
----- };
+----@@ -151,11 +164,20 @@ async def create_flyer(flyer: Flyer):
+----     flyer_dict = flyer.dict(exclude={"id"})
+----     result = await flyers_collection.insert_one(flyer_dict)
+----     flyer_dict["id"] = str(result.inserted_id)
+----+    # Remove the MongoDB _id field if it exists to avoid serialization issues
+----+    if "_id" in flyer_dict:
+----+        del flyer_dict["_id"]
+----     return flyer_dict
+---- 
+---- @app.delete("/api/flyers")
+---- async def delete_flyers(flyer_ids: List[str]):
+-----    result = await flyers_collection.delete_many({"_id": {"$in": flyer_ids}})
+----+    try:
+----+        # Convert string IDs to ObjectIds for MongoDB query
+----+        object_ids = [ObjectId(flyer_id) for flyer_id in flyer_ids]
+----+    except:
+----+        raise HTTPException(status_code=400, detail="Invalid flyer ID format")
+----+    
+----+    result = await flyers_collection.delete_many({"_id": {"$in": object_ids}})
+----     return {"success": True, "deleted_count": result.deleted_count}
+---- 
+---- # Favorites endpoints
+----diff --git a/model.patch b/model.patch
+----index dac5637..e69de29 100644
+------- a/model.patch
+----+++ b/model.patch
+----@@ -1,94 +0,0 @@
+-----diff --git a/hooks/useFlyers.ts b/hooks/useFlyers.ts
+-----index aee3f19..0c1556b 100644
+-------- a/hooks/useFlyers.ts
+-----+++ b/hooks/useFlyers.ts
+-----@@ -1,51 +1,51 @@
+------import { useState, useEffect, useCallback } from 'react';
+-----+import { useState, useCallback, useEffect } from 'react';
+----- import { Flyer } from '../types';
+------import { INITIAL_FLYERS } from '../constants';
+------
+------const FLYERS_STORAGE_KEY = 'cse-app-flyers';
+-----+import * as api from '../services/api';
+----- 
+----- export const useFlyers = () => {
+------  const [flyers, setFlyers] = useState<Flyer[]>(() => {
+-----+  const [flyers, setFlyers] = useState<Flyer[]>([]);
+-----+  const [loading, setLoading] = useState(true);
+-----+  const [error, setError] = useState<string | null>(null);
+-----+
+-----+  // Fetch flyers from API
+-----+  const fetchFlyers = useCallback(async () => {
+-----     try {
+------      const storedFlyers = window.localStorage.getItem(FLYERS_STORAGE_KEY);
+------      if (storedFlyers) {
+------        const parsedFlyers = JSON.parse(storedFlyers);
+------        // Add validation to ensure we're dealing with an array
+------        if (Array.isArray(parsedFlyers)) {
+------          return parsedFlyers;
+------        }
+------      }
+------    } catch (error) {
+------      console.error("Failed to parse flyers from localStorage", error);
+------      // If parsing fails, the data is likely corrupt, so we clear it.
+------      window.localStorage.removeItem(FLYERS_STORAGE_KEY);
+-----+      setLoading(true);
+-----+      setError(null);
+-----+      const data = await api.getFlyers();
+-----+      setFlyers(data);
+-----+    } catch (err) {
+-----+      setError((err as Error).message);
+-----+      console.error('Error fetching flyers:', err);
+-----+    } finally {
+-----+      setLoading(false);
+-----     }
+------    return INITIAL_FLYERS;
+------  });
+-----+  }, []);
+----- 
+-----   useEffect(() => {
+-----+    fetchFlyers();
+-----+  }, [fetchFlyers]);
+-----+
+-----+  const addFlyer = useCallback(async (flyer: Omit<Flyer, 'id'>) => {
+-----     try {
+------      window.localStorage.setItem(FLYERS_STORAGE_KEY, JSON.stringify(flyers));
+------    } catch (error) {
+------      console.error("Failed to save flyers to localStorage", error);
+-----+      const newFlyer = await api.createFlyer(flyer);
+-----+      setFlyers(prevFlyers => [...prevFlyers, newFlyer]);
+-----+      return newFlyer;
+-----+    } catch (err) {
+-----+      console.error('Error adding flyer:', err);
+-----+      throw err;
+-----     }
+------  }, [flyers]);
+------
+------  const addFlyer = useCallback((flyerData: Omit<Flyer, 'id'>) => {
+------    setFlyers(prevFlyers => {
+------      const newFlyer: Flyer = {
+------        id: crypto.randomUUID(),
+------        imageUrl: flyerData.imageUrl,
+------        altText: flyerData.altText,
+------      };
+------      // Prepend new flyer to show it first
+------      return [newFlyer, ...prevFlyers];
+------    });
+-----   }, []);
+----- 
+------  const deleteFlyers = useCallback((flyerIds: string[]) => {
+------    setFlyers(prevFlyers => prevFlyers.filter(flyer => !flyerIds.includes(flyer.id)));
+-----+  const deleteFlyers = useCallback(async (flyerIds: string[]) => {
+-----+    try {
+-----+      await api.deleteFlyers(flyerIds);
+-----+      setFlyers(prevFlyers => prevFlyers.filter(flyer => !flyerIds.includes(flyer.id)));
+-----+    } catch (err) {
+-----+      console.error('Error deleting flyers:', err);
+-----+      throw err;
+-----+    }
+-----   }, []);
+----- 
+------  return { flyers, addFlyer, deleteFlyers };
+-----+  return { flyers, loading, error, addFlyer, deleteFlyers, refreshFlyers: fetchFlyers };
+----- };
+-----\ No newline at end of file
+----diff --git a/test_result.md b/test_result.md
+----index 187cba4..4ad5f14 100644
+------- a/test_result.md
+----+++ b/test_result.md
+----@@ -100,4 +100,149 @@
+---- 
+---- #====================================================================================================
+---- # Testing Data - Main Agent and testing sub agent both should log testing data below this section
+-----#====================================================================================================
 ----\ No newline at end of file
----diff --git a/test_result.md b/test_result.md
----index 187cba4..4ad5f14 100644
------- a/test_result.md
----+++ b/test_result.md
----@@ -100,4 +100,149 @@
---- 
---- #====================================================================================================
---- # Testing Data - Main Agent and testing sub agent both should log testing data below this section
-----#====================================================================================================
----\ No newline at end of file
----+#====================================================================================================
----+
----+user_problem_statement: "Test the backend API endpoints to ensure everything works"
----+
----+backend:
----+  - task: "Health Check Endpoint"
----+    implemented: true
----+    working: true
----+    file: "/app/backend/server.py"
----+    stuck_count: 0
----+    priority: "high"
----+    needs_retesting: false
----+    status_history:
----+        - working: true
----+          agent: "testing"
----+          comment: "Health endpoint working correctly - returns healthy status with timestamp"
----+
----+  - task: "Authentication Login Endpoint"
----+    implemented: true
----+    working: true
----+    file: "/app/backend/server.py"
----+    stuck_count: 0
----+    priority: "high"
----+    needs_retesting: false
----+    status_history:
----+        - working: true
----+          agent: "testing"
----+          comment: "Auth login working correctly - valid credentials accepted, invalid credentials rejected with 401"
----+
----+  - task: "Get Offers Endpoint"
----+    implemented: true
----+    working: true
----+    file: "/app/backend/server.py"
----+    stuck_count: 0
----+    priority: "high"
----+    needs_retesting: false
----+    status_history:
----+        - working: false
----+          agent: "testing"
----+          comment: "Initial test failed with 500 error due to ObjectId serialization issues"
----+        - working: true
----+          agent: "testing"
----+          comment: "Fixed ObjectId serialization by converting _id to string in response - now returns list of offers correctly"
----+
----+  - task: "Create Offer Endpoint"
----+    implemented: true
----+    working: true
----+    file: "/app/backend/server.py"
----+    stuck_count: 0
----+    priority: "high"
----+    needs_retesting: false
----+    status_history:
----+        - working: true
----+          agent: "testing"
----+          comment: "Create offer working correctly - accepts offer data and returns created offer with ID"
----+
----+  - task: "Update Offer Endpoint"
----+    implemented: true
----+    working: true
----+    file: "/app/backend/server.py"
----+    stuck_count: 0
----+    priority: "high"
----+    needs_retesting: false
----+    status_history:
----+        - working: false
----+          agent: "testing"
----+          comment: "Initial test failed with 404 error due to incorrect ObjectId handling in MongoDB queries"
----+        - working: true
----+          agent: "testing"
----+          comment: "Fixed by converting string ID to ObjectId before MongoDB query - now updates offers correctly"
----+
----+  - task: "Delete Offer Endpoint"
----+    implemented: true
----+    working: true
----+    file: "/app/backend/server.py"
----+    stuck_count: 0
----+    priority: "high"
----+    needs_retesting: false
----+    status_history:
----+        - working: false
----+          agent: "testing"
----+          comment: "Initial test failed with 404 error due to incorrect ObjectId handling in MongoDB queries"
----+        - working: true
----+          agent: "testing"
----+          comment: "Fixed by converting string ID to ObjectId before MongoDB query - now deletes offers correctly"
----+
----+  - task: "Get Flyers Endpoint"
----+    implemented: true
----+    working: true
----+    file: "/app/backend/server.py"
----+    stuck_count: 0
----+    priority: "high"
----+    needs_retesting: false
----+    status_history:
----+        - working: false
----+          agent: "testing"
----+          comment: "Initial test failed with 500 error due to ObjectId serialization issues"
----+        - working: true
----+          agent: "testing"
----+          comment: "Fixed ObjectId serialization by converting _id to string in response - now returns list of flyers correctly"
----+
----+  - task: "Create Flyer Endpoint"
----+    implemented: true
----+    working: true
----+    file: "/app/backend/server.py"
----+    stuck_count: 0
----+    priority: "high"
----+    needs_retesting: false
----+    status_history:
----+        - working: false
----+          agent: "testing"
----+          comment: "Initial test failed with 500 error due to ObjectId serialization in response"
----+        - working: true
----+          agent: "testing"
----+          comment: "Fixed by removing _id field from response dict to avoid ObjectId serialization issues - now creates flyers correctly"
----+
----+  - task: "Delete Flyers Endpoint"
----+    implemented: true
----+    working: true
----+    file: "/app/backend/server.py"
----+    stuck_count: 0
----+    priority: "high"
----+    needs_retesting: false
----+    status_history:
----+        - working: true
----+          agent: "testing"
----+          comment: "Fixed ObjectId conversion for bulk delete operations - now deletes flyers correctly using array of IDs"
----+
----+frontend:
----+
----+metadata:
----+  created_by: "testing_agent"
----+  version: "1.0"
----+  test_sequence: 1
----+  run_ui: false
----+
----+test_plan:
----+  current_focus:
----+    - "All backend API endpoints tested and working"
----+  stuck_tasks: []
----+  test_all: true
----+  test_priority: "high_first"
----+
----+agent_communication:
----+    - agent: "testing"
----+      message: "Completed comprehensive backend API testing. All 9 endpoints tested successfully. Fixed multiple ObjectId serialization issues in MongoDB operations. All CRUD operations for offers and flyers working correctly. Authentication endpoint properly validates credentials. Health check endpoint operational."
----\ No newline at end of file
-diff --git a/test_result.md b/test_result.md
-index ea7360f..ac376d6 100644
---- a/test_result.md
-+++ b/test_result.md
-@@ -143,6 +143,9 @@ backend:
-         - working: true
-           agent: "testing"
-           comment: "Fixed ObjectId serialization by converting _id to string in response - now returns list of offers correctly"
-+        - working: true
-+          agent: "testing"
-+          comment: "Geolocation testing: GET /api/offers correctly returns latitude/longitude fields when present. Retrieved 108 offers successfully. No existing offers have GPS coordinates (expected for initial data)."
- 
-   - task: "Create Offer Endpoint"
-     implemented: true
-@@ -155,6 +158,9 @@ backend:
-         - working: true
-           agent: "testing"
-           comment: "Create offer working correctly - accepts offer data and returns created offer with ID"
-+        - working: true
-+          agent: "testing"
-+          comment: "Geolocation testing: POST /api/offers correctly accepts and saves latitude/longitude fields. Tested both with and without GPS coordinates. All scenarios working correctly."
- 
-   - task: "Update Offer Endpoint"
-     implemented: true
-@@ -170,6 +176,9 @@ backend:
-         - working: true
-           agent: "testing"
-           comment: "Fixed by converting string ID to ObjectId before MongoDB query - now updates offers correctly"
-+        - working: true
-+          agent: "testing"
-+          comment: "Geolocation testing: PUT /api/offers/{offer_id} correctly updates latitude/longitude fields. Tested updating GPS coordinates and verified persistence in database."
- 
-   - task: "Delete Offer Endpoint"
-     implemented: true
-@@ -238,7 +247,7 @@ metadata:
- 
- test_plan:
-   current_focus:
--    - "All backend API endpoints tested and working"
-+    - "Geolocation functionality testing completed successfully"
-   stuck_tasks: []
-   test_all: true
-   test_priority: "high_first"
-@@ -247,4 +256,6 @@ agent_communication:
-     - agent: "testing"
-       message: "Completed comprehensive backend API testing. All 9 endpoints tested successfully. Fixed multiple ObjectId serialization issues in MongoDB operations. All CRUD operations for offers and flyers working correctly. Authentication endpoint properly validates credentials. Health check endpoint operational."
-     - agent: "main"
--      message: "Intégration de la géolocalisation terminée. Ajout du hook useGeolocation, tri par distance, affichage de la distance sur les cartes, politique de confidentialité créée et intégrée. Types Offer mis à jour avec latitude/longitude. Prêt pour les tests backend et frontend."
-\ No newline at end of file
-+      message: "Intégration de la géolocalisation terminée. Ajout du hook useGeolocation, tri par distance, affichage de la distance sur les cartes, politique de confidentialité créée et intégrée. Types Offer mis à jour avec latitude/longitude. Prêt pour les tests backend et frontend."
-+    - agent: "testing"
-+      message: "Geolocation backend testing completed successfully. All 13 tests passed including comprehensive geolocation functionality testing. Verified: GET /api/offers returns latitude/longitude fields, POST /api/offers accepts and saves GPS coordinates, PUT /api/offers updates geolocation correctly. All existing endpoints (health, auth, flyers) continue working properly. Database contains 108 offers with no existing GPS coordinates (expected for initial data)."
-\ No newline at end of file
+----+#====================================================================================================
+----+
+----+user_problem_statement: "Test the backend API endpoints to ensure everything works"
+----+
+----+backend:
+----+  - task: "Health Check Endpoint"
+----+    implemented: true
+----+    working: true
+----+    file: "/app/backend/server.py"
+----+    stuck_count: 0
+----+    priority: "high"
+----+    needs_retesting: false
+----+    status_history:
+----+        - working: true
+----+          agent: "testing"
+----+          comment: "Health endpoint working correctly - returns healthy status with timestamp"
+----+
+----+  - task: "Authentication Login Endpoint"
+----+    implemented: true
+----+    working: true
+----+    file: "/app/backend/server.py"
+----+    stuck_count: 0
+----+    priority: "high"
+----+    needs_retesting: false
+----+    status_history:
+----+        - working: true
+----+          agent: "testing"
+----+          comment: "Auth login working correctly - valid credentials accepted, invalid credentials rejected with 401"
+----+
+----+  - task: "Get Offers Endpoint"
+----+    implemented: true
+----+    working: true
+----+    file: "/app/backend/server.py"
+----+    stuck_count: 0
+----+    priority: "high"
+----+    needs_retesting: false
+----+    status_history:
+----+        - working: false
+----+          agent: "testing"
+----+          comment: "Initial test failed with 500 error due to ObjectId serialization issues"
+----+        - working: true
+----+          agent: "testing"
+----+          comment: "Fixed ObjectId serialization by converting _id to string in response - now returns list of offers correctly"
+----+
+----+  - task: "Create Offer Endpoint"
+----+    implemented: true
+----+    working: true
+----+    file: "/app/backend/server.py"
+----+    stuck_count: 0
+----+    priority: "high"
+----+    needs_retesting: false
+----+    status_history:
+----+        - working: true
+----+          agent: "testing"
+----+          comment: "Create offer working correctly - accepts offer data and returns created offer with ID"
+----+
+----+  - task: "Update Offer Endpoint"
+----+    implemented: true
+----+    working: true
+----+    file: "/app/backend/server.py"
+----+    stuck_count: 0
+----+    priority: "high"
+----+    needs_retesting: false
+----+    status_history:
+----+        - working: false
+----+          agent: "testing"
+----+          comment: "Initial test failed with 404 error due to incorrect ObjectId handling in MongoDB queries"
+----+        - working: true
+----+          agent: "testing"
+----+          comment: "Fixed by converting string ID to ObjectId before MongoDB query - now updates offers correctly"
+----+
+----+  - task: "Delete Offer Endpoint"
+----+    implemented: true
+----+    working: true
+----+    file: "/app/backend/server.py"
+----+    stuck_count: 0
+----+    priority: "high"
+----+    needs_retesting: false
+----+    status_history:
+----+        - working: false
+----+          agent: "testing"
+----+          comment: "Initial test failed with 404 error due to incorrect ObjectId handling in MongoDB queries"
+----+        - working: true
+----+          agent: "testing"
+----+          comment: "Fixed by converting string ID to ObjectId before MongoDB query - now deletes offers correctly"
+----+
+----+  - task: "Get Flyers Endpoint"
+----+    implemented: true
+----+    working: true
+----+    file: "/app/backend/server.py"
+----+    stuck_count: 0
+----+    priority: "high"
+----+    needs_retesting: false
+----+    status_history:
+----+        - working: false
+----+          agent: "testing"
+----+          comment: "Initial test failed with 500 error due to ObjectId serialization issues"
+----+        - working: true
+----+          agent: "testing"
+----+          comment: "Fixed ObjectId serialization by converting _id to string in response - now returns list of flyers correctly"
+----+
+----+  - task: "Create Flyer Endpoint"
+----+    implemented: true
+----+    working: true
+----+    file: "/app/backend/server.py"
+----+    stuck_count: 0
+----+    priority: "high"
+----+    needs_retesting: false
+----+    status_history:
+----+        - working: false
+----+          agent: "testing"
+----+          comment: "Initial test failed with 500 error due to ObjectId serialization in response"
+----+        - working: true
+----+          agent: "testing"
+----+          comment: "Fixed by removing _id field from response dict to avoid ObjectId serialization issues - now creates flyers correctly"
+----+
+----+  - task: "Delete Flyers Endpoint"
+----+    implemented: true
+----+    working: true
+----+    file: "/app/backend/server.py"
+----+    stuck_count: 0
+----+    priority: "high"
+----+    needs_retesting: false
+----+    status_history:
+----+        - working: true
+----+          agent: "testing"
+----+          comment: "Fixed ObjectId conversion for bulk delete operations - now deletes flyers correctly using array of IDs"
+----+
+----+frontend:
+----+
+----+metadata:
+----+  created_by: "testing_agent"
+----+  version: "1.0"
+----+  test_sequence: 1
+----+  run_ui: false
+----+
+----+test_plan:
+----+  current_focus:
+----+    - "All backend API endpoints tested and working"
+----+  stuck_tasks: []
+----+  test_all: true
+----+  test_priority: "high_first"
+----+
+----+agent_communication:
+----+    - agent: "testing"
+----+      message: "Completed comprehensive backend API testing. All 9 endpoints tested successfully. Fixed multiple ObjectId serialization issues in MongoDB operations. All CRUD operations for offers and flyers working correctly. Authentication endpoint properly validates credentials. Health check endpoint operational."
+----\ No newline at end of file
+-diff --git a/test_result.md b/test_result.md
+-index ea7360f..ac376d6 100644
+---- a/test_result.md
+-+++ b/test_result.md
+-@@ -143,6 +143,9 @@ backend:
+-         - working: true
+-           agent: "testing"
+-           comment: "Fixed ObjectId serialization by converting _id to string in response - now returns list of offers correctly"
+-+        - working: true
+-+          agent: "testing"
+-+          comment: "Geolocation testing: GET /api/offers correctly returns latitude/longitude fields when present. Retrieved 108 offers successfully. No existing offers have GPS coordinates (expected for initial data)."
+- 
+-   - task: "Create Offer Endpoint"
+-     implemented: true
+-@@ -155,6 +158,9 @@ backend:
+-         - working: true
+-           agent: "testing"
+-           comment: "Create offer working correctly - accepts offer data and returns created offer with ID"
+-+        - working: true
+-+          agent: "testing"
+-+          comment: "Geolocation testing: POST /api/offers correctly accepts and saves latitude/longitude fields. Tested both with and without GPS coordinates. All scenarios working correctly."
+- 
+-   - task: "Update Offer Endpoint"
+-     implemented: true
+-@@ -170,6 +176,9 @@ backend:
+-         - working: true
+-           agent: "testing"
+-           comment: "Fixed by converting string ID to ObjectId before MongoDB query - now updates offers correctly"
+-+        - working: true
+-+          agent: "testing"
+-+          comment: "Geolocation testing: PUT /api/offers/{offer_id} correctly updates latitude/longitude fields. Tested updating GPS coordinates and verified persistence in database."
+- 
+-   - task: "Delete Offer Endpoint"
+-     implemented: true
+-@@ -238,7 +247,7 @@ metadata:
+- 
+- test_plan:
+-   current_focus:
+--    - "All backend API endpoints tested and working"
+-+    - "Geolocation functionality testing completed successfully"
+-   stuck_tasks: []
+-   test_all: true
+-   test_priority: "high_first"
+-@@ -247,4 +256,6 @@ agent_communication:
+-     - agent: "testing"
+-       message: "Completed comprehensive backend API testing. All 9 endpoints tested successfully. Fixed multiple ObjectId serialization issues in MongoDB operations. All CRUD operations for offers and flyers working correctly. Authentication endpoint properly validates credentials. Health check endpoint operational."
+-     - agent: "main"
+--      message: "Intégration de la géolocalisation terminée. Ajout du hook useGeolocation, tri par distance, affichage de la distance sur les cartes, politique de confidentialité créée et intégrée. Types Offer mis à jour avec latitude/longitude. Prêt pour les tests backend et frontend."
+-\ No newline at end of file
+-+      message: "Intégration de la géolocalisation terminée. Ajout du hook useGeolocation, tri par distance, affichage de la distance sur les cartes, politique de confidentialité créée et intégrée. Types Offer mis à jour avec latitude/longitude. Prêt pour les tests backend et frontend."
+-+    - agent: "testing"
+-+      message: "Geolocation backend testing completed successfully. All 13 tests passed including comprehensive geolocation functionality testing. Verified: GET /api/offers returns latitude/longitude fields, POST /api/offers accepts and saves GPS coordinates, PUT /api/offers updates geolocation correctly. All existing endpoints (health, auth, flyers) continue working properly. Database contains 108 offers with no existing GPS coordinates (expected for initial data)."
+-\ No newline at end of file
