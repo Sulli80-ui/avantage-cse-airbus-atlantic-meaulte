@@ -3,13 +3,12 @@ import Header from './components/Header';
 import SearchBar from './components/SearchBar';
 import OfferCard from './components/OfferCard';
 import AdminLogin from './components/AdminLogin';
-import OfferForm from './components/OfferForm';
+import { AdminPanel } from './components/AdminPanel';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import MapEmbed from './components/MapEmbed';
 import Footer from './components/Footer';
 import ContactDrawer from './components/ContactDrawer';
 import FlyerSlider from './components/FlyerSlider';
-import FlyerForm from './components/FlyerForm';
 import Toast from './components/Toast';
 import { useOffers } from './hooks/useOffers';
 import { useFlyers } from './hooks/useFlyers';
@@ -21,8 +20,8 @@ import { ADMIN_USERNAME, ADMIN_PASSWORD } from './constants';
 type SortOrder = 'default' | 'newest' | 'alpha-asc' | 'alpha-desc';
 
 const App: React.FC = () => {
-  const { offers, addOffer, updateOffer, deleteOffer } = useOffers();
-  const { flyers, addFlyer, deleteFlyers } = useFlyers();
+  const { offers, loading: offersLoading } = useOffers();
+  const { flyers, loading: flyersLoading } = useFlyers();
   const { favorites, toggleFavorite } = useFavorites();
   const [theme, toggleTheme] = useTheme();
   
