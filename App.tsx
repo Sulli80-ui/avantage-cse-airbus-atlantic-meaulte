@@ -223,7 +223,7 @@ const App: React.FC = () => {
         {isContactDrawerOpen && <ContactDrawer isOpen={isContactDrawerOpen} onClose={() => setIsContactDrawerOpen(false)} />}
         
         {isFormVisible && <OfferForm onSubmit={handleFormSubmit} onCancel={() => { setIsFormVisible(false); setEditingOffer(null); }} initialData={editingOffer} />}
-        {showFlyerForm && <FlyerForm onSubmit={handleFlyerFormSubmit} onCancel={() => setShowFlyerForm(false)} />}
+        {showFlyerForm && <FlyerUploadModal onSubmit={handleFlyerFormSubmit} onClose={() => setShowFlyerForm(false)} />}
         
         <FlyerSlider flyers={flyers} isAdmin={isAdmin} onDeleteSelected={handleFlyersDelete} onAdd={handleAddNewFlyer} />
 
