@@ -9,6 +9,7 @@ import MapEmbed from './components/MapEmbed';
 import Footer from './components/Footer';
 import ContactDrawer from './components/ContactDrawer';
 import FlyerSlider from './components/FlyerSlider';
+import FlyerUploadModal from './components/FlyerUploadModal';
 import Toast from './components/Toast';
 import { useOffers } from './hooks/useOffers';
 import { useFlyers } from './hooks/useFlyers';
