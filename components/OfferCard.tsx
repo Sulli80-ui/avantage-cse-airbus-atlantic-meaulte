@@ -25,7 +25,7 @@ const categoryColorMap: Record<OfferCategory, { border: string, bg: string, text
     [OfferCategory.AUTRES]: { border: 'border-gray-400', bg: 'bg-gray-100', text: 'text-gray-800', darkBg: 'dark:bg-gray-700/60', darkText: 'dark:text-gray-200' },
 };
 
-const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdit, onDelete, onToggleFavorite, distance }) => {
+const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdit, onDelete, onToggleFavorite, onShare, distance }) => {
   const categoryStyle = categoryColorMap[offer.category] || categoryColorMap[OfferCategory.AUTRES];
 
   return (
