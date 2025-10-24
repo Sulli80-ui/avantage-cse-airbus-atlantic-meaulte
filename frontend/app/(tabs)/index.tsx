@@ -139,5 +139,44 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 16,
     color: '#64748B',
+    marginTop: 10,
+  },
+  errorText: {
+    fontSize: 16,
+    color: '#EF4444',
+    textAlign: 'center',
+  },
+  offerCard: {
+    backgroundColor: '#fff',
+    marginHorizontal: 16,
+    marginVertical: 8,
+    padding: 16,
+    borderRadius: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  offerName: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#1E293B',
+    marginBottom: 8,
+  },
+  offerPromotion: {
+    fontSize: 14,
+    color: '#E11D48',
+    fontWeight: '600',
+    marginBottom: 6,
+  },
+  offerAddress: {
+    fontSize: 13,
+    color: '#64748B',
+    marginBottom: 4,
+  },
+  offerPhone: {
+    fontSize: 12,
+    color: '#3B82F6',
   },
 });
