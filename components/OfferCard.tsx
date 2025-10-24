@@ -11,6 +11,7 @@ interface OfferCardProps {
   onToggleFavorite: (offerId: string) => void;
   onShare?: (offer: Offer) => void;
   distance?: number | null;
+  viewMode?: 'grid' | 'list';
 }
 
 const categoryColorMap: Record<OfferCategory, { border: string, bg: string, text: string, darkBg: string, darkText: string }> = {
