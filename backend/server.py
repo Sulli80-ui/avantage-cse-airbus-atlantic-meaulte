@@ -36,8 +36,9 @@ app.add_middleware(
 
 # MongoDB connection
 MONGO_URL = os.getenv("MONGO_URL", "mongodb://localhost:27017")
+DB_NAME = os.getenv("DB_NAME", "cse_airbus_db")
 client = AsyncIOMotorClient(MONGO_URL)
-db = client.cse_airbus_db
+db = client[DB_NAME]
 
 # Collections
 offers_collection = db.offers
