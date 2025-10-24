@@ -255,6 +255,6 @@ const InteractiveMap: React.FC<InteractiveMapProps> = memo(({
       </div>
     </div>
   );
-};
+});
 
 export default InteractiveMap;
