@@ -204,6 +204,12 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose, isAdmin }) => {
             </div>
           )}
           
+          {activeTab === 'gps' && (
+            <div>
+              <AdminMap offers={offers} onOfferUpdated={refreshOffers} />
+            </div>
+          )}
+          
           {activeTab === 'logs' && (
             <div>
               <ActivityLogsViewer />
