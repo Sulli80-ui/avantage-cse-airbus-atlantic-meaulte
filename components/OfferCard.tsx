@@ -98,6 +98,9 @@ const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdi
               </div>
             )}
             <div className="flex items-center gap-2">
+                {offer.latitude && offer.longitude && (
+                  <RouteToOffer offer={offer} userPosition={userPosition || null} />
+                )}
                 {onShare && (
                   <button 
                     onClick={() => onShare(offer)} 
