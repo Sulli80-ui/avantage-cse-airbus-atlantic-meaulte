@@ -144,35 +144,6 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        // Cloner la réponse car elle ne peut être utilisée qu'une fois
-        const responseToCache = response.clone();
-
-        // Mettre en cache la réponse
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, responseToCache);
-        });
-
-        return response;
-      })
-      .catch(() => {
-        // Si le réseau échoue, essayer le cache
-        return caches.match(event.request).then((response) => {
-          if (response) {
-            return response;
-          }
-
-          // Si pas dans le cache, retourner la page offline
-          if (event.request.mode === 'navigate') {
-            return caches.match(OFFLINE_URL);
-          }
-        });
-      })
-  );
-});
-
 // Écouter les messages du client
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
