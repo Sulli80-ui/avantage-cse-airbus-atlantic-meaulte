@@ -1,7 +1,7 @@
 import { Offer, OfferCategory, Flyer } from './types';
 
-export const ADMIN_USERNAME = 'admin';
-export const ADMIN_PASSWORD = 'cgt-admin-2024!';
+// REMOVED: Admin credentials should never be stored in frontend code
+// Authentication is handled securely through backend API
 
 export const INITIAL_FLYERS: Flyer[] = [
   {
