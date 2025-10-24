@@ -58,23 +58,41 @@ export default function HomeScreen() {
     setRefreshing(false);
   };
 
+  const renderOffer = ({ item }: { item: Offer }) => (
+    <View style={styles.offerCard}>
+      <Text style={styles.offerName}>{item.name}</Text>
+      <Text style={styles.offerPromotion}>{item.promotion}</Text>
+      <Text style={styles.offerAddress}>{item.address}</Text>
+      {item.phone && <Text style={styles.offerPhone}>📞 {item.phone}</Text>}
+    </View>
+  );
+
   return (
     <View style={styles.container}>
       <FlatList
-        data={[]}
-        keyExtractor={(item, index) => index.toString()}
-        renderItem={() => null}
+        data={offers}
+        keyExtractor={(item) => item.id}
+        renderItem={renderOffer}
         ListHeaderComponent={
           <View style={styles.header}>
             <Text style={styles.title}>Partenaires Locaux</Text>
             <Text style={styles.subtitle}>
-              Découvrez toutes les offres et réductions
+              Découvrez toutes les offres et réductions ({offers.length})
             </Text>
           </View>
         }
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
-            <Text style={styles.emptyText}>Chargement des offres...</Text>
+            {loading ? (
+              <>
+                <ActivityIndicator size="large" color="#E11D48" />
+                <Text style={styles.emptyText}>Chargement des offres...</Text>
+              </>
+            ) : error ? (
+              <Text style={styles.errorText}>{error}</Text>
+            ) : (
+              <Text style={styles.emptyText}>Aucune offre disponible</Text>
+            )}
           </View>
         }
         contentContainerStyle={styles.listContent}
