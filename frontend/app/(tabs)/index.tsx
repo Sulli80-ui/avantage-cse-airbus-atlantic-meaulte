@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,25 +7,72 @@ import {
   RefreshControl,
   ActivityIndicator,
 } from 'react-native';
+import Constants from 'expo-constants';
 import { OfferCategory } from '../../src/types';
 
 type SortOrder = 'default' | 'newest' | 'alpha-asc' | 'alpha-desc';
 
+interface Offer {
+  id: string;
+  name: string;
+  address: string;
+  phone?: string;
+  promotion: string;
+  howTo: string;
+  category: string;
+  logoUrl?: string;
+  createdAt?: string;
+}
+
 export default function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false);
+  const [offers, setOffers] = useState<Offer[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  // Get backend URL from environment
+  const backendUrl = Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL || '';
+
+  const fetchOffers = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const response = await fetch(`${backendUrl}/api/offers`);
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      const data = await response.json();
+      setOffers(data);
+    } catch (err) {
+      console.error('Error fetching offers:', err);
+      setError('Impossible de charger les offres');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchOffers();
+  }, []);
 
   const onRefresh = async () => {
     setRefreshing(true);
-    // TODO: Refresh data
-    setTimeout(() => setRefreshing(false), 1000);
+    await fetchOffers();
+    setRefreshing(false);
   };
+
+  const renderOffer = ({ item }: { item: Offer }) => (
+    <View style={styles.offerCard}>
+      <Text style={styles.offerName}>{item.name}</Text>
+      <Text style={styles.offerPromotion}>{item.promotion}</Text>
+      <Text style={styles.offerAddress}>{item.address}</Text>
+    </View>
+  );
 
   return (
     <View style={styles.container}>
       <FlatList
-        data={[]}
-        keyExtractor={(item, index) => index.toString()}
-        renderItem={() => null}
+        data={offers}
+        keyExtractor={(item) => item.id}
+        renderItem={renderOffer}
         ListHeaderComponent={
           <View style={styles.header}>
             <Text style={styles.title}>Partenaires Locaux</Text>
@@ -36,7 +83,16 @@ export default function HomeScreen() {
         }
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
-            <Text style={styles.emptyText}>Chargement des offres...</Text>
+            {loading ? (
+              <>
+                <ActivityIndicator size="large" color="#E11D48" />
+                <Text style={styles.emptyText}>Chargement des offres...</Text>
+              </>
+            ) : error ? (
+              <Text style={styles.errorText}>{error}</Text>
+            ) : (
+              <Text style={styles.emptyText}>Aucune offre disponible</Text>
+            )}
           </View>
         }
         contentContainerStyle={styles.listContent}
