@@ -3,15 +3,22 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "CSE Airbus Atlantic PWA Frontend - VITE APPLICATION (NOT EXPO)",
+  "description": "CSE Airbus Atlantic PWA Frontend",
+  "main": "node_modules/expo/AppEntry.js",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "start": "vite preview --port 3000 --host 0.0.0.0"
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web"
   },
-  "dependencies": {},
-  "devDependencies": {},
+  "dependencies": {
+    "expo": "~54.0.0",
+    "react": "18.3.1",
+    "react-native": "0.76.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0"
+  },
   "engines": {
     "node": ">=18.0.0"
   }
