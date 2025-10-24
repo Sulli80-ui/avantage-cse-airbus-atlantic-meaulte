@@ -310,7 +310,7 @@ const App: React.FC = () => {
             onRequestLocation={requestLocation}
         />
 
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex justify-between items-center mb-6 flex-wrap gap-3">
           <button
             onClick={() => setShowRequestForm(true)}
             className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
@@ -318,7 +318,9 @@ const App: React.FC = () => {
             <span>💡</span>
             <span>Proposer une offre</span>
           </button>
-          <ViewModeToggle viewMode={viewMode} onToggle={toggleViewMode} />
+          <div className="flex items-center gap-3">
+            <ViewModeToggle viewMode={viewMode} onToggle={toggleViewMode} />
+          </div>
         </div>
 
         {/* Temporairement désactivé
