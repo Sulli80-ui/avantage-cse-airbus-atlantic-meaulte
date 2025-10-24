@@ -26,14 +26,18 @@ const categoryColorMap: Record<OfferCategory, { border: string, bg: string, text
     [OfferCategory.AUTRES]: { border: 'border-gray-400', bg: 'bg-gray-100', text: 'text-gray-800', darkBg: 'dark:bg-gray-700/60', darkText: 'dark:text-gray-200' },
 };
 
-const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdit, onDelete, onToggleFavorite, onShare, distance }) => {
+const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdit, onDelete, onToggleFavorite, onShare, distance, viewMode = 'grid' }) => {
   const categoryStyle = categoryColorMap[offer.category] || categoryColorMap[OfferCategory.AUTRES];
 
   const hasBackgroundImage = !!(offer as any).backgroundImage;
 
+  const containerClasses = viewMode === 'list'
+    ? `bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-row items-center border border-slate-200/80 border-l-4 ${categoryStyle.border} animate-fade-in dark:bg-slate-800 dark:border-slate-700 dark:hover:shadow-xl dark:hover:shadow-slate-700/50 ${hasBackgroundImage ? 'relative' : ''}`
+    : `bg-white rounded-xl shadow-md overflow-hidden transform hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col border border-slate-200/80 border-l-4 ${categoryStyle.border} animate-fade-in dark:bg-slate-800 dark:border-slate-700 dark:hover:shadow-xl dark:hover:shadow-slate-700/50 ${hasBackgroundImage ? 'relative' : ''}`;
+
   return (
     <div 
-      className={`bg-white rounded-xl shadow-md overflow-hidden transform hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col border border-slate-200/80 border-l-4 ${categoryStyle.border} animate-fade-in dark:bg-slate-800 dark:border-slate-700 dark:hover:shadow-xl dark:hover:shadow-slate-700/50 ${hasBackgroundImage ? 'relative' : ''}`}
+      className={containerClasses}
       style={hasBackgroundImage ? {
         backgroundImage: `linear-gradient(to bottom, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.98) 100%), url(${(offer as any).backgroundImage})`,
         backgroundSize: 'cover',
