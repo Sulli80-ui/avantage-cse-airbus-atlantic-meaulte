@@ -250,24 +250,27 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen font-sans text-slate-900 dark:bg-slate-900 dark:text-slate-100">
-      <Header 
-        onAdminClick={handleAdminClick} 
-        isAdmin={isAdmin} 
-        onLogout={handleLogout}
-        onContactClick={() => setIsContactDrawerOpen(true)}
-        theme={theme}
-        toggleTheme={toggleTheme}
-      />
-      
-      <main className="container mx-auto px-4 py-6 sm:py-8">
-        <Toast message={toastMessage} />
-        {showLogin && <AdminLogin onLogin={handleLogin} onClose={() => setShowLogin(false)} error={loginError} />}
-        {showAdminPanel && <AdminPanel onClose={() => setShowAdminPanel(false)} isAdmin={isAdmin} />}
-        {isContactDrawerOpen && <ContactDrawer isOpen={isContactDrawerOpen} onClose={() => setIsContactDrawerOpen(false)} />}
+    <ToastProvider>
+      <div className="bg-slate-50 min-h-screen font-sans text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+        <ToastContainer />
+        <Header 
+          onAdminClick={handleAdminClick} 
+          isAdmin={isAdmin} 
+          onLogout={handleLogout}
+          onContactClick={() => setIsContactDrawerOpen(true)}
+          theme={theme}
+          toggleTheme={toggleTheme}
+        />
         
-        {isFormVisible && <OfferForm onSubmit={handleFormSubmit} onCancel={() => { setIsFormVisible(false); setEditingOffer(null); }} initialData={editingOffer} />}
-        {showFlyerForm && <FlyerUploadModal onSubmit={handleFlyerFormSubmit} onClose={() => setShowFlyerForm(false)} />}
+        <main className="container mx-auto px-4 py-6 sm:py-8">
+          <Toast message={toastMessage} />
+          {showLogin && <AdminLogin onLogin={handleLogin} onClose={() => setShowLogin(false)} error={loginError} />}
+          {showAdminPanel && <AdminPanel onClose={() => setShowAdminPanel(false)} isAdmin={isAdmin} />}
+          {isContactDrawerOpen && <ContactDrawer isOpen={isContactDrawerOpen} onClose={() => setIsContactDrawerOpen(false)} />}
+          {showRequestForm && <RequestOfferForm isOpen={showRequestForm} onClose={() => setShowRequestForm(false)} />}
+          
+          {isFormVisible && <OfferForm onSubmit={handleFormSubmit} onCancel={() => { setIsFormVisible(false); setEditingOffer(null); }} initialData={editingOffer} />}
+          {showFlyerForm && <FlyerUploadModal onSubmit={handleFlyerFormSubmit} onClose={() => setShowFlyerForm(false)} />}
         
         <FlyerSlider flyers={flyers} isAdmin={isAdmin} onDeleteSelected={handleFlyersDelete} onAdd={handleAddNewFlyer} />
 
