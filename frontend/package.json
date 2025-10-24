@@ -1,0 +1,18 @@
+{
+  "name": "cse-airbus-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CSE Airbus Atlantic PWA Frontend - VITE APPLICATION (NOT EXPO)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite preview --port 3000 --host 0.0.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
