@@ -259,6 +259,168 @@ async def toggle_favorite(data: FavoriteToggle):
     
     return {"favorites": favorites}
 
+
+# Helper functions
+async def log_activity(action: str, user: str, details: dict):
+    """Log admin activity"""
+    log_entry = {
+        "action": action,
+        "user": user,
+        "details": details,
+        "timestamp": datetime.now().isoformat()
+    }
+    await activity_logs_collection.insert_one(log_entry)
+
+def send_email(to_email: str, subject: str, body: str):
+    """Send email notification"""
+    try:
+        # Use a simple SMTP server (configure with your email provider)
+        # For production, use SendGrid, AWS SES, or similar
+        sender_email = os.getenv("SMTP_EMAIL", "noreply@cse-airbus.fr")
+        smtp_server = os.getenv("SMTP_SERVER", "localhost")
+        smtp_port = int(os.getenv("SMTP_PORT", "25"))
+        
+        message = MIMEMultipart()
+        message["From"] = sender_email
+        message["To"] = to_email
+        message["Subject"] = subject
+        message.attach(MIMEText(body, "html"))
+        
+        # For local testing, just log the email
+        logger.info(f"Email to {to_email}: {subject}")
+        logger.info(f"Body: {body}")
+        
+        # Uncomment for production with SMTP configured
+        # with smtplib.SMTP(smtp_server, smtp_port) as server:
+        #     server.send_message(message)
+        
+        return True
+    except Exception as e:
+        logger.error(f"Failed to send email: {e}")
+        return False
+
+# Request offer endpoint
+@app.post("/api/request-offer")
+async def request_offer(request_data: RequestOfferData):
+    """Handle new offer requests from users"""
+    # Save request to database
+    request_dict = request_data.dict()
+    request_dict["timestamp"] = datetime.now().isoformat()
+    request_dict["status"] = "pending"
+    await activity_logs_collection.insert_one(request_dict)
+    
+    # Send email to admin
+    email_body = f"""
+    <html>
+    <body>
+        <h2>Nouvelle demande d'offre CSE</h2>
+        <p><strong>Demandeur:</strong> {request_data.firstName} {request_data.lastName}</p>
+        <p><strong>Email:</strong> {request_data.email}</p>
+        <p><strong>Téléphone:</strong> {request_data.phone or 'Non fourni'}</p>
+        <hr>
+        <p><strong>Commerce/Service:</strong> {request_data.businessName}</p>
+        <p><strong>Catégorie:</strong> {request_data.category}</p>
+        <p><strong>Adresse:</strong> {request_data.address}</p>
+        {f'<p><strong>GPS:</strong> {request_data.latitude}, {request_data.longitude}</p>' if request_data.latitude else ''}
+        <hr>
+        <p><strong>Description:</strong></p>
+        <p>{request_data.description}</p>
+    </body>
+    </html>
+    """
+    
+    send_email(
+        ADMIN_EMAIL,
+        f"Nouvelle demande d'offre: {request_data.businessName}",
+        email_body
+    )
+    
+    await log_activity("offer_request", request_data.email, request_dict)
+    
+    return {"success": True, "message": "Demande envoyée avec succès"}
+
+# Import/Export CSV endpoints
+@app.post("/api/offers/import-csv")
+async def import_offers_csv(file: UploadFile = File(...)):
+    """Import offers from CSV file"""
+    try:
+        contents = await file.read()
+        decoded = contents.decode('utf-8')
+        reader = csv.DictReader(io.StringIO(decoded))
+        
+        imported_count = 0
+        for row in reader:
+            offer_dict = {
+                "name": row.get("name", ""),
+                "address": row.get("address", ""),
+                "phone": row.get("phone", ""),
+                "promotion": row.get("promotion", ""),
+                "howTo": row.get("howTo", ""),
+                "category": row.get("category", "Commerce"),
+                "logoUrl": row.get("logoUrl", ""),
+                "backgroundImage": row.get("backgroundImage", ""),
+                "latitude": float(row["latitude"]) if row.get("latitude") else None,
+                "longitude": float(row["longitude"]) if row.get("longitude") else None,
+                "createdAt": datetime.now().isoformat()
+            }
+            await offers_collection.insert_one(offer_dict)
+            imported_count += 1
+        
+        await log_activity("import_csv", "admin", {"count": imported_count})
+        
+        return {"success": True, "imported": imported_count}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Import failed: {str(e)}")
+
+@app.get("/api/offers/export-csv")
+async def export_offers_csv():
+    """Export all offers to CSV"""
+    offers = await offers_collection.find().to_list(None)
+    
+    output = io.StringIO()
+    if offers:
+        fieldnames = ["name", "address", "phone", "promotion", "howTo", "category", 
+                     "logoUrl", "backgroundImage", "latitude", "longitude"]
+        writer = csv.DictWriter(output, fieldnames=fieldnames)
+        writer.writeheader()
+        
+        for offer in offers:
+            row = {k: offer.get(k, "") for k in fieldnames}
+            writer.writerow(row)
+    
+    await log_activity("export_csv", "admin", {"count": len(offers)})
+    
+    output.seek(0)
+    return StreamingResponse(
+        iter([output.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=offers_export.csv"}
+    )
+
+# Activity logs endpoint
+@app.get("/api/activity-logs")
+async def get_activity_logs(limit: int = 50):
+    """Get recent activity logs"""
+    logs = await activity_logs_collection.find().sort("timestamp", -1).limit(limit).to_list(limit)
+    for log in logs:
+        log["id"] = str(log["_id"])
+        del log["_id"]
+    return logs
+
+# Batch flyers upload
+@app.post("/api/flyers/batch")
+async def create_flyers_batch(flyers: List[Flyer]):
+    """Upload multiple flyers at once"""
+    inserted_ids = []
+    for flyer in flyers:
+        flyer_dict = flyer.dict(exclude={"id"})
+        result = await flyers_collection.insert_one(flyer_dict)
+        inserted_ids.append(str(result.inserted_id))
+    
+    await log_activity("batch_flyers_upload", "admin", {"count": len(flyers)})
+    
+    return {"success": True, "inserted": len(inserted_ids), "ids": inserted_ids}
+
 # Initialize default data
 async def initialize_default_data():
     # Check if flyers already exist
