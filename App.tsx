@@ -392,6 +392,7 @@ const App: React.FC = () => {
       <PWAInstallPrompt />
       <NotificationManager offers={offers} />
     </div>
+    </ToastProvider>
   );
 };
 
