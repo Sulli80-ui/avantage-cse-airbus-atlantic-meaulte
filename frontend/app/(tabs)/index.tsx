@@ -31,7 +31,7 @@ export default function HomeScreen() {
   const [error, setError] = useState<string | null>(null);
 
   // Get backend URL from environment or use default
-  const backendUrl = process.env.EXPO_PUBLIC_BACKEND_URL || Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL || '';
+  const backendUrl = 'https://aero-perks.preview.emergentagent.com';
 
   const fetchOffers = async () => {
     try {
