@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => {
         },
         proxy: {
           '/api': {
-            target: 'http://localhost:8001',
+            target: process.env.VITE_BACKEND_URL || 'http://localhost:8001',
             changeOrigin: true,
           }
         }
