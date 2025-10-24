@@ -343,27 +343,34 @@ const App: React.FC = () => {
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredOffers.map(offer => {
-            const distance = (position && offer.latitude && offer.longitude)
-              ? calculateDistance(position.latitude, position.longitude, offer.latitude, offer.longitude)
-              : null;
-            
-            return (
-              <OfferCard 
-                key={offer.id} 
-                offer={offer}
-                isAdmin={isAdmin}
-                isFavorite={favorites.includes(offer.id)}
-                onEdit={handleEdit}
-                onDelete={handleDelete}
-                onToggleFavorite={toggleFavorite}
-                onShare={(offer) => setShareOffer(offer)}
-                distance={distance}
-              />
-            );
-          })}
-        </div>
+        {offersLoading ? (
+          <div className={viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' : 'space-y-4'}>
+            <SkeletonLoader type="card" count={6} />
+          </div>
+        ) : (
+          <div className={viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' : 'space-y-4'}>
+            {filteredOffers.map(offer => {
+              const distance = (position && offer.latitude && offer.longitude)
+                ? calculateDistance(position.latitude, position.longitude, offer.latitude, offer.longitude)
+                : null;
+              
+              return (
+                <OfferCard 
+                  key={offer.id} 
+                  offer={offer}
+                  isAdmin={isAdmin}
+                  isFavorite={favorites.includes(offer.id)}
+                  onEdit={handleEdit}
+                  onDelete={handleDelete}
+                  onToggleFavorite={toggleFavorite}
+                  onShare={(offer) => setShareOffer(offer)}
+                  distance={distance}
+                  viewMode={viewMode}
+                />
+              );
+            })}
+          </div>
+        )}
         
         {shareOffer && (
           <OfferShareModal 
