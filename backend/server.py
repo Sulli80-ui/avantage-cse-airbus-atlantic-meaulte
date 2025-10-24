@@ -120,8 +120,17 @@ class BulkOffersImport(BaseModel):
     offers: List[Offer]
 
 # Admin credentials from environment variables
-ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
-ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "cgt-admin-2024!")
+ADMIN_USERNAME = os.getenv("ADMIN_USERNAME")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")
+
+# Validate admin credentials are set
+if not ADMIN_USERNAME or not ADMIN_PASSWORD:
+    print("⚠️  WARNING: ADMIN_USERNAME or ADMIN_PASSWORD not set!")
+    print("⚠️  Using fallback credentials. MUST set in production for security!")
+    if not ADMIN_USERNAME:
+        ADMIN_USERNAME = "admin"
+    if not ADMIN_PASSWORD:
+        ADMIN_PASSWORD = "cgt-admin-2024!"
 
 # Startup event to initialize data
 @app.on_event("startup")
