@@ -107,6 +107,22 @@
     <!-- Service Worker Registration for PWA -->
     <script>
       if ('serviceWorker' in navigator) {
+        // DÉSINSTALLATION TEMPORAIRE DU SERVICE WORKER POUR FIX DE CACHE
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for(let registration of registrations) {
+            registration.unregister();
+            console.log('🗑️ Service Worker désinstallé');
+          }
+        });
+        
+        // Suppression du cache
+        caches.keys().then(function(names) {
+          for (let name of names) {
+            caches.delete(name);
+            console.log('🗑️ Cache supprimé:', name);
+          }
+        });
+        
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('/sw.js')
             .then((registration) => {
