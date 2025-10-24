@@ -52,21 +52,30 @@ def geocode_address(address: str) -> Tuple[Optional[float], Optional[float]]:
 def update_offer_coordinates(offer_id: str, latitude: float, longitude: float, offer_data: dict) -> bool:
     """Met à jour les coordonnées GPS d'une offre"""
     try:
+        # Créer une copie des données pour éviter la modification de l'original
+        update_data = offer_data.copy()
+        
         # Mettre à jour les coordonnées
-        offer_data['latitude'] = latitude
-        offer_data['longitude'] = longitude
+        update_data['latitude'] = latitude
+        update_data['longitude'] = longitude
+        
+        # Retirer les champs qui ne doivent pas être envoyés
+        if 'id' in update_data:
+            del update_data['id']
+        if '_id' in update_data:
+            del update_data['_id']
         
         # Envoyer la mise à jour
         response = requests.put(
             f"{API_BASE_URL}/offers/{offer_id}",
-            json=offer_data,
+            json=update_data,
             timeout=10
         )
         
         if response.status_code == 200:
             return True
         else:
-            print(f"      ✗ Erreur HTTP {response.status_code}: {response.text[:100]}")
+            print(f"      ✗ Erreur HTTP {response.status_code}: {response.text[:200]}")
             return False
             
     except Exception as e:
