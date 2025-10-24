@@ -16,12 +16,18 @@ import PWAInstallPrompt from './components/PWAInstallPrompt';
 import OfferShareModal from './components/OfferShareModal';
 import NotificationManager from './components/NotificationManager';
 import GeolocationStatus from './components/GeolocationStatus';
+import RequestOfferForm from './components/RequestOfferForm';
+import ToastContainer from './components/ToastContainer';
+import SkeletonLoader from './components/SkeletonLoader';
+import ViewModeToggle from './components/ViewModeToggle';
+import { ToastProvider } from './contexts/ToastContext';
 import { useOffers } from './hooks/useOffers';
 import { useFlyers } from './hooks/useFlyers';
 import { useFavorites } from './hooks/useFavorites';
 import { useTheme } from './hooks/useTheme';
 import { useGeolocation, calculateDistance } from './hooks/useGeolocation';
 import { useNotifications } from './hooks/useNotifications';
+import { useViewMode } from './hooks/useViewMode';
 import { Offer, OfferCategory } from './types';
 import { ADMIN_USERNAME, ADMIN_PASSWORD } from './constants';
 
