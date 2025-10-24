@@ -99,6 +99,16 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose, isAdmin }) => {
               Flyers ({flyers.length})
             </button>
             <button
+              onClick={() => setActiveTab('gps')}
+              className={`px-6 py-3 rounded-lg font-semibold transition ${
+                activeTab === 'gps'
+                  ? 'bg-rose-600 text-white'
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-300'
+              }`}
+            >
+              🗺️ Carte GPS
+            </button>
+            <button
               onClick={() => setActiveTab('logs')}
               className={`px-6 py-3 rounded-lg font-semibold transition ${
                 activeTab === 'logs'
