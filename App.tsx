@@ -40,6 +40,7 @@ const App: React.FC = () => {
   const [theme, toggleTheme] = useTheme();
   const { position, error: geoError, loading: geoLoading, permission, requestLocation, clearCache } = useGeolocation();
   const { sendOfferNotification, sendNotification } = useNotifications();
+  const { viewMode, toggleViewMode } = useViewMode();
   
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<OfferCategory | null>(null);
@@ -57,6 +58,7 @@ const App: React.FC = () => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [showAdminPanel, setShowAdminPanel] = useState(false);
   const [shareOffer, setShareOffer] = useState<Offer | null>(null);
+  const [showRequestForm, setShowRequestForm] = useState(false);
 
   const showToast = (message: string) => {
     setToastMessage(message);
