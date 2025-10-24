@@ -368,6 +368,7 @@ const App: React.FC = () => {
                   onShare={(offer) => setShareOffer(offer)}
                   distance={distance}
                   viewMode={viewMode}
+                  userPosition={position}
                 />
               );
             })}
