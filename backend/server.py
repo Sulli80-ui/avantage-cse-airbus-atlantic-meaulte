@@ -112,9 +112,9 @@ class ActivityLog(BaseModel):
 class BulkOffersImport(BaseModel):
     offers: List[Offer]
 
-# Admin credentials
-ADMIN_USERNAME = "admin"
-ADMIN_PASSWORD = "cgt-admin-2024!"
+# Admin credentials from environment variables
+ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "cgt-admin-2024!")
 
 # Startup event to initialize data
 @app.on_event("startup")
