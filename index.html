@@ -107,36 +107,28 @@
     <!-- Service Worker Registration for PWA -->
     <script>
       if ('serviceWorker' in navigator) {
-        // DÉSINSTALLATION TEMPORAIRE DU SERVICE WORKER POUR FIX DE CACHE
-        navigator.serviceWorker.getRegistrations().then(function(registrations) {
-          for(let registration of registrations) {
-            registration.unregister();
-            console.log('🗑️ Service Worker désinstallé');
-          }
-        });
+        // DÉSINSTALLATION COMPLÈTE DU SERVICE WORKER
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function(registrations) {
+            for(let registration of registrations) {
+              registration.unregister();
+              console.log('🗑️ Service Worker désinstallé');
+            }
+          });
+        }
         
         // Suppression du cache
-        caches.keys().then(function(names) {
-          for (let name of names) {
-            caches.delete(name);
-            console.log('🗑️ Cache supprimé:', name);
-          }
-        });
+        if ('caches' in window) {
+          caches.keys().then(function(names) {
+            for (let name of names) {
+              caches.delete(name);
+              console.log('🗑️ Cache supprimé:', name);
+            }
+          });
+        }
         
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js')
-            .then((registration) => {
-              console.log('✅ Service Worker enregistré:', registration.scope);
-              
-              // Vérifier les mises à jour toutes les heures
-              setInterval(() => {
-                registration.update();
-              }, 3600000);
-            })
-            .catch((error) => {
-              console.error('❌ Erreur Service Worker:', error);
-            });
-        });
+        // NE PAS RÉINSTALLER LE SERVICE WORKER POUR LE MOMENT
+        console.log('Service Worker désactivé pour tests');
       }
       
       // Détecter quand l'app peut être installée
