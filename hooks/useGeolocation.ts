@@ -150,21 +150,11 @@ export const useGeolocation = () => {
     if (navigator.permissions) {
       navigator.permissions.query({ name: 'geolocation' }).then((result) => {
         setState(prev => ({ ...prev, permission: result.state as 'granted' | 'denied' | 'prompt' }));
-        
-        // Si déjà autorisé et autoRequest activé, demander la position automatiquement
-        if (result.state === 'granted' && autoRequest) {
-          requestLocation();
-        }
       }).catch(() => {
-        // Permissions API non disponible, essayer quand même
-        if (autoRequest) {
-          requestLocation();
-        }
+        // Permissions API non disponible
       });
-    } else if (autoRequest) {
-      requestLocation();
     }
-  }, [autoRequest, requestLocation]);
+  }, []);
 
   // Nettoyer le watch au démontage
   useEffect(() => {
