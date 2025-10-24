@@ -107,3 +107,7 @@
   }
 }
 
+/* FIX CRITIQUE: Force opacité des logos */
+img[alt^="Logo"] {
+  opacity: 1 !important;
+}
