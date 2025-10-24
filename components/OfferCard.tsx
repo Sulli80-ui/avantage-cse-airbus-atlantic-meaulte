@@ -1,6 +1,8 @@
 import React from 'react';
 import { Offer, OfferCategory } from '../types';
 import { LocationIcon, PhoneIcon, InfoIcon, TagIcon, StarIcon } from './icons';
+import LazyImage from './LazyImage';
+import RouteToOffer from './RouteToOffer';
 
 interface OfferCardProps {
   offer: Offer;
@@ -12,6 +14,7 @@ interface OfferCardProps {
   onShare?: (offer: Offer) => void;
   distance?: number | null;
   viewMode?: 'grid' | 'list';
+  userPosition?: { latitude: number; longitude: number } | null;
 }
 
 const categoryColorMap: Record<OfferCategory, { border: string, bg: string, text: string, darkBg: string, darkText: string }> = {
