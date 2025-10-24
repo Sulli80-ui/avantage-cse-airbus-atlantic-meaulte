@@ -1,0 +1,58 @@
+<analysis>
+The AI engineer primarily grappled with environmental setup and application identification, oscillating between a Vite-based PWA and an incomplete Expo application. Initially, the focus was on geolocation optimization which led to seeding a new, empty MongoDB database. However, persistent confusion regarding the active frontend application resulted in debugging the wrong codebase. The AI repeatedly launched and fixed the Expo app, only for the user to clarify they wanted the PWA. Numerous attempts to launch Vite encountered file watcher issues and  problems after directory deletions. Crucially, the  helped resolve a syntax error in . The trajectory concludes with the Vite PWA successfully rendering visually after a  bug fix, but critically, API calls from the PWA are failing due to a misconfigured Vite proxy, which the AI is now addressing.
+</analysis>
+
+<product_requirements>
+The overarching goal was to enhance the CSE Airbus Atlantic Avantages web application into a mobile-responsive Progressive Web App (PWA). Key user requirements included:
+1.  **Application Type**: Mobile-responsive PWA (initially a pivot from a native Expo app attempt).
+2.  **Backend & Data**: Utilization of FastAPI for the API layer and MongoDB for data persistence, replacing earlier local storage solutions.
+3.  **Admin Functionality**: Implementation of comprehensive administration features to facilitate adding, modifying, and deleting offers and flyers, including robust multi-file image upload capabilities (PNG/JPEG).
+4.  **UI/UX**: Adherence to Airbus branding guidelines, support for dark mode, user-friendly PWA installation prompts, an interactive map displaying offers, intelligent geolocation features, push notifications, and image upload options for offer logos and backgrounds.
+5.  **Bug Fixes**: Resolution of various issues encompassing frontend rendering problems, backend connectivity, incorrect flyer display, offer modification issues (particularly within the Billetterie tab and Admin Panel), and ensuring precise geolocation data for all offers.
+6.  **Privacy Policy**: An update to the privacy policy was required to explicitly state the app's creation by CGT Airbus Atlantic Méaulte, its purpose of utilizing CSE offers, and the implications of geolocation data usage.
+</product_requirements>
+
+<key_technical_concepts>
+-   **Vite + React**: Primary frontend framework for the PWA.
+-   **FastAPI**: Python-based backend API.
+-   **MongoDB**: NoSQL database for data storage.
+-   **PWA**: Progressive Web Application (manifest, service worker).
+-   **Geolocation & Geocoding**: User location tracking and address-to-coordinates conversion.
+-   **Leaflet.js**: Interactive map library.
+-   **Base64 Encoding**: For image uploads.
+-   **Push Notifications**: User engagement.
+-   **Expo Router**: For navigation in the Expo frontend.
+</key_technical_concepts>
+
+<code_architecture>
+
+**Key Files and Changes:**
+-   **App.tsx**: The main PWA component.  was integrated after . A call to  was corrected after a syntax error.
+-   **backend/server.py**: FastAPI backend. The  model includes , , and . No new changes mentioned in the current trajectory.
+-   **components/InteractiveMap.tsx**: Interactive map for offers. Optimized for performance and a syntax error was fixed (line 258:  to ).
+-   **components/GeolocationStatus.tsx**: *Newly created* component to display geolocation statistics and a refresh button.
+-   **hooks/useGeolocation.ts**: Handles user location. Modified for initial optimization and later fixed by removing references to a non-existent  parameter.
+-   **frontend/app/(tabs)/index.tsx**: Main screen for the *Expo* app. Was repeatedly modified and restored to load offers from the backend and apply styling. Used  for API calls.
+-   **seed_offers.py**: *Newly created* script to populate the database with test offers for an empty instance.
+-   **start-vite.sh**: *Newly created* script to start the Vite development server, aiming to circumvent file watcher issues.
+-   **vite.config.ts**: Vite configuration. An exclusion was added for , but the API proxy configuration remains a problem.
+</code_architecture>
+
+<pending_tasks>
+-   **PWA Offline Mode Enhancements**: Implement a more robust offline caching strategy.
+-   **User Engagement Features**: Implement QR codes for offers and usage history tracking.
+-   **UI/UX Improvements**: Grid/list view for offers, animations, and compact mode for mobile.
+-   **Admin Enhancements**: Batch management (CSV import, bulk edit/delete) and validation workflows.
+-   **Flyer Notifications**: Connect push notifications to the addition of new flyers.
+-   **Geolocation Verification**: Verify the corrected geolocation of La Pelouse de lAncre" on the interactive map via the public URL.
+</pending_tasks>
+
+<current_work>
+Immediately prior to this summary, the AI engineer was focused on restoring the Vite PWA application and resolving its functionality issues. After multiple attempts to restart Vite and struggling with persistent environment and caching issues, `troubleshoot_agent` identified a critical syntax error in `/app/components/InteractiveMap.tsx` (a missing parenthesis). Once this was fixed, the AI engineer addressed a JavaScript error ("autoRequest is not defined") in `/app/hooks/useGeolocation.ts`, removing incorrect references. This allowed the PWA to load visually, displaying the full UI: header, flyer carousel, interactive map section, offer cards, search bar, and categories.
+
+However, the user immediately reported "lapplication ne fonctionne pas despite the visual restoration. The AI diagnosed this as a proxy configuration issue in Vite, noting that API calls for  and  were failing. The backend is confirmed to be working (), but the Vite development server () is not correctly redirecting these API requests. The last action was the AI acknowledging this proxy problem and preparing to terminate the current Vite process to restart it with a corrected configuration.
+</current_work>
+
+<optional_next_step>
+Fix the API proxy configuration in  to enable the Vite PWA to fetch data from the backend.
+</optional_next_step>
