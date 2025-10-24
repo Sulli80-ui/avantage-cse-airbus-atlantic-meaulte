@@ -179,7 +179,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose, isAdmin }) => {
                       className="w-full h-48 object-cover"
                     />
                     <div className="p-4">
-                      <p className="text-sm text-gray-600 mb-3">{flyer.altText}</p>
+                      <p className="text-sm text-gray-600 mb-3 dark:text-slate-400">{flyer.altText}</p>
                       <button
                         onClick={() => handleDeleteFlyer(flyer.id)}
                         className="w-full bg-red-600 text-white py-2 rounded-lg font-semibold hover:bg-red-700 transition"
@@ -190,6 +190,12 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose, isAdmin }) => {
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+          
+          {activeTab === 'logs' && (
+            <div>
+              <ActivityLogsViewer />
             </div>
           )}
         </div>
