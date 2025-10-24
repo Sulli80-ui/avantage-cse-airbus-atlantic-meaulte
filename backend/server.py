@@ -49,7 +49,14 @@ users_collection = db.users
 
 # Security
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "your-secret-key-change-in-production")
+
+# JWT Secret Key - MUST be set in production via environment variable
+SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+if not SECRET_KEY:
+    import secrets
+    SECRET_KEY = secrets.token_urlsafe(32)
+    print("⚠️  WARNING: JWT_SECRET_KEY not set! Using random key. Set JWT_SECRET_KEY in production!")
+
 ADMIN_EMAIL = "sullivan.gautier@airbus.com"
 
 # Models
