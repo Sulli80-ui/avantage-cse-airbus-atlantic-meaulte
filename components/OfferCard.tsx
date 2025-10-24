@@ -1,7 +1,6 @@
 import React from 'react';
 import { Offer, OfferCategory } from '../types';
 import { LocationIcon, PhoneIcon, InfoIcon, TagIcon, StarIcon } from './icons';
-import LazyImage from './LazyImage';
 import RouteToOffer from './RouteToOffer';
 
 interface OfferCardProps {
