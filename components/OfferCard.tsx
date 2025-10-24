@@ -62,7 +62,6 @@ const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdi
                         src={offer.logoUrl} 
                         alt={`Logo ${offer.name}`} 
                         className="w-full h-full object-contain"
-                        loading="lazy"
                         onError={(e) => {
                             // Si l'image ne charge pas, afficher les initiales
                             const parent = e.currentTarget.parentElement;
