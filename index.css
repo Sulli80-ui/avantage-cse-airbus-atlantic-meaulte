@@ -92,13 +92,13 @@
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Lazy loading pour les images */
-img[loading="lazy"] {
+/* Lazy loading pour les images - seulement pour les images avec la classe lazy-image */
+img.lazy-image[loading="lazy"] {
   opacity: 0;
   transition: opacity 0.3s;
 }
 
-img[loading="lazy"].loaded {
+img.lazy-image[loading="lazy"].loaded {
   opacity: 1;
 }
 
