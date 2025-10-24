@@ -10,7 +10,6 @@ export default defineConfig(({ mode }) => {
         host: '0.0.0.0',
         hmr: {
           clientPort: 443,
-          host: 'b5775608-1fff-43f1-bf62-9b59011ac0f5.preview.emergentagent.com',
         },
         watch: {
           ignored: ['**/frontend/**', '**/node_modules/**', '**/.metro-cache/**']
