@@ -29,7 +29,7 @@ import { useGeolocation, calculateDistance } from './hooks/useGeolocation';
 import { useNotifications } from './hooks/useNotifications';
 import { useViewMode } from './hooks/useViewMode';
 import { Offer, OfferCategory } from './types';
-import { ADMIN_USERNAME, ADMIN_PASSWORD } from './constants';
+// REMOVED: Admin credentials import - authentication is now handled securely through backend API
 
 type SortOrder = 'default' | 'newest' | 'alpha-asc' | 'alpha-desc' | 'distance';
 
