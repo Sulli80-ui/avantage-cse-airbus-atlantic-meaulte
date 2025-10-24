@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -11,13 +11,51 @@ import { OfferCategory } from '../../src/types';
 
 type SortOrder = 'default' | 'newest' | 'alpha-asc' | 'alpha-desc';
 
+interface Offer {
+  id: string;
+  name: string;
+  address: string;
+  phone?: string;
+  promotion: string;
+  howTo: string;
+  category: string;
+  logoUrl?: string;
+  createdAt?: string;
+}
+
 export default function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false);
+  const [offers, setOffers] = useState<Offer[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  // Backend URL
+  const backendUrl = 'https://aero-perks.preview.emergentagent.com';
+
+  const fetchOffers = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const response = await fetch(`${backendUrl}/api/offers`);
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      const data = await response.json();
+      setOffers(data);
+    } catch (err) {
+      console.error('Error fetching offers:', err);
+      setError('Impossible de charger les offres');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchOffers();
+  }, []);
 
   const onRefresh = async () => {
     setRefreshing(true);
-    // TODO: Refresh data
-    setTimeout(() => setRefreshing(false), 1000);
+    await fetchOffers();
+    setRefreshing(false);
   };
 
   return (
