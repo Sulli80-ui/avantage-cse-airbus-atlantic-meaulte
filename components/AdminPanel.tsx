@@ -82,7 +82,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose, isAdmin }) => {
               className={`px-6 py-3 rounded-lg font-semibold transition ${
                 activeTab === 'offers'
                   ? 'bg-rose-600 text-white'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-300'
               }`}
             >
               Offres ({offers.length})
@@ -92,10 +92,20 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose, isAdmin }) => {
               className={`px-6 py-3 rounded-lg font-semibold transition ${
                 activeTab === 'flyers'
                   ? 'bg-rose-600 text-white'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-300'
               }`}
             >
               Flyers ({flyers.length})
+            </button>
+            <button
+              onClick={() => setActiveTab('logs')}
+              className={`px-6 py-3 rounded-lg font-semibold transition ${
+                activeTab === 'logs'
+                  ? 'bg-rose-600 text-white'
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-300'
+              }`}
+            >
+              Logs
             </button>
           </div>
         </div>
@@ -104,8 +114,12 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose, isAdmin }) => {
         <div className="p-6 max-h-[600px] overflow-y-auto">
           {activeTab === 'offers' && (
             <div>
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-                <p className="text-blue-800 text-sm">
+              <div className="mb-6">
+                <CSVImportExport />
+              </div>
+              
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6 dark:bg-blue-900/20 dark:border-blue-700">
+                <p className="text-blue-800 text-sm dark:text-blue-200">
                   💡 <strong>Info :</strong> Pour modifier ou supprimer une offre, utilisez les boutons "Modifier" et "Supprimer" directement sur les cartes d'offres dans la page principale.
                 </p>
               </div>
