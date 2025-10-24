@@ -43,6 +43,13 @@ db = client.cse_airbus_db
 offers_collection = db.offers
 flyers_collection = db.flyers
 favorites_collection = db.favorites
+activity_logs_collection = db.activity_logs
+users_collection = db.users
+
+# Security
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+SECRET_KEY = os.getenv("JWT_SECRET_KEY", "your-secret-key-change-in-production")
+ADMIN_EMAIL = "sullivan.gautier@airbus.com"
 
 # Models
 class OfferCategory:
