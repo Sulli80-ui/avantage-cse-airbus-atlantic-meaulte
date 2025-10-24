@@ -310,6 +310,17 @@ const App: React.FC = () => {
             onRequestLocation={requestLocation}
         />
 
+        <div className="flex justify-between items-center mb-6">
+          <button
+            onClick={() => setShowRequestForm(true)}
+            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+          >
+            <span>💡</span>
+            <span>Proposer une offre</span>
+          </button>
+          <ViewModeToggle viewMode={viewMode} onToggle={toggleViewMode} />
+        </div>
+
         {/* Temporairement désactivé
         <GeolocationStatus
           position={position}
