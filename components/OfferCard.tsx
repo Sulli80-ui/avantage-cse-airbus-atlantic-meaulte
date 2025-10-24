@@ -29,7 +29,7 @@ const categoryColorMap: Record<OfferCategory, { border: string, bg: string, text
     [OfferCategory.AUTRES]: { border: 'border-gray-400', bg: 'bg-gray-100', text: 'text-gray-800', darkBg: 'dark:bg-gray-700/60', darkText: 'dark:text-gray-200' },
 };
 
-const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdit, onDelete, onToggleFavorite, onShare, distance, viewMode = 'grid' }) => {
+const OfferCard: React.FC<OfferCardProps> = ({ offer, isAdmin, isFavorite, onEdit, onDelete, onToggleFavorite, onShare, distance, viewMode = 'grid', userPosition }) => {
   const categoryStyle = categoryColorMap[offer.category] || categoryColorMap[OfferCategory.AUTRES];
 
   const hasBackgroundImage = !!(offer as any).backgroundImage;
