@@ -92,16 +92,6 @@
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Lazy loading pour les images - seulement pour les images avec la classe lazy-image */
-img.lazy-image[loading="lazy"] {
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-img.lazy-image[loading="lazy"].loaded {
-  opacity: 1;
-}
-
 /* Mode compact mobile */
 @media (max-width: 640px) {
   .compact-mode .offer-card {
