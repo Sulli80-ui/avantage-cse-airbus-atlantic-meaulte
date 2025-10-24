@@ -90,6 +90,27 @@ class FavoriteToggle(BaseModel):
     offerId: str
     userId: str = "default"  # For simplicity, using default user
 
+class RequestOfferData(BaseModel):
+    firstName: str
+    lastName: str
+    email: str
+    phone: Optional[str] = None
+    businessName: str
+    category: str
+    address: str
+    description: str
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+
+class ActivityLog(BaseModel):
+    action: str
+    user: str
+    details: dict
+    timestamp: str
+
+class BulkOffersImport(BaseModel):
+    offers: List[Offer]
+
 # Admin credentials
 ADMIN_USERNAME = "admin"
 ADMIN_PASSWORD = "cgt-admin-2024!"
