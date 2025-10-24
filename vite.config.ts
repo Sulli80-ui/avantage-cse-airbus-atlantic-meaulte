@@ -8,6 +8,11 @@ export default defineConfig(({ mode }) => {
       server: {
         port: 3000,
         host: '0.0.0.0',
+        allowedHosts: [
+          'airbus-perks-finder.preview.emergentagent.com',
+          'localhost',
+          '.preview.emergentagent.com'
+        ],
         hmr: {
           clientPort: 443,
         },
