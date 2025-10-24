@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import SimpleFlyerForm from './SimpleFlyerForm';
 import CSVImportExport from './CSVImportExport';
 import ActivityLogsViewer from './ActivityLogsViewer';
+import AdminMap from './AdminMap';
 import { useOffers } from '../hooks/useOffers';
 import { useFlyers } from '../hooks/useFlyers';
 import { Flyer } from '../types';
