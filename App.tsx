@@ -299,6 +299,7 @@ const App: React.FC = () => {
             onRequestLocation={requestLocation}
         />
 
+        {/* Temporairement désactivé
         <GeolocationStatus
           position={position}
           error={geoError}
@@ -307,6 +308,7 @@ const App: React.FC = () => {
           onRequestLocation={requestLocation}
           onClearCache={clearCache}
         />
+        */}
 
         {isAdmin && !isFormVisible && (
           <div className="mb-6 text-center">
