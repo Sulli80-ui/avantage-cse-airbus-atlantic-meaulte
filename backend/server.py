@@ -57,7 +57,7 @@ if not SECRET_KEY:
     SECRET_KEY = secrets.token_urlsafe(32)
     print("⚠️  WARNING: JWT_SECRET_KEY not set! Using random key. Set JWT_SECRET_KEY in production!")
 
-ADMIN_EMAIL = "sullivan.gautier@airbus.com"
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "sullivan.gautier@airbus.com")
 
 # Models
 class OfferCategory:
