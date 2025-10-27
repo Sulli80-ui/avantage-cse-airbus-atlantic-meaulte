@@ -2,7 +2,7 @@ import requests
 import json
 
 # Configuration
-API_BASE_URL = "http://localhost:8001/api"
+API_BASE_URL = os.getenv("API_BASE_URL", "http://localhost:8001/api")
 
 # Corrections d'adresses basées sur des recherches précises
 address_fixes = {

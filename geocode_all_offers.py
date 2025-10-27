@@ -4,7 +4,7 @@ import json
 from urllib.parse import quote
 
 # Configuration
-API_BASE_URL = "http://localhost:8001/api"
+API_BASE_URL = os.getenv("API_BASE_URL", "http://localhost:8001/api")
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 HEADERS = {
     'User-Agent': 'CSE-Airbus-App/1.0'

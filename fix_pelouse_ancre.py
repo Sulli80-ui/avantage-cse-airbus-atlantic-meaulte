@@ -2,7 +2,7 @@ import requests
 import json
 
 # Configuration
-API_BASE_URL = "http://localhost:8001/api"
+API_BASE_URL = os.getenv("API_BASE_URL", "http://localhost:8001/api")
 
 # Coordonnées correctes pour 27 Rue Félix Faure, 80300 Albert
 # Albert centre : 50.0032, 2.6518
