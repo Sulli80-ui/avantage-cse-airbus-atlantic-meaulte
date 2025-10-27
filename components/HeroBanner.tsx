@@ -1,8 +1,8 @@
 import React from 'react';
 
 const HeroBanner: React.FC = () => {
-  // A high-quality, relevant image for the hero banner.
-  const heroImageUrl = 'https://images.unsplash.com/photo-1542296332-935532322472?q=80&w=2072&auto=format&fit=crop';
+  // Hero banner image URL - configurable via environment variable
+  const heroImageUrl = import.meta.env.VITE_HERO_IMAGE_URL || 'https://images.unsplash.com/photo-1542296332-935532322472?q=80&w=2072&auto=format&fit=crop';
 
   return (
     <div 
